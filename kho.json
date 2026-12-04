@@ -1,0 +1,660 @@
+{
+  "I5-12400F": {
+    "ma_linh_kien": "I5-12400F",
+    "loai_linh_kien": "CPU",
+    "hang_san_xuat": "INTEL",
+    "ten_goi": "Vi xử lý CPU Intel Core i5-12400F",
+    "cong_dung": "Bộ xử lý trung tâm tầm trung cho PC Gaming và làm việc (yêu cầu card đồ họa rời).",
+    "thong_so": "Socket: LGA 1700 | 6 nhân 12 luồng | Xung nhịp tối đa: 4.4 GHz | Cache: 18MB | TDP: 65W",
+    "aliases": [
+      "SRL4W",
+      "BX8071512400F"
+    ]
+  },
+  "I5-13400F": {
+    "ma_linh_kien": "I5-13400F",
+    "loai_linh_kien": "CPU",
+    "hang_san_xuat": "INTEL",
+    "ten_goi": "Vi xử lý CPU Intel Core i5-13400F",
+    "cong_dung": "Bộ xử lý đa nhân kiến trúc lai (P-core + E-core) tối ưu cho PC đa nhiệm và chơi game.",
+    "thong_so": "Socket: LGA 1700 | 10 nhân 16 luồng | Xung nhịp tối đa: 4.6 GHz | Cache: 20MB | TDP: 65W",
+    "aliases": [
+      "SRMBN",
+      "BX8071513400F"
+    ]
+  },
+  "I5-14400F": {
+    "ma_linh_kien": "I5-14400F",
+    "loai_linh_kien": "CPU",
+    "hang_san_xuat": "INTEL",
+    "ten_goi": "Vi xử lý CPU Intel Core i5-14400F",
+    "cong_dung": "Bộ xử lý Intel thế hệ 14 hiệu năng cao cho máy tính bàn chơi game và đồ họa.",
+    "thong_so": "Socket: LGA 1700 | 10 nhân 16 luồng | Xung nhịp tối đa: 4.7 GHz | Cache: 20MB | TDP: 65W",
+    "aliases": [
+      "SRN47",
+      "BX8071514400F"
+    ]
+  },
+  "I7-12700K": {
+    "ma_linh_kien": "I7-12700K",
+    "loai_linh_kien": "CPU",
+    "hang_san_xuat": "INTEL",
+    "ten_goi": "Vi xử lý CPU Intel Core i7-12700K",
+    "cong_dung": "Bộ xử lý cao cấp mở khóa hệ số nhân hỗ trợ ép xung, tích hợp nhân đồ họa UHD 770.",
+    "thong_so": "Socket: LGA 1700 | 12 nhân 20 luồng | Xung nhịp tối đa: 5.0 GHz | Cache: 25MB | TDP: 125W",
+    "aliases": [
+      "SRL4N",
+      "BX8071512700K"
+    ]
+  },
+  "I7-14700K": {
+    "ma_linh_kien": "I7-14700K",
+    "loai_linh_kien": "CPU",
+    "hang_san_xuat": "INTEL",
+    "ten_goi": "Vi xử lý CPU Intel Core i7-14700K",
+    "cong_dung": "Bộ xử lý chuyên dụng cho Workstation dựng phim 4K, render 3D và PC Gaming cao cấp.",
+    "thong_so": "Socket: LGA 1700 | 20 nhân 28 luồng | Xung nhịp tối đa: 5.6 GHz | Cache: 33MB | TDP: 125W",
+    "aliases": [
+      "SRN3X",
+      "BX8071514700K"
+    ]
+  },
+  "100-000000927": {
+    "ma_linh_kien": "100-000000927",
+    "loai_linh_kien": "CPU",
+    "hang_san_xuat": "AMD",
+    "ten_goi": "Vi xử lý CPU AMD Ryzen 5 5600",
+    "cong_dung": "Bộ xử lý trung tâm kiến trúc Zen 3 tiết kiệm điện cho bo mạch chủ AMD AM4.",
+    "thong_so": "Socket: AM4 | 6 nhân 12 luồng | Xung nhịp tối đa: 4.4 GHz | Cache: 35MB | TDP: 65W",
+    "aliases": [
+      "RYZEN 5 5600",
+      "RYZEN55600",
+      "100-100000927BOX"
+    ]
+  },
+  "100-000000593": {
+    "ma_linh_kien": "100-000000593",
+    "loai_linh_kien": "CPU",
+    "hang_san_xuat": "AMD",
+    "ten_goi": "Vi xử lý CPU AMD Ryzen 5 7500F",
+    "cong_dung": "Bộ xử lý kiến trúc Zen 4 hỗ trợ RAM DDR5 và PCIe 5.0 cho PC Gaming thế hệ mới.",
+    "thong_so": "Socket: AM5 | 6 nhân 12 luồng | Xung nhịp tối đa: 5.0 GHz | Cache: 38MB | TDP: 65W",
+    "aliases": [
+      "RYZEN 5 7500F",
+      "RYZEN57500F",
+      "100-100000597BOX"
+    ]
+  },
+  "100-000000910": {
+    "ma_linh_kien": "100-000000910",
+    "loai_linh_kien": "CPU",
+    "hang_san_xuat": "AMD",
+    "ten_goi": "Vi xử lý CPU AMD Ryzen 7 7800X3D",
+    "cong_dung": "Bộ xử lý trang bị bộ nhớ đệm 3D V-Cache chuyên trị các tựa game đòi hỏi FPS cực cao.",
+    "thong_so": "Socket: AM5 | 8 nhân 16 luồng | Xung nhịp tối đa: 5.0 GHz | Cache: 104MB | TDP: 120W",
+    "aliases": [
+      "RYZEN 7 7800X3D",
+      "RYZEN77800X3D",
+      "100-100000910WOF"
+    ]
+  },
+  "PH-GTX1650-O4GD6-P": {
+    "ma_linh_kien": "PH-GTX1650-O4GD6-P",
+    "loai_linh_kien": "GPU",
+    "hang_san_xuat": "ASUS",
+    "ten_goi": "Card đồ họa ASUS Phoenix GeForce GTX 1650 OC 4GB GDDR6",
+    "cong_dung": "Card đồ họa nhỏ gọn 1 quạt chuyên nâng cấp PC văn phòng và chơi game eSports cơ bản.",
+    "thong_so": "VRAM: 4GB GDDR6 | Bus: 128-bit | Giao tiếp: PCIe 3.0 x16 | Nguồn khuyến nghị: 300W",
+    "aliases": [
+      "GTX 1650",
+      "GTX1650",
+      "PH-GTX1650",
+      "90YV0EZ2-M0NA00"
+    ]
+  },
+  "GTX 1660 SUPER VENTUS XS OC": {
+    "ma_linh_kien": "GTX 1660 SUPER VENTUS XS OC",
+    "loai_linh_kien": "GPU",
+    "hang_san_xuat": "MSI",
+    "ten_goi": "Card đồ họa MSI GeForce GTX 1660 SUPER VENTUS XS OC 6GB",
+    "cong_dung": "Card đồ họa tầm trung phổ thông cho game Full HD và chỉnh sửa ảnh/video nhẹ.",
+    "thong_so": "VRAM: 6GB GDDR6 | Bus: 192-bit | Giao tiếp: PCIe 3.0 x16 | Nguồn khuyến nghị: 450W",
+    "aliases": [
+      "GTX 1660 SUPER",
+      "GTX1660SUPER",
+      "V375-279R",
+      "912-V375-279"
+    ]
+  },
+  "DUAL-RTX3060-O12G-V2": {
+    "ma_linh_kien": "DUAL-RTX3060-O12G-V2",
+    "loai_linh_kien": "GPU",
+    "hang_san_xuat": "ASUS",
+    "ten_goi": "Card đồ họa ASUS Dual GeForce RTX 3060 V2 OC 12GB",
+    "cong_dung": "Xử lý đồ họa 3D, dựng phim, AI cơ bản nhờ dung lượng VRAM lớn 12GB.",
+    "thong_so": "VRAM: 12GB GDDR6 | Bus: 192-bit | Giao tiếp: PCIe 4.0 x16 | Nguồn khuyến nghị: 650W",
+    "aliases": [
+      "RTX 3060",
+      "RTX3060",
+      "DUAL-RTX3060",
+      "90YV0GB2-M0NA10"
+    ]
+  },
+  "GV-N3060EAGLE OC-12GD": {
+    "ma_linh_kien": "GV-N3060EAGLE OC-12GD",
+    "loai_linh_kien": "GPU",
+    "hang_san_xuat": "GIGABYTE",
+    "ten_goi": "Card đồ họa GIGABYTE GeForce RTX 3060 EAGLE OC 12GB",
+    "cong_dung": "Xử lý hình ảnh, thiết kế đồ họa và chơi game mượt mà ở thiết lập cao.",
+    "thong_so": "VRAM: 12GB GDDR6 | Bus: 192-bit | Giao tiếp: PCIe 4.0 x16 | Nguồn khuyến nghị: 550W",
+    "aliases": [
+      "GV-N3060EAGLE",
+      "N3060EAGLE"
+    ]
+  },
+  "GV-N4060EAGLE OC-8GD": {
+    "ma_linh_kien": "GV-N4060EAGLE OC-8GD",
+    "loai_linh_kien": "GPU",
+    "hang_san_xuat": "GIGABYTE",
+    "ten_goi": "Card đồ họa GIGABYTE GeForce RTX 4060 EAGLE OC 8GB",
+    "cong_dung": "Card đồ họa thế hệ Ada Lovelace 3 quạt hỗ trợ DLSS 3 và Ray Tracing tiết kiệm điện.",
+    "thong_so": "VRAM: 8GB GDDR6 | Bus: 128-bit | Giao tiếp: PCIe 4.0 x8 | Nguồn khuyến nghị: 450W",
+    "aliases": [
+      "RTX 4060",
+      "RTX4060",
+      "GV-N4060EAGLE",
+      "N4060EAGLE"
+    ]
+  },
+  "RTX 4060 VENTUS 2X BLACK 8G OC": {
+    "ma_linh_kien": "RTX 4060 VENTUS 2X BLACK 8G OC",
+    "loai_linh_kien": "GPU",
+    "hang_san_xuat": "MSI",
+    "ten_goi": "Card đồ họa MSI GeForce RTX 4060 VENTUS 2X BLACK 8G OC",
+    "cong_dung": "Card đồ họa 2 quạt gọn nhẹ cho PC Gaming và sáng tạo nội dung.",
+    "thong_so": "VRAM: 8GB GDDR6 | Bus: 128-bit | Cổng xuất hình: 3x DisplayPort 1.4a, 1x HDMI 2.1",
+    "aliases": [
+      "V397-246R",
+      "RTX4060VENTUS",
+      "912-V397-246"
+    ]
+  },
+  "VCG40608DFXPB1-O": {
+    "ma_linh_kien": "VCG40608DFXPB1-O",
+    "loai_linh_kien": "GPU",
+    "hang_san_xuat": "PNY",
+    "ten_goi": "Card đồ họa PNY GeForce RTX 4060 8GB XLR8 Gaming Verto",
+    "cong_dung": "Card đồ họa PNY dòng XLR8 tối ưu cho chơi game 1080p, DLSS 3 và đồ họa tầm trung.",
+    "thong_so": "VRAM: 8GB GDDR6 | Bus: 128-bit | Giao tiếp: PCIe 4.0 x8 | Dòng: XLR8 Gaming Verto",
+    "aliases": [
+      "PNY RTX 4060",
+      "XLR8 RTX 4060",
+      "VCG40608DFXPB1"
+    ]
+  },
+  "DUAL-RTX4070-O12G": {
+    "ma_linh_kien": "DUAL-RTX4070-O12G",
+    "loai_linh_kien": "GPU",
+    "hang_san_xuat": "ASUS",
+    "ten_goi": "Card đồ họa ASUS Dual GeForce RTX 4070 OC 12GB",
+    "cong_dung": "Card đồ họa hiệu năng cao cho chơi game độ phân giải 2K và render 3D chuyên nghiệp.",
+    "thong_so": "VRAM: 12GB GDDR6X | Bus: 192-bit | Giao tiếp: PCIe 4.0 x16 | Nguồn khuyến nghị: 650W",
+    "aliases": [
+      "RTX 4070",
+      "RTX4070",
+      "DUAL-RTX4070",
+      "90YV0IZ0-M0NA00"
+    ]
+  },
+  "RTX 4070 SUPER 12G GAMING X SLIM": {
+    "ma_linh_kien": "RTX 4070 SUPER 12G GAMING X SLIM",
+    "loai_linh_kien": "GPU",
+    "hang_san_xuat": "MSI",
+    "ten_goi": "Card đồ họa MSI GeForce RTX 4070 SUPER 12G GAMING X SLIM",
+    "cong_dung": "Card đồ họa thiết kế mỏng 3 quạt hiệu năng vượt trội cho 2K Gaming và AI.",
+    "thong_so": "VRAM: 12GB GDDR6X | Bus: 192-bit | Giao tiếp: PCIe 4.0 x16 | Nguồn khuyến nghị: 650W",
+    "aliases": [
+      "RTX 4070 SUPER",
+      "RTX4070SUPER",
+      "V513-444R",
+      "912-V513-444"
+    ]
+  },
+  "RX6600 CLD 8G": {
+    "ma_linh_kien": "RX6600 CLD 8G",
+    "loai_linh_kien": "GPU",
+    "hang_san_xuat": "ASROCK",
+    "ten_goi": "Card đồ họa ASRock Radeon RX 6600 Challenger D 8GB",
+    "cong_dung": "Card đồ họa kiến trúc RDNA 2 tối ưu hiệu năng/giá thành cho gaming Full HD.",
+    "thong_so": "VRAM: 8GB GDDR6 | Bus: 128-bit | Giao tiếp: PCIe 4.0 x8 | Nguồn khuyến nghị: 500W",
+    "aliases": [
+      "RX 6600",
+      "RX6600",
+      "90-GA2RZZ-00UANF"
+    ]
+  },
+  "GV-R76GAMING OC-8GD": {
+    "ma_linh_kien": "GV-R76GAMING OC-8GD",
+    "loai_linh_kien": "GPU",
+    "hang_san_xuat": "GIGABYTE",
+    "ten_goi": "Card đồ họa GIGABYTE Radeon RX 7600 GAMING OC 8GB",
+    "cong_dung": "Xử lý đồ họa kiến trúc RDNA 3 với hệ thống tản nhiệt 3 quạt Windforce.",
+    "thong_so": "VRAM: 8GB GDDR6 | Bus: 128-bit | Giao tiếp: PCIe 4.0 x8 | Nguồn khuyến nghị: 550W",
+    "aliases": [
+      "RX 7600",
+      "RX7600",
+      "GV-R76GAMING",
+      "R76GAMING"
+    ]
+  },
+  "M471A1K43DB1-CWE": {
+    "ma_linh_kien": "M471A1K43DB1-CWE",
+    "loai_linh_kien": "RAM",
+    "hang_san_xuat": "SAMSUNG",
+    "ten_goi": "RAM Laptop Samsung 8GB DDR4 3200MHz",
+    "cong_dung": "Bộ nhớ truy cập ngẫu nhiên gắn trong cho Laptop, tăng khả năng chạy đa nhiệm.",
+    "thong_so": "Dung lượng: 8GB | Chuẩn: DDR4 SO-DIMM | Bus: 3200MHz | Điện áp: 1.2V",
+    "aliases": [
+      "M471A1K43DB1",
+      "PC4-3200AA-SA2"
+    ]
+  },
+  "M471A2K43CB1-CWE": {
+    "ma_linh_kien": "M471A2K43CB1-CWE",
+    "loai_linh_kien": "RAM",
+    "hang_san_xuat": "SAMSUNG",
+    "ten_goi": "RAM Laptop Samsung 16GB DDR4 3200MHz",
+    "cong_dung": "Bộ nhớ RAM dung lượng cao cho Laptop đồ họa, lập trình và chơi game.",
+    "thong_so": "Dung lượng: 16GB | Chuẩn: DDR4 SO-DIMM | Bus: 3200MHz | Điện áp: 1.2V",
+    "aliases": [
+      "M471A2K43CB1",
+      "M471A2K43DB1-CWE"
+    ]
+  },
+  "HMA81GS6DJR8N-XN": {
+    "ma_linh_kien": "HMA81GS6DJR8N-XN",
+    "loai_linh_kien": "RAM",
+    "hang_san_xuat": "SK HYNIX",
+    "ten_goi": "RAM Laptop SK Hynix 8GB DDR4 3200MHz",
+    "cong_dung": "Bộ nhớ truy cập ngẫu nhiên theo máy (OEM) cho Laptop văn phòng và Gaming.",
+    "thong_so": "Dung lượng: 8GB | Chuẩn: DDR4 SO-DIMM | Bus: 3200MHz | Điện áp: 1.2V",
+    "aliases": [
+      "HMA81GS6DJR8N"
+    ]
+  },
+  "M425R1GB4BB0-CQKOL": {
+    "ma_linh_kien": "M425R1GB4BB0-CQKOL",
+    "loai_linh_kien": "RAM",
+    "hang_san_xuat": "SAMSUNG",
+    "ten_goi": "RAM Laptop Samsung 8GB DDR5 4800MHz",
+    "cong_dung": "Bộ nhớ RAM thế hệ mới DDR5 băng thông cao cho các dòng Laptop đời mới.",
+    "thong_so": "Dung lượng: 8GB | Chuẩn: DDR5 SO-DIMM | Bus: 4800MHz | Điện áp: 1.1V",
+    "aliases": [
+      "M425R1GB4BB0",
+      "PC5-4800B-SA0"
+    ]
+  },
+  "KF432C16BB/8": {
+    "ma_linh_kien": "KF432C16BB/8",
+    "loai_linh_kien": "RAM",
+    "hang_san_xuat": "KINGSTON",
+    "ten_goi": "RAM PC Kingston FURY Beast 8GB DDR4 3200MHz",
+    "cong_dung": "Bộ nhớ trong có tản nhiệt nhôm cho PC, hỗ trợ cấu hình ép xung Intel XMP.",
+    "thong_so": "Dung lượng: 8GB | Chuẩn: DDR4 UDIMM | Bus: 3200MHz | Độ trễ: CL16",
+    "aliases": [
+      "KF432C16BB",
+      "9905702"
+    ]
+  },
+  "KF432C16BB1/16": {
+    "ma_linh_kien": "KF432C16BB1/16",
+    "loai_linh_kien": "RAM",
+    "hang_san_xuat": "KINGSTON",
+    "ten_goi": "RAM PC Kingston FURY Beast 16GB DDR4 3200MHz",
+    "cong_dung": "Bộ nhớ trong hiệu năng cao cho máy tính để bàn Gaming và Workstation.",
+    "thong_so": "Dung lượng: 16GB | Chuẩn: DDR4 UDIMM | Bus: 3200MHz | Độ trễ: CL16",
+    "aliases": [
+      "KF432C16BB1"
+    ]
+  },
+  "CMK16GX4M2B3200C16": {
+    "ma_linh_kien": "CMK16GX4M2B3200C16",
+    "loai_linh_kien": "RAM",
+    "hang_san_xuat": "CORSAIR",
+    "ten_goi": "RAM PC Corsair Vengeance LPX 16GB (2x8GB) DDR4 3200MHz",
+    "cong_dung": "Bộ nhớ RAM tản nhiệt chiều cao thấp chuyên dụng cho PC lắp tản nhiệt khí cỡ lớn.",
+    "thong_so": "Dung lượng: 16GB (2x8GB) | Chuẩn: DDR4 UDIMM | Bus: 3200MHz | Điện áp: 1.35V",
+    "aliases": [
+      "CMK8GX4M1E3200C16"
+    ]
+  },
+  "CMK32GX5M2B5600C36": {
+    "ma_linh_kien": "CMK32GX5M2B5600C36",
+    "loai_linh_kien": "RAM",
+    "hang_san_xuat": "CORSAIR",
+    "ten_goi": "RAM PC Corsair Vengeance 32GB (2x16GB) DDR5 5600MHz",
+    "cong_dung": "Kit RAM DDR5 dung lượng lớn tối ưu cho các hệ thống Intel Gen 13/14 và AMD AM5.",
+    "thong_so": "Dung lượng: 32GB (2x16GB) | Chuẩn: DDR5 UDIMM | Bus: 5600MHz | Độ trễ: CL36",
+    "aliases": [
+      "CMK32GX5M2B5600"
+    ]
+  },
+  "MD32GK2D4320016AXR": {
+    "ma_linh_kien": "MD32GK2D4320016AXR",
+    "loai_linh_kien": "RAM",
+    "hang_san_xuat": "PNY",
+    "ten_goi": "RAM PC PNY XLR8 Gaming 32GB (2x16GB) DDR4 3200MHz",
+    "cong_dung": "Kit RAM PNY dòng XLR8 cho PC Gaming và đa nhiệm dung lượng 32GB.",
+    "thong_so": "Dung lượng: 32GB (2x16GB) | Chuẩn: DDR4 UDIMM | Bus: 3200MHz | CL16",
+    "aliases": [
+      "PNY XLR8 32GB",
+      "MD32GK2D43200"
+    ]
+  },
+  "MZ-V8V500": {
+    "ma_linh_kien": "MZ-V8V500",
+    "loai_linh_kien": "SSD",
+    "hang_san_xuat": "SAMSUNG",
+    "ten_goi": "Ổ cứng SSD Samsung 980 500GB NVMe M.2",
+    "cong_dung": "Lưu trữ hệ điều hành, phần mềm và dữ liệu tốc độ cao cho PC/Laptop.",
+    "thong_so": "Dung lượng: 500GB | Chuẩn: M.2 2280 PCIe Gen 3.0 x4 | Đọc/Ghi: 3100/2600 MB/s",
+    "aliases": [
+      "MZ-V8V500BW",
+      "MZVLB512HBJQ"
+    ]
+  },
+  "MZ-V8P1T0": {
+    "ma_linh_kien": "MZ-V8P1T0",
+    "loai_linh_kien": "SSD",
+    "hang_san_xuat": "SAMSUNG",
+    "ten_goi": "Ổ cứng SSD Samsung 980 PRO 1TB NVMe PCIe 4.0",
+    "cong_dung": "Ổ cứng tốc độ siêu cao chuyên dụng cho dựng phim 4K, đồ họa nặng và PS5.",
+    "thong_so": "Dung lượng: 1TB | Chuẩn: M.2 2280 PCIe Gen 4.0 x4 | Đọc/Ghi: 7000/5000 MB/s",
+    "aliases": [
+      "MZ-V8P1T0BW",
+      "MZVL21T0HCLR"
+    ]
+  },
+  "MZ-V9P1T0": {
+    "ma_linh_kien": "MZ-V9P1T0",
+    "loai_linh_kien": "SSD",
+    "hang_san_xuat": "SAMSUNG",
+    "ten_goi": "Ổ cứng SSD Samsung 990 PRO 1TB NVMe PCIe 4.0",
+    "cong_dung": "Ổ cứng SSD PCIe 4.0 hiệu năng đầu bảng cho Workstation, AI và Gaming.",
+    "thong_so": "Dung lượng: 1TB | Chuẩn: M.2 2280 PCIe Gen 4.0 x4 | Đọc/Ghi: 7450/6900 MB/s",
+    "aliases": [
+      "MZ-V9P1T0BW",
+      "MZVL21T0HDLU"
+    ]
+  },
+  "SNV2S/500G": {
+    "ma_linh_kien": "SNV2S/500G",
+    "loai_linh_kien": "SSD",
+    "hang_san_xuat": "KINGSTON",
+    "ten_goi": "Ổ cứng SSD Kingston NV2 500GB NVMe PCIe 4.0",
+    "cong_dung": "Ổ cứng thể rắn gắn trong chuẩn M.2 tiết kiệm điện năng cho Laptop và PC.",
+    "thong_so": "Dung lượng: 500GB | Chuẩn: M.2 2280 PCIe Gen 4.0 x4 | Đọc/Ghi: 3500/2100 MB/s",
+    "aliases": [
+      "SNV2S500G",
+      "OM8PDP3512B"
+    ]
+  },
+  "WDS500G3B0C": {
+    "ma_linh_kien": "WDS500G3B0C",
+    "loai_linh_kien": "SSD",
+    "hang_san_xuat": "WD",
+    "ten_goi": "Ổ cứng SSD WD Blue SN570 500GB NVMe",
+    "cong_dung": "Ổ cứng lưu trữ ổn định cho sáng tạo nội dung và máy tính văn phòng.",
+    "thong_so": "Dung lượng: 500GB | Chuẩn: M.2 2280 PCIe Gen 3.0 x4 | Đọc/Ghi: 3500/2300 MB/s",
+    "aliases": [
+      "SN570",
+      "SDAPNUW-512G"
+    ]
+  },
+  "WDS100T2X0E": {
+    "ma_linh_kien": "WDS100T2X0E",
+    "loai_linh_kien": "SSD",
+    "hang_san_xuat": "WD",
+    "ten_goi": "Ổ cứng SSD WD Black SN850X 1TB NVMe PCIe 4.0",
+    "cong_dung": "Ổ cứng hiệu năng cao tối ưu độ trễ thấp chuyên dụng cho PC Gaming.",
+    "thong_so": "Dung lượng: 1TB | Chuẩn: M.2 2280 PCIe Gen 4.0 x4 | Đọc/Ghi: 7300/6300 MB/s",
+    "aliases": [
+      "SN850X",
+      "WDS100T2X0E-00BCA0"
+    ]
+  },
+  "M280CS3140-1TB-RB": {
+    "ma_linh_kien": "M280CS3140-1TB-RB",
+    "loai_linh_kien": "SSD",
+    "hang_san_xuat": "PNY",
+    "ten_goi": "Ổ cứng SSD PNY XLR8 CS3140 1TB M.2 NVMe PCIe Gen4 x4",
+    "cong_dung": "Ổ cứng SSD PNY tốc độ cao chuẩn M.2 NVMe cho PC, Laptop và PS5.",
+    "thong_so": "Dung lượng: 1TB | Chuẩn: M.2 2280 PCIe Gen 4.0 x4 | Đọc/Ghi: 7500/6850 MB/s",
+    "aliases": [
+      "CS3140",
+      "PNY CS3140",
+      "M280CS3140"
+    ]
+  },
+  "SA400S37/240G": {
+    "ma_linh_kien": "SA400S37/240G",
+    "loai_linh_kien": "SSD",
+    "hang_san_xuat": "KINGSTON",
+    "ten_goi": "Ổ cứng SSD Kingston A400 240GB 2.5 inch SATA III",
+    "cong_dung": "Nâng cấp tốc độ khởi động Windows và ứng dụng cho Laptop/PC dùng cổng SATA.",
+    "thong_so": "Dung lượng: 240GB | Chuẩn: 2.5 inch SATA III 6Gb/s | Đọc/Ghi: 500/350 MB/s",
+    "aliases": [
+      "SA400S37",
+      "SUV500"
+    ]
+  },
+  "ST1000DM010": {
+    "ma_linh_kien": "ST1000DM010",
+    "loai_linh_kien": "HDD",
+    "hang_san_xuat": "SEAGATE",
+    "ten_goi": "Ổ cứng HDD Seagate BarraCuda 1TB 3.5 inch",
+    "cong_dung": "Ổ cứng cơ dung lượng lớn chuyên lưu trữ dữ liệu, phim ảnh và tài liệu cho PC.",
+    "thong_so": "Dung lượng: 1TB | Kích thước: 3.5 inch SATA III | Tốc độ quay: 7200 RPM | Cache: 64MB",
+    "aliases": [
+      "1EP102-300",
+      "BARRACUDA1TB"
+    ]
+  },
+  "VG249Q3A": {
+    "ma_linh_kien": "VG249Q3A",
+    "loai_linh_kien": "MONITOR",
+    "hang_san_xuat": "ASUS",
+    "ten_goi": "Màn hình Gaming ASUS TUF Gaming VG249Q3A 24 inch FHD 180Hz",
+    "cong_dung": "Hiển thị hình ảnh tốc độ phản hồi nhanh chuyên dụng cho game bắn súng và eSports.",
+    "thong_so": "Kích thước: 23.8 inch | Tấm nền: Fast IPS | Độ phân giải: 1920x1080 | Tần số quét: 180Hz | 1ms",
+    "aliases": [
+      "90LM09B0-B01170",
+      "TUFVG249Q3A"
+    ]
+  },
+  "VG27AQ3A": {
+    "ma_linh_kien": "VG27AQ3A",
+    "loai_linh_kien": "MONITOR",
+    "hang_san_xuat": "ASUS",
+    "ten_goi": "Màn hình Gaming ASUS TUF Gaming VG27AQ3A 27 inch 2K 180Hz",
+    "cong_dung": "Màn hình độ phân giải cao 2K sắc nét cho cả chơi game AAA lẫn làm việc đa cửa sổ.",
+    "thong_so": "Kích thước: 27 inch | Tấm nền: Fast IPS | Độ phân giải: 2560x1440 (QHD) | Tần số quét: 180Hz",
+    "aliases": [
+      "90LM0990-B01170",
+      "TUFVG27AQ3A"
+    ]
+  },
+  "24GN65R-B": {
+    "ma_linh_kien": "24GN65R-B",
+    "loai_linh_kien": "MONITOR",
+    "hang_san_xuat": "LG",
+    "ten_goi": "Màn hình Gaming LG UltraGear 24GN65R-B 24 inch FHD 144Hz",
+    "cong_dung": "Màn hình chiến game hỗ trợ HDR10, chân đế xoay dọc linh hoạt và màu sắc chuẩn IPS.",
+    "thong_so": "Kích thước: 23.8 inch | Tấm nền: IPS | Độ phân giải: 1920x1080 | Tần số quét: 144Hz | 1ms GtG",
+    "aliases": [
+      "24GN65R",
+      "24GN650-B"
+    ]
+  },
+  "27GP850-B": {
+    "ma_linh_kien": "27GP850-B",
+    "loai_linh_kien": "MONITOR",
+    "hang_san_xuat": "LG",
+    "ten_goi": "Màn hình Gaming LG UltraGear 27GP850-B 27 inch 2K Nano IPS",
+    "cong_dung": "Màn hình cao cấp dải màu rộng DCI-P3 98% phục vụ song song Gaming 2K và chỉnh sửa ảnh/video.",
+    "thong_so": "Kích thước: 27 inch | Tấm nền: Nano IPS | Độ phân giải: 2560x1440 | Tần số quét: 165Hz (OC 180Hz)",
+    "aliases": [
+      "27GP850",
+      "27GP850-B.ATV"
+    ]
+  },
+  "U2424H": {
+    "ma_linh_kien": "U2424H",
+    "loai_linh_kien": "MONITOR",
+    "hang_san_xuat": "DELL",
+    "ten_goi": "Màn hình đồ họa Dell UltraSharp U2424H 24 inch FHD 120Hz",
+    "cong_dung": "Màn hình văn phòng và thiết kế chuẩn màu cao cấp, bảo vệ mắt ComfortView Plus.",
+    "thong_so": "Kích thước: 23.8 inch | Tấm nền: IPS | Độ phân giải: 1920x1080 | Tần số quét: 120Hz | 100% sRGB",
+    "aliases": [
+      "DELLU2424H",
+      "210-BKFF"
+    ]
+  },
+  "U2723QE": {
+    "ma_linh_kien": "U2723QE",
+    "loai_linh_kien": "MONITOR",
+    "hang_san_xuat": "DELL",
+    "ten_goi": "Màn hình đồ họa Dell UltraSharp U2723QE 27 inch 4K IPS Black",
+    "cong_dung": "Màn hình chuyên nghiệp độ tương phản cao 2000:1 tích hợp hub USB-C sạc 90W cho MacBook/Laptop.",
+    "thong_so": "Kích thước: 27 inch | Tấm nền: IPS Black | Độ phân giải: 3840x2160 (4K UHD) | 98% DCI-P3",
+    "aliases": [
+      "DELLU2723QE",
+      "210-BDPH"
+    ]
+  },
+  "LS24C330GAEXXV": {
+    "ma_linh_kien": "LS24C330GAEXXV",
+    "loai_linh_kien": "MONITOR",
+    "hang_san_xuat": "SAMSUNG",
+    "ten_goi": "Màn hình Samsung Essential S3 S24C330 24 inch FHD 100Hz",
+    "cong_dung": "Màn hình học tập, làm việc văn phòng và giải trí mượt mà với tần số quét 100Hz.",
+    "thong_so": "Kích thước: 24 inch | Tấm nền: IPS | Độ phân giải: 1920x1080 | Tần số quét: 100Hz",
+    "aliases": [
+      "S24C330",
+      "LS24C330"
+    ]
+  },
+  "G24F 2": {
+    "ma_linh_kien": "G24F 2",
+    "loai_linh_kien": "MONITOR",
+    "hang_san_xuat": "GIGABYTE",
+    "ten_goi": "Màn hình Gaming GIGABYTE G24F 2 24 inch FHD 165Hz",
+    "cong_dung": "Màn hình chơi game phổ thông tấm nền SS IPS tốc độ cao và độ phủ màu 125% sRGB.",
+    "thong_so": "Kích thước: 23.8 inch | Tấm nền: SS IPS | Độ phân giải: 1920x1080 | Tần số quét: 165Hz (OC 180Hz)",
+    "aliases": [
+      "G24F2",
+      "20VM0-G24F2-1EK"
+    ]
+  },
+  "910-005823": {
+    "ma_linh_kien": "910-005823",
+    "loai_linh_kien": "MOUSE",
+    "hang_san_xuat": "LOGITECH",
+    "ten_goi": "Chuột Gaming Logitech G102 Lightsync RGB (Đen)",
+    "cong_dung": "Chuột có dây phổ thông cho học tập, văn phòng và chơi game eSports cơ bản.",
+    "thong_so": "Cảm biến: 8.000 DPI | Kết nối: Có dây USB | Trọng lượng: 85g | LED RGB Lightsync",
+    "aliases": [
+      "G102",
+      "M-U0058",
+      "910-005802"
+    ]
+  },
+  "910-005284": {
+    "ma_linh_kien": "910-005284",
+    "loai_linh_kien": "MOUSE",
+    "hang_san_xuat": "LOGITECH",
+    "ten_goi": "Chuột Gaming không dây Logitech G304 Lightspeed",
+    "cong_dung": "Chuột không dây độ trễ thấp 1ms dùng pin AA, gọn nhẹ dễ mang theo.",
+    "thong_so": "Cảm biến: HERO 12.000 DPI | Kết nối: Wireless Lightspeed 2.4GHz | Trọng lượng: 99g",
+    "aliases": [
+      "G304",
+      "G305",
+      "M-R0071",
+      "910-005280"
+    ]
+  },
+  "910-005882": {
+    "ma_linh_kien": "910-005882",
+    "loai_linh_kien": "MOUSE",
+    "hang_san_xuat": "LOGITECH",
+    "ten_goi": "Chuột Gaming siêu nhẹ Logitech G Pro X Superlight",
+    "cong_dung": "Chuột không dây thi đấu eSports chuyên nghiệp siêu nhẹ dưới 63 gram.",
+    "thong_so": "Cảm biến: HERO 25K (25.600 DPI) | Kết nối: Wireless Lightspeed | Trọng lượng: <63g",
+    "aliases": [
+      "M-R0083",
+      "910-005878",
+      "GPROXSUPERLIGHT"
+    ]
+  },
+  "910-006562": {
+    "ma_linh_kien": "910-006562",
+    "loai_linh_kien": "MOUSE",
+    "hang_san_xuat": "LOGITECH",
+    "ten_goi": "Chuột công thái học không dây Logitech MX Master 3S",
+    "cong_dung": "Chuột cao cấp tối ưu cho lập trình, dựng phim và làm việc văn phòng đa thiết bị.",
+    "thong_so": "Cảm biến: Darkfield 8.000 DPI (chạy trên kính) | Kết nối: Bluetooth / Logi Bolt | Con lăn MagSpeed",
+    "aliases": [
+      "MXMASTER3S",
+      "MR0077",
+      "910-006556"
+    ]
+  },
+  "RZ01-03850100-R3M1": {
+    "ma_linh_kien": "RZ01-03850100-R3M1",
+    "loai_linh_kien": "MOUSE",
+    "hang_san_xuat": "RAZER",
+    "ten_goi": "Chuột Gaming Razer DeathAdder Essential (Đen)",
+    "cong_dung": "Chuột có dây thiết kế công thái học ôm tay cho người thuận tay phải.",
+    "thong_so": "Cảm biến: Quang học 6.400 DPI | Kết nối: Có dây USB | Trọng lượng: 96g | 5 nút lập trình",
+    "aliases": [
+      "RZ01-0385",
+      "DEATHADDERESSENTIAL"
+    ]
+  },
+  "RZ01-04630100-R3A1": {
+    "ma_linh_kien": "RZ01-04630100-R3A1",
+    "loai_linh_kien": "MOUSE",
+    "hang_san_xuat": "RAZER",
+    "ten_goi": "Chuột Gaming không dây Razer DeathAdder V3 Pro",
+    "cong_dung": "Chuột eSports công thái học không dây siêu nhẹ sử dụng switch quang học Gen-3.",
+    "thong_so": "Cảm biến: Focus Pro 30K DPI | Kết nối: Razer HyperSpeed Wireless | Trọng lượng: 63g",
+    "aliases": [
+      "RZ01-0463",
+      "DEATHADDERV3PRO"
+    ]
+  },
+  "RZ01-03210100-R3M1": {
+    "ma_linh_kien": "RZ01-03210100-R3M1",
+    "loai_linh_kien": "MOUSE",
+    "hang_san_xuat": "RAZER",
+    "ten_goi": "Chuột Gaming Razer Viper Mini",
+    "cong_dung": "Chuột đối xứng siêu nhẹ chuyên dụng cho game thủ có cỡ tay vừa và nhỏ.",
+    "thong_so": "Cảm biến: Quang học 8.500 DPI | Kết nối: Có dây Speedflex | Trọng lượng: 61g",
+    "aliases": [
+      "RZ01-0321",
+      "VIPERMINI"
+    ]
+  },
+  "CH-9315411-AP": {
+    "ma_linh_kien": "CH-9315411-AP",
+    "loai_linh_kien": "MOUSE",
+    "hang_san_xuat": "CORSAIR",
+    "ten_goi": "Chuột Gaming không dây Corsair Katar Pro Wireless",
+    "cong_dung": "Chuột đối xứng gọn nhẹ kết nối kép Wireless 2.4GHz và Bluetooth.",
+    "thong_so": "Cảm biến: PixArt PMW3325 10.000 DPI | Kết nối: Slipstream 2.4GHz / Bluetooth | Trọng lượng: 96g",
+    "aliases": [
+      "RGP0097",
+      "KATARPROWIRELESS"
+    ]
+  }
+}
