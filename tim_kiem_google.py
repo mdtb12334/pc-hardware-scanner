@@ -1,5 +1,6 @@
 import os
 import urllib.parse
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as HetGio, as_completed
 import requests
 from dotenv import load_dotenv
 
@@ -56,6 +57,14 @@ def _lay_ddgs_class():
         return None
 
 
+NGUON_TIM_KIEM = ("duckduckgo", "brave", "yahoo", "mojeek")
+_POOL_TIM = ThreadPoolExecutor(max_workers=8)
+
+
+def _hoi_mot_nguon(DDGSClass, nguon: str, query: str, max_results: int) -> list[dict]:
+    return list(DDGSClass(timeout=8).text(query, max_results=max_results, backend=nguon) or [])
+
+
 def tim_kiem_web_tu_dong(keywords: list[str], max_results: int = 4) -> list[dict[str, str]]:
     query = _gop_tu_khoa_khong_lap(keywords)
     if not query:
@@ -88,16 +97,33 @@ def tim_kiem_web_tu_dong(keywords: list[str], max_results: int = 4) -> list[dict
 
     DDGSClass = _lay_ddgs_class()
     if DDGSClass is not None:
+        # Hỏi nhiều nguồn cùng lúc: một nguồn lỗi hoặc chậm thì vẫn còn nguồn khác
+        viec = {
+            _POOL_TIM.submit(_hoi_mot_nguon, DDGSClass, nguon, f"{query} specs", max_results): nguon
+            for nguon in NGUON_TIM_KIEM
+        }
+        da_co: set[str] = set()
         try:
-            with DDGSClass() as ddgs:
-                results = ddgs.text(f"{query} specs", max_results=max_results) or []
+            for v in as_completed(viec, timeout=10):
+                try:
+                    results = v.result()
+                except Exception as exc:
+                    print(f"[TÌM WEB] {viec[v]} lỗi: {str(exc)[:150]}", flush=True)
+                    continue
+                print(f"[TÌM WEB] {viec[v]}: {len(results)} kết quả", flush=True)
                 for r in results:
+                    link = r.get("href", "")
+                    if link in da_co:
+                        continue
+                    da_co.add(link)
                     ket_qua.append({
                         "tieu_de": r.get("title", ""),
                         "mo_ta": r.get("body", ""),
-                        "lien_ket": r.get("href", "")
+                        "lien_ket": link
                     })
-        except Exception:
-            pass
+        except HetGio:
+            print("[TÌM WEB] Hết 10 giây, dùng các kết quả đã có.", flush=True)
+    else:
+        print("[TÌM WEB] Chưa cài ddgs, hãy chạy: pip install -U ddgs", flush=True)
 
     return ket_qua
