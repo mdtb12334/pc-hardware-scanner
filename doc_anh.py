@@ -1,35 +1,73 @@
+import io
 import os
+import threading
+from typing import Any
 import cv2
 import numpy as np
-from rapidocr_onnxruntime import RapidOCR
+from PIL import Image, UnidentifiedImageError
 
-_OCR_ENGINE: RapidOCR | None = None
+MAX_OCR_EDGE = 1024
+MAX_INPUT_PIXELS = 25_000_000
+Image.MAX_IMAGE_PIXELS = MAX_INPUT_PIXELS
+
+_OCR_ENGINE: Any = None
 _OCR_AVAILABLE: bool | None = None
+_OCR_LOCK = threading.Lock()
 
 
-def _lay_ocr_engine() -> RapidOCR | None:
+def _lay_ocr_engine() -> Any:
     global _OCR_ENGINE, _OCR_AVAILABLE
     if _OCR_AVAILABLE is False:
         return None
-    if _OCR_ENGINE is None:
-        try:
-            _OCR_ENGINE = RapidOCR()
-            _OCR_AVAILABLE = True
-        except Exception:
-            _OCR_AVAILABLE = False
+    if _OCR_ENGINE is not None:
+        return _OCR_ENGINE
+    with _OCR_LOCK:
+        if _OCR_AVAILABLE is False:
             return None
+        if _OCR_ENGINE is None:
+            try:
+                from rapidocr_onnxruntime import RapidOCR
+
+                _OCR_ENGINE = RapidOCR()
+                _OCR_AVAILABLE = True
+            except Exception:
+                _OCR_AVAILABLE = False
+                return None
     return _OCR_ENGINE
 
 
+def _chon_che_do_decode(max_dim: int) -> int:
+    if max_dim > MAX_OCR_EDGE * 4:
+        return cv2.IMREAD_REDUCED_COLOR_4
+    if max_dim > MAX_OCR_EDGE * 2:
+        return cv2.IMREAD_REDUCED_COLOR_2
+    return cv2.IMREAD_COLOR
+
+
 def _tien_xu_ly_anh(image_bytes: bytes) -> np.ndarray | None:
+    try:
+        with Image.open(io.BytesIO(image_bytes)) as pil_img:
+            w_orig, h_orig = pil_img.size
+    except Image.DecompressionBombError as exc:
+        raise ValueError(f"Ảnh vượt quá giới hạn kích thước cho phép ({MAX_INPUT_PIXELS:,} pixels).") from exc
+    except (UnidentifiedImageError, OSError, ValueError):
+        return None
+
+    if w_orig <= 0 or h_orig <= 0 or (w_orig * h_orig) > MAX_INPUT_PIXELS:
+        raise ValueError(f"Ảnh vượt quá giới hạn độ phân giải tối đa ({MAX_INPUT_PIXELS:,} pixels).")
+
     nparr = np.frombuffer(image_bytes, np.uint8)
-    img = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
+    decode_flag = _chon_che_do_decode(max(w_orig, h_orig))
+    img = cv2.imdecode(nparr, decode_flag)
+    if img is None and decode_flag != cv2.IMREAD_COLOR:
+        img = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
+    del nparr
     if img is None:
         return None
 
     h, w = img.shape[:2]
-    if max(h, w) > 1600:
-        scale = 1600 / max(h, w)
+    if max(h, w) > MAX_OCR_EDGE:
+        scale = MAX_OCR_EDGE / max(h, w)
         img = cv2.resize(img, (int(w * scale), int(h * scale)), interpolation=cv2.INTER_AREA)
 
     lab = cv2.cvtColor(img, cv2.COLOR_BGR2LAB)
@@ -37,9 +75,11 @@ def _tien_xu_ly_anh(image_bytes: bytes) -> np.ndarray | None:
     clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
     l_enhanced = clahe.apply(l_channel)
     img_balanced = cv2.cvtColor(cv2.merge((l_enhanced, a_channel, b_channel)), cv2.COLOR_LAB2BGR)
+    del img, lab, l_channel, a_channel, b_channel, l_enhanced
 
     gaussian = cv2.GaussianBlur(img_balanced, (0, 0), 2.0)
     sharpened = cv2.addWeighted(img_balanced, 1.5, gaussian, -0.5, 0)
+    del img_balanced, gaussian
     return sharpened
 
 

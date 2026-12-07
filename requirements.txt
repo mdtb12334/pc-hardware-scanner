@@ -6,6 +6,8 @@ rapidocr_onnxruntime
 rapidfuzz
 opencv-python-headless
 numpy
+pillow
 ddgs
 duckduckgo-search
 requests
+httpx

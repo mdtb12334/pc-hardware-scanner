@@ -1,16 +1,37 @@
+import io
 import os
-import cv2
-import numpy as np
-from fastapi import FastAPI, File, UploadFile, HTTPException
-from fastapi.responses import FileResponse
-from fastapi.staticfiles import StaticFiles
+from dotenv import load_dotenv
+from fastapi import FastAPI, File, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from PIL import Image, UnidentifiedImageError
 from starlette.concurrency import run_in_threadpool
 
-from doc_anh import doc_chu, la_che_do_mau
-from loc_ma import tim_ma, rut_trich_keywords_kwe
+from doc_anh import MAX_INPUT_PIXELS, doc_chu, la_che_do_mau
 from kho_du_lieu import tra_cuu
+from loc_ma import rut_trich_keywords_kwe, tim_ma
 from tim_kiem_google import tao_link_google_search
+
+load_dotenv()
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+STATIC_DIR = os.path.join(BASE_DIR, "static")
+INDEX_HTML_PATH = os.path.join(STATIC_DIR, "index.html")
+
+
+def _lay_gioi_han_mb() -> int:
+    try:
+        return max(1, int(os.environ.get("MAX_IMAGE_SIZE_MB", "10")))
+    except ValueError:
+        return 10
+
+
+MAX_IMAGE_SIZE_MB = _lay_gioi_han_mb()
+MAX_IMAGE_BYTES = MAX_IMAGE_SIZE_MB * 1024 * 1024
+MAX_IMAGE_PIXELS = MAX_INPUT_PIXELS
+Image.MAX_IMAGE_PIXELS = MAX_IMAGE_PIXELS
+UPLOAD_CHUNK_SIZE = 1024 * 1024
 
 app = FastAPI(title="Hệ thống Nhận diện Linh kiện AI (RapidOCR + Domain-aware KWE + Regex + RapidFuzz)")
 
@@ -21,54 +42,160 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-os.makedirs("static", exist_ok=True)
-app.mount("/static", StaticFiles(directory="static"), name="static")
+os.makedirs(STATIC_DIR, exist_ok=True)
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+
+
+async def _doc_file_co_gioi_han(file: UploadFile, max_bytes: int) -> bytes:
+    """Đọc tệp tải lên theo từng đoạn và dừng sớm nếu vượt quá giới hạn RAM."""
+    chunks: list[bytes] = []
+    total = 0
+    while True:
+        chunk = await file.read(UPLOAD_CHUNK_SIZE)
+        if not chunk:
+            break
+        total += len(chunk)
+        if total > max_bytes:
+            raise OverflowError(f"Ảnh vượt quá dung lượng tối đa cho phép ({MAX_IMAGE_SIZE_MB} MB).")
+        chunks.append(chunk)
+    return b"".join(chunks)
+
+
+def _kiem_tra_anh_hop_le(image_bytes: bytes) -> tuple[bool, str | None]:
+    """Xác thực header và độ phân giải ảnh bằng Pillow để không decode toàn bộ ma trận thừa vào RAM."""
+    try:
+        with Image.open(io.BytesIO(image_bytes)) as img:
+            w, h = img.size
+            if w <= 0 or h <= 0:
+                return False, "Kích thước ảnh không hợp lệ."
+            if w * h > MAX_IMAGE_PIXELS:
+                return False, f"Độ phân giải ảnh vượt quá giới hạn cho phép ({MAX_IMAGE_PIXELS // 1_000_000} MP)."
+            img.verify()
+        return True, None
+    except Image.DecompressionBombError:
+        return False, f"Độ phân giải ảnh vượt quá giới hạn cho phép ({MAX_IMAGE_PIXELS // 1_000_000} MP)."
+    except (UnidentifiedImageError, OSError, ValueError):
+        return False, "Vui lòng tải lên tệp hình ảnh hợp lệ."
 
 
 @app.get("/")
 async def trang_chu():
-    return FileResponse("static/index.html")
+    if not os.path.isfile(INDEX_HTML_PATH):
+        return JSONResponse(
+            status_code=404,
+            content={"thanh_cong": False, "detail": "Không tìm thấy giao diện static/index.html."},
+        )
+    return FileResponse(INDEX_HTML_PATH)
+
+
+@app.get("/health")
+async def health_check():
+    return {"status": "ok"}
 
 
 @app.post("/predict")
 async def predict(file: UploadFile = File(...)):
-    image_bytes = await file.read()
-    if not image_bytes:
-        raise HTTPException(status_code=400, detail="Tệp ảnh trống hoặc không hợp lệ.")
+    try:
+        image_bytes = await _doc_file_co_gioi_han(file, MAX_IMAGE_BYTES)
+    except OverflowError as exc:
+        return JSONResponse(
+            status_code=413,
+            content={"thanh_cong": False, "detail": str(exc)},
+        )
+    except Exception as exc:
+        return JSONResponse(
+            status_code=400,
+            content={"thanh_cong": False, "detail": f"Không thể đọc tệp tải lên: {str(exc)}"},
+        )
 
-    nparr = np.frombuffer(image_bytes, np.uint8)
-    decoded_check = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
-    if decoded_check is None:
-        raise HTTPException(status_code=400, detail="Vui lòng tải lên tệp hình ảnh hợp lệ.")
+    if not image_bytes:
+        return JSONResponse(
+            status_code=400,
+            content={"thanh_cong": False, "detail": "Tệp ảnh trống hoặc không hợp lệ."},
+        )
+
+    hop_le, ly_do_loi = _kiem_tra_anh_hop_le(image_bytes)
+    if not hop_le:
+        status_code = 413 if ly_do_loi and "vượt quá" in ly_do_loi else 400
+        return JSONResponse(
+            status_code=status_code,
+            content={"thanh_cong": False, "detail": ly_do_loi},
+        )
 
     try:
-        chu_ocr = await run_in_threadpool(doc_chu, image_bytes)
+        # Bước 1: Đọc chữ từ ảnh
+        chu_ocr_raw = await run_in_threadpool(doc_chu, image_bytes)
+        chu_ocr = chu_ocr_raw if isinstance(chu_ocr_raw, str) else str(chu_ocr_raw or "")
         che_do_mau = la_che_do_mau(chu_ocr)
 
+        if not chu_ocr.strip():
+            return {
+                "thanh_cong": False,
+                "che_do_mau": che_do_mau,
+                "chu_tho_ocr": "",
+                "ma_linh_kien": None,
+                "keywords_kwe": [],
+                "cau_truy_van_google": "",
+                "google_search_url": "https://www.google.com",
+                "du_lieu_kho": None,
+                "thong_bao": "Không đọc được chữ nào từ ảnh. Vui lòng thử ảnh rõ nét và đủ sáng hơn.",
+            }
+
+        # Bước 2: Lọc mã linh kiện và rút trích từ khóa kỹ thuật
+        ma_linh_kien = tim_ma(chu_ocr)
         keywords_kwe = rut_trich_keywords_kwe(chu_ocr, top_k=3)
+
+        # Bước 3: Tra cứu kho dữ liệu nội bộ & tạo truy vấn Google Search
+        thong_tin_kho = tra_cuu(ma_linh_kien) if ma_linh_kien else None
         cau_truy_van, google_search_url = tao_link_google_search(keywords_kwe)
 
-        ma_linh_kien = tim_ma(chu_ocr)
-        thong_tin_kho = tra_cuu(ma_linh_kien) if ma_linh_kien else None
+        co_ket_qua = bool(thong_tin_kho or keywords_kwe or cau_truy_van)
 
-        co_ket_qua = bool(keywords_kwe or thong_tin_kho or cau_truy_van)
+        if thong_tin_kho is None and ma_linh_kien:
+            thong_bao = f"Đã nhận diện mã '{ma_linh_kien}' nhưng chưa có trong kho dữ liệu nội bộ."
+        elif thong_tin_kho is None and co_ket_qua:
+            thong_bao = "Không tìm thấy mã linh kiện khớp trong kho nội bộ; đã tạo từ khóa Google Search."
+        elif not co_ket_qua:
+            thong_bao = "Không rút trích được từ khóa kỹ thuật hoặc mã linh kiện nào từ ảnh."
+        else:
+            thong_bao = ""
 
+        # Bước 4: Trả kết quả JSON chuẩn hóa tương thích với static/index.html
         return {
             "thanh_cong": co_ket_qua,
             "che_do_mau": che_do_mau,
             "chu_tho_ocr": chu_ocr,
+            "ma_linh_kien": ma_linh_kien,
             "keywords_kwe": keywords_kwe,
             "cau_truy_van_google": cau_truy_van,
             "google_search_url": google_search_url,
             "du_lieu_kho": thong_tin_kho,
-            "thong_bao": "" if co_ket_qua else "Không rút trích được từ khóa kỹ thuật nào từ ảnh."
+            "thong_bao": thong_bao,
         }
 
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Lỗi xử lý hệ thống: {str(e)}")
+    except (ValueError, TypeError) as exc:
+        return JSONResponse(
+            status_code=400,
+            content={"thanh_cong": False, "detail": f"Dữ liệu đầu vào không hợp lệ: {str(exc)}"},
+        )
+    except EnvironmentError as exc:
+        return JSONResponse(
+            status_code=503,
+            content={
+                "thanh_cong": False,
+                "detail": f"Lỗi môi trường khi khởi tạo RapidOCR: {str(exc)}",
+            },
+        )
+    except Exception as exc:
+        return JSONResponse(
+            status_code=500,
+            content={"thanh_cong": False, "detail": f"Lỗi xử lý hệ thống: {str(exc)}"},
+        )
 
 
 if __name__ == "__main__":
     import uvicorn
+
     port = int(os.environ.get("PORT", 8000))
-    uvicorn.run("server:app", host="0.0.0.0", port=port, reload=True)
+    reload_enabled = os.environ.get("UVICORN_RELOAD", "false").lower() == "true"
+    uvicorn.run("server:app", host="0.0.0.0", port=port, reload=reload_enabled)

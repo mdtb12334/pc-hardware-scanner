@@ -1,10 +1,45 @@
-Hướng dẫn chạy hệ thống Nhận diện Linh kiện AI dùng **RapidOCR** kết hợp **Domain-aware KWE + Regex + RapidFuzz** cho 6 nhóm linh kiện PC/Laptop và mở Google Search:
+# Hệ thống Nhận diện Linh kiện PC/Laptop bằng OCR
 
-### Bước 1: Cài đặt thư viện và khởi động máy chủ
-```bash
-pip install -r requirements.txt
-python server.py
-```
+Ứng dụng web FastAPI kết nối pipeline 4 bước:
+1. **Đọc ảnh (`doc_anh.py`)**: Tiền xử lý ảnh (CLAHE + làm nét) và nhận diện chữ bằng RapidOCR (tự fallback sang chế độ mẫu nếu chưa khởi tạo được engine).
+2. **Lọc mã & từ khóa (`loc_ma.py`)**: Chuẩn hóa văn bản OCR, trích xuất mã linh kiện (`tim_ma`) và từ khóa kỹ thuật (`rut_trich_keywords_kwe`) bằng Domain-aware KWE + Regex + RapidFuzz.
+3. **Tra cứu kho (`kho_du_lieu.py`)**: Đối chiếu mã linh kiện với `kho.json` để lấy tên gọi, công dụng, thông số kỹ thuật (`tra_cuu`) và tạo link Google Search (`tim_kiem_google.py`).
+4. **API & Giao diện (`server.py`, `static/index.html`, `static/manifest.json`)**: Phục vụ giao diện web mobile-first/PWA tại `/` và API `POST /predict`.
 
-### Bước 2: Mở giao diện
-Truy cập `http://localhost:8000` trên máy tính hoặc dùng tunnel HTTPS (`npx cloudflared tunnel --url http://localhost:8000` / `ngrok http 8000`) nếu test camera trên điện thoại.
+## Chạy Local
+
+1. Cài đặt thư viện (khuyến nghị Python 3.10–3.12 để hỗ trợ đầy đủ `rapidocr_onnxruntime`):
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. Tạo file `.env` từ mẫu (tùy chọn):
+   ```bash
+   cp .env.example .env
+   ```
+3. Khởi động server:
+   ```bash
+   uvicorn server:app --reload
+   ```
+4. Mở trình duyệt tại `http://localhost:8000` (hoặc dùng tunnel HTTPS nếu test camera trên điện thoại).
+
+## Triển khai lên Render (Gói Free 512 MB RAM - Môi trường Python gốc)
+
+### Biến môi trường cần cài (Environment Variables)
+- `PYTHON_VERSION`: Đặt `3.11.9` để cài `rapidocr_onnxruntime` / `onnxruntime` ổn định.
+- `PORT`: Render tự gán (mặc định `8000` khi chạy local nếu không truyền `PORT`).
+- `MAX_IMAGE_SIZE_MB`: *(Tùy chọn, mặc định `10`)* Giới hạn dung lượng ảnh tải lên tối đa (MB) để tránh tràn RAM; hệ thống cũng tự kiểm tra độ phân giải tối đa `25 MP`, thu nhỏ cạnh dài về `<= 1024px` trước khi đưa vào RapidOCR và nạp model RapidOCR theo kiểu lazy singleton (chỉ nạp 1 lần).
+- `GOOGLE_API_KEY`, `GOOGLE_CX`: *(Tùy chọn)* Dùng khi gọi tìm kiếm Google Custom Search API tự động.
+
+> **Lưu ý:** Hệ thống thống nhất dùng **RapidOCR (`rapidocr_onnxruntime`)** kết hợp `opencv-python-headless` làm engine OCR cục bộ mặc định, không cần API key OCR bên ngoài.
+
+### Lệnh Build và Start chuẩn cho Render
+- **Environment**: `Python 3` (không dùng `Dockerfile` để Render tự nhận diện môi trường Python gốc).
+- **Build Command**:
+  ```bash
+  pip install -r requirements.txt
+  ```
+- **Start Command**:
+  ```bash
+  uvicorn server:app --host 0.0.0.0 --port $PORT
+  ```
+- Sau khi deploy xong, kiểm tra `/health` trả về `{"status": "ok"}` và mở `/` trên trình duyệt/điện thoại.
