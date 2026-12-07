@@ -139,7 +139,6 @@ async def predict(file: UploadFile = File(...)):
         )
 
     try:
-        # Bước 1: Đọc chữ từ ảnh (giới hạn 1 tác vụ OCR cùng lúc để tránh tràn RAM 512MB)
         async with _OCR_SEMAPHORE:
             chu_ocr_raw = await run_in_threadpool(doc_chu, image_bytes)
         chu_ocr = chu_ocr_raw if isinstance(chu_ocr_raw, str) else str(chu_ocr_raw or "")
@@ -158,16 +157,13 @@ async def predict(file: UploadFile = File(...)):
                 "thong_bao": "Không đọc được chữ nào từ ảnh. Vui lòng thử ảnh rõ nét và đủ sáng hơn.",
             }
 
-        # Bước 2: Lọc mã linh kiện và rút trích từ khóa kỹ thuật
         ma_khop = tim_ma(chu_ocr)
         keywords_kwe = rut_trich_keywords_kwe(chu_ocr, top_k=3)
 
-        # Bước 3: Tra cứu kho dữ liệu nội bộ & tạo truy vấn Google Search
         thong_tin_kho = tra_cuu(ma_khop) if ma_khop else None
         ma_linh_kien = thong_tin_kho["ma_linh_kien"] if thong_tin_kho else ma_khop
         cau_truy_van, google_search_url = tao_link_google_search(keywords_kwe)
 
-        # Kho chưa có linh kiện này: tự động tìm thông tin trên web
         thong_tin_web = None
         if thong_tin_kho is None:
             try:
@@ -186,7 +182,6 @@ async def predict(file: UploadFile = File(...)):
         else:
             thong_bao = ""
 
-        # Bước 4: Trả kết quả JSON chuẩn hóa tương thích với static/index.html
         return {
             "thanh_cong": co_ket_qua,
             "che_do_mau": False,

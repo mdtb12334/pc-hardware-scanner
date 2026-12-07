@@ -1,7 +1,5 @@
 import io
 import json
-import os
-import re
 import sys
 import unittest
 from collections import defaultdict
@@ -70,13 +68,10 @@ class TestKhoDuLieu(unittest.TestCase):
         self.assertEqual(dups, {}, f"Trùng alias trong kho.json: {dups}")
 
     def test_no_ambiguous_multi_brand_gpu_aliases_or_wrong_aliases(self):
-        # RTX 3060 và RTX 4060 có nhiều hãng trong kho nên không gán alias chung cho 1 hãng
         self.assertIsNone(kho_du_lieu.tra_cuu("RTX 3060"))
         self.assertIsNone(kho_du_lieu.tra_cuu("RTX 4060"))
-        # Hai alias sai sản phẩm đã được gỡ bỏ
         self.assertIsNone(kho_du_lieu.tra_cuu("CMK8GX4M1E3200C16"))
         self.assertIsNone(kho_du_lieu.tra_cuu("SUV500"))
-        # Tên thương mại SSD Samsung đã có
         self.assertEqual(kho_du_lieu.tra_cuu("980 PRO 1TB")["ma_linh_kien"], "MZ-V8P1T0")
         self.assertEqual(kho_du_lieu.tra_cuu("990 PRO 1TB")["ma_linh_kien"], "MZ-V9P1T0")
 
@@ -93,7 +88,6 @@ class TestKhoDuLieu(unittest.TestCase):
 
 class TestLocMaVaKWE(unittest.TestCase):
     def test_cpu_suffix_and_capacity_strict_distinction(self):
-        """N1: Không nhận nhầm khi lệch hậu tố CPU, GPU hoặc dung lượng RAM/SSD."""
         must_be_none = [
             "",
             "   ",
@@ -188,9 +182,9 @@ class TestDocAnhVaServer(unittest.TestCase):
             fg=(0, 0, 0, 255),
             mode="RGBA",
         )
-        rotated = img.rotate(90, expand=True)  # 260x800 sideways
+        rotated = img.rotate(90, expand=True)
         exif = Image.Exif()
-        exif[274] = 6  # Rotate 90 CW to restore upright 800x260
+        exif[274] = 6
         buf = io.BytesIO()
         rotated.save(buf, format="PNG", exif=exif)
 
@@ -228,7 +222,6 @@ class TestDocAnhVaServer(unittest.TestCase):
         self.assertEqual(client.get("/static/manifest.json").status_code, 200)
         self.assertEqual(client.get("/static/icon.svg").status_code, 200)
 
-        # Từ chối file rỗng, hỏng, GIF, quá 10MB, quá 25MP
         self.assertEqual(client.post("/predict", files={"file": ("e.jpg", b"", "image/jpeg")}).status_code, 400)
         self.assertEqual(client.post("/predict", files={"file": ("b.jpg", b"not-img", "image/jpeg")}).status_code, 400)
         self.assertEqual(
@@ -246,7 +239,6 @@ class TestDocAnhVaServer(unittest.TestCase):
         r_30mp = client.post("/predict", files={"file": ("huge.png", buf_30mp.getvalue(), "image/png")})
         self.assertEqual(r_30mp.status_code, 413)
 
-        # Kiểm tra end-to-end ảnh hợp lệ trong kho -> trả về mã chính chuẩn hóa
         img_gpu = _make_label_img(["GIGABYTE GEFORCE RTX 4060", "GV-N4060EAGLE OC-8GD", "8GB GDDR6"])
         buf_gpu = io.BytesIO()
         img_gpu.save(buf_gpu, format="JPEG", quality=95)
@@ -256,7 +248,6 @@ class TestDocAnhVaServer(unittest.TestCase):
         self.assertEqual(body["ma_linh_kien"], "GV-N4060EAGLE OC-8GD")
         self.assertEqual(body["du_lieu_kho"]["ma_linh_kien"], "GV-N4060EAGLE OC-8GD")
 
-        # Kiểm tra end-to-end ảnh ngoài kho khi mất mạng -> vẫn ra từ khóa chuẩn RTX 4080
         img_4080 = _make_label_img(["ASUS GEFORCE RTX 4080 16GB"], size=(800, 240))
         buf_4080 = io.BytesIO()
         img_4080.save(buf_4080, format="JPEG", quality=95)

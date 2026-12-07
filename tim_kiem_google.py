@@ -47,11 +47,13 @@ def tao_link_google_search(keywords: list[str]) -> tuple[str, str]:
 def _lay_ddgs_class():
     try:
         from ddgs import DDGS
+
         return DDGS, True
     except Exception:
         pass
     try:
         from duckduckgo_search import DDGS
+
         return DDGS, False
     except Exception:
         return None, False
@@ -85,7 +87,7 @@ def tim_kiem_web_tu_dong(keywords: list[str], max_results: int = 4) -> list[dict
                 "key": GOOGLE_API_KEY,
                 "cx": GOOGLE_CX,
                 "q": query,
-                "num": max_results
+                "num": max_results,
             }
             resp = requests.get(url, params=params, timeout=GOOGLE_API_TIMEOUT)
             if resp.status_code == 200:
@@ -94,7 +96,7 @@ def tim_kiem_web_tu_dong(keywords: list[str], max_results: int = 4) -> list[dict
                     ket_qua.append({
                         "tieu_de": item.get("title", ""),
                         "mo_ta": item.get("snippet", ""),
-                        "lien_ket": item.get("link", "")
+                        "lien_ket": item.get("link", ""),
                     })
                 if ket_qua:
                     return ket_qua
@@ -104,7 +106,6 @@ def tim_kiem_web_tu_dong(keywords: list[str], max_results: int = 4) -> list[dict
     DDGSClass, is_ddgs_v2 = _lay_ddgs_class()
     if DDGSClass is not None:
         cac_nguon = NGUON_TIM_KIEM if is_ddgs_v2 else ("auto",)
-        # Hỏi nhiều nguồn cùng lúc: một nguồn lỗi hoặc chậm thì vẫn còn nguồn khác
         viec = {
             _POOL_TIM.submit(_hoi_mot_nguon, DDGSClass, is_ddgs_v2, nguon, f"{query} specs", max_results): nguon
             for nguon in cac_nguon
@@ -126,7 +127,7 @@ def tim_kiem_web_tu_dong(keywords: list[str], max_results: int = 4) -> list[dict
                     ket_qua.append({
                         "tieu_de": r.get("title", ""),
                         "mo_ta": r.get("body", ""),
-                        "lien_ket": link
+                        "lien_ket": link,
                     })
         except HetGio:
             print(f"[TÌM WEB] Hết {DDGS_TOTAL_TIMEOUT} giây, dùng các kết quả đã có.", flush=True)
