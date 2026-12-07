@@ -44,6 +44,31 @@ def _chon_che_do_decode(max_dim: int) -> int:
     return cv2.IMREAD_COLOR
 
 
+def _ghep_nen_neu_trong_suot(image_bytes: bytes) -> bytes:
+    """Ảnh nền trong suốt: ghép nền tương phản với chữ, nếu không chữ đen sẽ chìm vào nền đen."""
+    try:
+        with Image.open(io.BytesIO(image_bytes)) as img:
+            if "A" not in img.getbands() and "transparency" not in img.info:
+                return image_bytes
+            if img.width * img.height > MAX_INPUT_PIXELS:
+                return image_bytes
+            rgba = img.convert("RGBA")
+    except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError):
+        return image_bytes
+
+    rgba.thumbnail((MAX_OCR_EDGE * 2, MAX_OCR_EDGE * 2))
+    alpha = np.asarray(rgba.getchannel("A"))
+    if alpha.min() == 255:
+        return image_bytes
+    phan_ve = np.asarray(rgba.convert("L"))[alpha > 128]
+    nen_sang = phan_ve.size == 0 or phan_ve.mean() < 128
+    nen = Image.new("RGBA", rgba.size, (255, 255, 255, 255) if nen_sang else (0, 0, 0, 255))
+    nen.alpha_composite(rgba)
+    buf = io.BytesIO()
+    nen.convert("RGB").save(buf, format="PNG")
+    return buf.getvalue()
+
+
 def _tien_xu_ly_anh(image_bytes: bytes) -> np.ndarray | None:
     try:
         with Image.open(io.BytesIO(image_bytes)) as pil_img:
@@ -104,7 +129,7 @@ def doc_chu(anh: bytes | str) -> str:
             "Chưa khởi tạo được RapidOCR. Hãy chạy: pip install -r requirements.txt (Python 3.10-3.12)."
         )
 
-    anh_sach = _tien_xu_ly_anh(image_bytes)
+    anh_sach = _tien_xu_ly_anh(_ghep_nen_neu_trong_suot(image_bytes))
     if anh_sach is None:
         return ""
 
