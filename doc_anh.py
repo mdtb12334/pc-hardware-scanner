@@ -4,34 +4,28 @@ import threading
 from typing import Any
 import cv2
 import numpy as np
-from PIL import Image, UnidentifiedImageError
+from PIL import Image, ImageOps, UnidentifiedImageError
 
 MAX_OCR_EDGE = 1024
 MAX_INPUT_PIXELS = 25_000_000
 Image.MAX_IMAGE_PIXELS = MAX_INPUT_PIXELS
 
 _OCR_ENGINE: Any = None
-_OCR_AVAILABLE: bool | None = None
 _OCR_LOCK = threading.Lock()
 
 
 def _lay_ocr_engine() -> Any:
-    global _OCR_ENGINE, _OCR_AVAILABLE
-    if _OCR_AVAILABLE is False:
-        return None
+    global _OCR_ENGINE
     if _OCR_ENGINE is not None:
         return _OCR_ENGINE
     with _OCR_LOCK:
-        if _OCR_AVAILABLE is False:
-            return None
         if _OCR_ENGINE is None:
             try:
                 from rapidocr_onnxruntime import RapidOCR
 
                 _OCR_ENGINE = RapidOCR()
-                _OCR_AVAILABLE = True
-            except Exception:
-                _OCR_AVAILABLE = False
+            except Exception as exc:
+                print(f"[CẢNH BÁO] Không khởi tạo được RapidOCR: {exc}", flush=True)
                 return None
     return _OCR_ENGINE
 
@@ -45,14 +39,15 @@ def _chon_che_do_decode(max_dim: int) -> int:
 
 
 def _ghep_nen_neu_trong_suot(image_bytes: bytes) -> bytes:
-    """Ảnh nền trong suốt: ghép nền tương phản với chữ, nếu không chữ đen sẽ chìm vào nền đen."""
+    """Ảnh nền trong suốt: xoay đúng chiều EXIF rồi ghép nền tương phản để chữ không chìm."""
     try:
         with Image.open(io.BytesIO(image_bytes)) as img:
             if "A" not in img.getbands() and "transparency" not in img.info:
                 return image_bytes
             if img.width * img.height > MAX_INPUT_PIXELS:
                 return image_bytes
-            rgba = img.convert("RGBA")
+            img_upright = ImageOps.exif_transpose(img)
+            rgba = img_upright.convert("RGBA")
     except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError):
         return image_bytes
 
@@ -108,8 +103,52 @@ def _tien_xu_ly_anh(image_bytes: bytes) -> np.ndarray | None:
     return sharpened
 
 
-def la_che_do_mau(chu_ocr: str) -> bool:
-    return chu_ocr.strip().startswith("[CHE DO MAU")
+def _sap_xep_ket_qua_ocr(result: list[Any]) -> list[str]:
+    """Lọc độ tin cậy >= 0.25 và sắp xếp các vùng chữ theo thứ tự đọc tự nhiên (trên xuống dưới, trái sang phải)."""
+    hop_chu: list[tuple[float, float, float, str]] = []
+    khong_toa_do: list[str] = []
+
+    for item in result:
+        if len(item) < 2:
+            continue
+        text = str(item[1]).strip()
+        score = float(item[2]) if len(item) >= 3 else 1.0
+        if not text or score < 0.25:
+            continue
+        box = item[0]
+        try:
+            xs = [float(pt[0]) for pt in box]
+            ys = [float(pt[1]) for pt in box]
+            y_center = (min(ys) + max(ys)) / 2.0
+            x_left = min(xs)
+            height = max(1.0, max(ys) - min(ys))
+            hop_chu.append((y_center, x_left, height, text))
+        except (TypeError, ValueError, IndexError):
+            khong_toa_do.append(text)
+
+    if not hop_chu:
+        return khong_toa_do
+
+    hop_chu.sort(key=lambda b: (b[0], b[1]))
+    cac_hang: list[list[tuple[float, float, float, str]]] = []
+    for box in hop_chu:
+        if not cac_hang:
+            cac_hang.append([box])
+            continue
+        hang_cuoi = cac_hang[-1]
+        y_tb = sum(b[0] for b in hang_cuoi) / len(hang_cuoi)
+        h_tb = sum(b[2] for b in hang_cuoi) / len(hang_cuoi)
+        if abs(box[0] - y_tb) <= max(h_tb * 0.55, 8.0):
+            hang_cuoi.append(box)
+        else:
+            cac_hang.append([box])
+
+    cac_dong: list[str] = []
+    for hang in cac_hang:
+        hang.sort(key=lambda b: b[1])
+        cac_dong.append(" ".join(b[3] for b in hang))
+    cac_dong.extend(khong_toa_do)
+    return cac_dong
 
 
 def doc_chu(anh: bytes | str) -> str:
@@ -137,15 +176,7 @@ def doc_chu(anh: bytes | str) -> str:
     if not result:
         return ""
 
-    cac_dong: list[str] = []
-    for item in result:
-        if len(item) >= 2:
-            text = str(item[1]).strip()
-            score = float(item[2]) if len(item) >= 3 else 1.0
-            if text and score >= 0.25:
-                cac_dong.append(text)
-
-    return "\n".join(cac_dong)
+    return "\n".join(_sap_xep_ket_qua_ocr(result))
 
 
 if __name__ == "__main__":

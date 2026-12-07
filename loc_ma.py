@@ -12,8 +12,10 @@ BANG_SUA_LOI_MOI_TRUONG = str.maketrans({
     "Z": "2",
     "S": "5",
     "G": "6",
-    "B": "8"
+    "B": "8",
 })
+
+_BANG_CHU_SO_CO_BAN = str.maketrans({"O": "0", "D": "0", "Q": "0"})
 
 TOKEN_CORRECTIONS = {
     "GDDRT": "GDDR7",
@@ -70,6 +72,8 @@ BRAND_PREFIXES = (
     "NVIDIA", "WD", "REALTEK", "DELL", "LG", "LOGITECH", "RAZER", "SEAGATE",
 )
 
+GPU_PARTNER_BRANDS = ("ASUS", "GIGABYTE", "MSI", "PNY", "ASROCK")
+
 NOISE_TOKENS = {
     "MADE", "IN", "CHINA", "TAIWAN", "VIETNAM", "MALAYSIA", "KOREA", "THAILAND",
     "WARRANTY", "VOID", "IF", "REMOVED", "ROHS", "CE", "FCC", "SERIAL", "SN", "S/N",
@@ -91,10 +95,40 @@ _UNIT_OR_SPEC_RE = re.compile(
     r"|\d{3,4}X\d{3,4}"
 )
 
+_FREQ_TOKEN_RE = re.compile(r"\b\d+(?:\.\d+)?\s*(?:GHZ|MHZ)\b|\d+(?:\.\d+)?(?:GHZ|MHZ)\b")
+
 _SERIAL_NOISE_RE = re.compile(
     r"\b(?:S/N|SERIAL(?:\s+(?:NO\.?|NUMBER))?|MAC|UUID|EUI)(?:\s*[:\-]\s*|\s+)[A-Z0-9\-:\.]+"
     r"|\bSN(?:\s*[:\-]\s*[A-Z0-9\-:\.]+|\s+[A-Z0-9\-:\.]{6,})"
 )
+
+_CACHE_KHO_KEY: tuple[str, ...] | None = None
+_CACHE_KHO_DATA: tuple[set[str], dict[str, list[str]], dict[str, list[str]], list[str]] | None = None
+
+
+def _lay_chi_muc_kho(
+    danh_sach_ma: list[str],
+) -> tuple[set[str], dict[str, list[str]], dict[str, list[str]], list[str]]:
+    global _CACHE_KHO_KEY, _CACHE_KHO_DATA
+    kho_key = tuple(danh_sach_ma)
+    if _CACHE_KHO_KEY == kho_key and _CACHE_KHO_DATA is not None:
+        return _CACHE_KHO_DATA
+
+    danh_sach_ma_set = set(danh_sach_ma)
+    map_nguoc: dict[str, list[str]] = defaultdict(list)
+    map_khong_cach: dict[str, list[str]] = defaultdict(list)
+
+    for ma in danh_sach_ma:
+        ma_chuan = ma.translate(BANG_SUA_LOI_MOI_TRUONG)
+        map_nguoc[ma_chuan].append(ma)
+        ma_lien = ma.replace(" ", "")
+        if ma_lien != ma:
+            map_khong_cach[ma_lien].append(ma)
+
+    ds_ma_chuan_hoa = list(map_nguoc.keys())
+    _CACHE_KHO_KEY = kho_key
+    _CACHE_KHO_DATA = (danh_sach_ma_set, map_nguoc, map_khong_cach, ds_ma_chuan_hoa)
+    return _CACHE_KHO_DATA
 
 
 def _xoa_so_serial_nhieu(dong_hoa: str) -> str:
@@ -102,10 +136,29 @@ def _xoa_so_serial_nhieu(dong_hoa: str) -> str:
     return _SERIAL_NOISE_RE.sub(" ", dong_hoa).strip()
 
 
+def _tach_chu_ocr_dinh_lien(s: str) -> str:
+    """Tách các cụm chữ in hoa hay bị RapidOCR ghép liền không khoảng trắng."""
+    s = re.sub(r"([A-Z]{2,})(GEFORCE|RADEON)", r"\1 \2", s)
+    s = re.sub(r"GEFORCE\s*(RTX|GTX)", r" GEFORCE \1 ", s)
+    s = re.sub(r"RADEON\s*(RX)", r" RADEON \1 ", s)
+    s = re.sub(r"INTEL\s*CORE\s*[I1]([3579])", r" INTEL CORE I\1", s)
+    s = re.sub(r"AMD\s*RYZEN", " AMD RYZEN ", s)
+    s = re.sub(r"\bRYZEN\s*([3579])\s*(\d{4}[A-Z0-9]*)\b", r" RYZEN \1 \2 ", s)
+    s = re.sub(r"KINGSTON\s*FURY\s*BEAST", " KINGSTON FURY BEAST ", s)
+    s = re.sub(r"CORSAIR\s*VENGEANCE", " CORSAIR VENGEANCE ", s)
+    s = re.sub(r"LOGITECH\s*G\s*PRO", " LOGITECH G PRO ", s)
+    s = re.sub(
+        r"(?<![A-Z0-9\-/])(RTX|GTX|RX)\s*(\d{4})\s*(TI\s*SUPER|TI|T1|SUPER|5UPER|XTX|XT|GRE)?(\d{1,2}(?:GB|TB|G))\b",
+        lambda m: " ".join(p for p in (m.group(1), m.group(2), m.group(3) or "", m.group(4)) if p),
+        s,
+    )
+    s = re.sub(r"\b(\d{1,3}(?:GB|TB))(G?DDR[34567]X?|NVME|SATA)\b", r"\1 \2", s)
+    return s
+
+
 def _chuan_hoa_van_ban_ocr(van_ban: str, co_ngu_canh_linh_kien: bool = False) -> str:
-    s = van_ban.upper()
+    s = _tach_chu_ocr_dinh_lien(van_ban.upper())
     s = re.sub(r"\bPNV\b", " PNY ", s)
-    s = re.sub(r"GEFORCE\s*RTX|GEFORCERTX", " GEFORCE RTX ", s)
     s = re.sub(r"(?<![A-Z0-9\-/])RTX\s*([2345]\d{3})(?![A-Z0-9\-/])", r" RTX \1 ", s)
     s = re.sub(r"(?<![A-Z0-9\-/])GTX\s*([1]\d{3})(?![A-Z0-9\-/])", r" GTX \1 ", s)
     s = re.sub(r"(?<![A-Z0-9\-/])RX\s*([56789]\d{3})(?![A-Z0-9\-/])", r" RX \1 ", s)
@@ -114,14 +167,18 @@ def _chuan_hoa_van_ban_ocr(van_ban: str, co_ngu_canh_linh_kien: bool = False) ->
     s = re.sub(r"\bDLSS\s*4(?:\s+1\b)?", " DLSS 4 ", s)
     s = re.sub(r"\bRAY\s*TRACING(?:\s+1\b)?", " RAY TRACING ", s)
 
+    s = re.sub(r"([A-Z0-9]{3,})(\d+(?:\.\d+)?)(GHZ|MHZ)\b", r" \1 \2 \3 ", s)
+    s = re.sub(r"\b(\d+(?:\.\d+)?)(GHZ|MHZ)\b", r" \1 \2 ", s)
+
     co_tin_hieu_gpu_hoac_linh_kien = co_ngu_canh_linh_kien or bool(
         re.search(
-            r"\b(?:GEFORCE|RTX|GTX|RADEON|RX|RYZEN|CORE|ULTRA|PNY|XLR8|VERTO|REVEL|TUF|ROG|STRIX|DUAL|PRIME|PHOENIX|ASTRAL|AORUS|GDDR[4567]|DDR[345]|NVME|DPI|HZ)\b|\b\d{3,4}\b",
-            s
+            r"\b(?:GEFORCE|RTX|GTX|RADEON|RX|RYZEN|CORE|ULTRA|PNY|XLR8|VERTO|REVEL|TUF|ROG|STRIX|DUAL|PRIME|PHOENIX|ASTRAL|AORUS|GDDR[4567]|DDR[345]|NVME|DPI|HZ|GHZ|MHZ|INTEL|CPU|LGA|SUS)\b|\b\d{3,4}\b",
+            s,
         )
     )
     if co_tin_hieu_gpu_hoac_linh_kien:
         s = re.sub(r"\bSUS\b", " ASUS ", s)
+        s = re.sub(r"\b1([3579])([\-\s]\d{4,5}[A-Z0-9]*)\b", r"I\1\2", s)
 
     tokens = []
     for tok in re.findall(r"[A-Z0-9\-\/\.\+\"]+", s):
@@ -134,7 +191,7 @@ def _chuan_hoa_van_ban_ocr(van_ban: str, co_ngu_canh_linh_kien: bool = False) ->
 def _la_ma_ky_thuat_hop_le(tok: str) -> bool:
     if len(tok) < 4 or tok in NOISE_TOKENS:
         return False
-    if _UNIT_OR_SPEC_RE.fullmatch(tok):
+    if _UNIT_OR_SPEC_RE.fullmatch(tok) or _FREQ_TOKEN_RE.search(tok):
         return False
     if re.fullmatch(r"\d{3}-\d{6,12}", tok):
         return True
@@ -143,8 +200,36 @@ def _la_ma_ky_thuat_hop_le(tok: str) -> bool:
 
 def _trich_duoi_gpu(s: str) -> list[str]:
     s_chuan = re.sub(r"((?:RTX|GTX|RX)\s*\d{4}\s*)T1\b", r"\1TI", s)
-    s_chuan = re.sub(r"((?:RTX|GTX|RX)\s*\d{4}\s*)5UPER\b", r"\1SUPER", s_chuan)
+    s_chuan = re.sub(r"((?:RTX|GTX|RX)\s*\d{4}(?:\s*TI)?\s*)5UPER\b", r"\1SUPER", s_chuan)
     return re.findall(r"(?:RTX|GTX|RX)\s*\d{4}\s*(TI\s*SUPER|TI|SUPER|XTX|XT|GRE)\b", s_chuan)
+
+
+def _trich_cpu_intel(s: str) -> list[tuple[str, str, str]]:
+    ket_qua: list[tuple[str, str, str]] = []
+    for ho, so_raw, duoi in re.findall(r"(?:^|[^A-Z0-9]|CORE)[I1]([3579])[\-\s]?([0-9ODQ]{4,5})([A-Z]{0,2})(?![A-Z0-9])", s):
+        if sum(1 for c in so_raw if c.isdigit()) >= 3:
+            ket_qua.append((ho, so_raw.translate(_BANG_CHU_SO_CO_BAN), duoi))
+    return ket_qua
+
+
+def _trich_cpu_ryzen(s: str) -> list[tuple[str, str, str]]:
+    ket_qua: list[tuple[str, str, str]] = []
+    for ho, so_raw, duoi in re.findall(r"RYZEN\s*([3579])\s*([0-9ODQ]{4})([A-Z0-9]{0,3})(?![A-Z0-9])", s):
+        if sum(1 for c in so_raw if c.isdigit()) >= 3:
+            ket_qua.append((ho, so_raw.translate(_BANG_CHU_SO_CO_BAN), duoi))
+    return ket_qua
+
+
+def _trich_dung_luong_gach_cheo(s: str) -> list[str]:
+    return [m.translate(_BANG_CHU_SO_CO_BAN) for m in re.findall(r"/([0-9ODQ]{1,4}[GT]?B?)\b", s)]
+
+
+def _trich_dung_luong_tb_ma(s: str) -> list[tuple[str, str]]:
+    return [(a, b.translate(_BANG_CHU_SO_CO_BAN)) for a, b in re.findall(r"([1-9])T([0-9ODQ])", s)]
+
+
+def _trich_dung_luong_ro(s: str) -> list[tuple[str, str]]:
+    return re.findall(r"(?<!\d)(\d{1,4})\s*(GB|TB)(?![A-Z0-9])", s)
 
 
 def _trich_cum_so_cot_loi(s: str) -> list[str]:
@@ -158,9 +243,32 @@ def _trich_cum_so_cot_loi(s: str) -> list[str]:
 
 
 def _khop_so_hieu_cot_loi(uv: str, ma_kho: str) -> bool:
-    # RTX 4060 TI và RTX 4060 (hoặc SUPER, TI SUPER, XT) là hai linh kiện khác nhau
     if _trich_duoi_gpu(uv) != _trich_duoi_gpu(ma_kho):
         return False
+
+    intel_uv = _trich_cpu_intel(uv)
+    intel_kho = _trich_cpu_intel(ma_kho)
+    if intel_uv and intel_kho and intel_uv != intel_kho:
+        return False
+
+    ryzen_uv = _trich_cpu_ryzen(uv)
+    ryzen_kho = _trich_cpu_ryzen(ma_kho)
+    if ryzen_uv and ryzen_kho and ryzen_uv != ryzen_kho:
+        return False
+
+    if _trich_dung_luong_gach_cheo(uv) != _trich_dung_luong_gach_cheo(ma_kho):
+        return False
+
+    tb_uv = _trich_dung_luong_tb_ma(uv)
+    tb_kho = _trich_dung_luong_tb_ma(ma_kho)
+    if tb_uv and tb_kho and tb_uv != tb_kho:
+        return False
+
+    dl_uv = _trich_dung_luong_ro(uv)
+    dl_kho = _trich_dung_luong_ro(ma_kho)
+    if dl_uv and dl_kho and dl_uv != dl_kho:
+        return False
+
     so_uv = _trich_cum_so_cot_loi(uv)
     so_kho = _trich_cum_so_cot_loi(ma_kho)
     if so_uv and so_kho:
@@ -175,7 +283,6 @@ def _khu_trung_cum_tu_va_token(ung_vien: list[str], top_k: int) -> list[str]:
         if not k:
             continue
         toks = k.split()
-        # Khử cụm 1 hoặc 2 từ trùng liên tiếp (vd: "MX MASTER MX MASTER 3S")
         toks_dedup: list[str] = []
         i = 0
         while i < len(toks):
@@ -231,8 +338,8 @@ def rut_trich_keywords_kwe(chu_da_dong: str, top_k: int = 3) -> list[str]:
     )
     co_tin_hieu_toan_anh = bool(
         re.search(
-            r"\b(?:GEFORCE|RTX|GTX|RADEON|RX|RYZEN|CORE|ULTRA|PNY|XLR8|VERTO|REVEL|TUF|ROG|STRIX|DUAL|PRIME|PHOENIX|ASTRAL|AORUS|GDDR[4567]|DDR[345]|NVME|DPI|HZ|SUS)\b|\b\d{3,4}\b",
-            van_ban_tong
+            r"\b(?:GEFORCE|RTX|GTX|RADEON|RX|RYZEN|CORE|ULTRA|PNY|XLR8|VERTO|REVEL|TUF|ROG|STRIX|DUAL|PRIME|PHOENIX|ASTRAL|AORUS|GDDR[4567]|DDR[345]|NVME|DPI|HZ|GHZ|MHZ|INTEL|CPU|LGA|SUS)\b|\b\d{3,4}\b",
+            van_ban_tong,
         )
     )
 
@@ -248,14 +355,14 @@ def rut_trich_keywords_kwe(chu_da_dong: str, top_k: int = 3) -> list[str]:
 
     van_ban_sach_phang = _chuan_hoa_van_ban_ocr(
         " ".join(dong_sach_list),
-        co_ngu_canh_linh_kien=co_tin_hieu_toan_anh
+        co_ngu_canh_linh_kien=co_tin_hieu_toan_anh,
     )
 
     models: list[str] = []
     for ho, model_num in re.findall(
         r"\b(?:GEFORCE\s*)?(RTX|GTX)\b[^0-9]{0,25}"
         r"((?:[2345]0\d0|10[5678]0|16[356]0|[79]\d0)(?:\s*(?:TI\s*SUPER|TI|SUPER))?)(?![A-Z0-9])",
-        van_ban_sach_phang
+        van_ban_sach_phang,
     ):
         cum = re.sub(r"\s+", " ", f"{ho} {model_num}").strip()
         if cum not in models:
@@ -269,16 +376,16 @@ def rut_trich_keywords_kwe(chu_da_dong: str, top_k: int = 3) -> list[str]:
         r"G\d{3}(?:\s*PRO\s*X\s*SUPERLIGHT)?|G\s*PRO\s*X\s*SUPERLIGHT(?:\s*2)?|"
         r"MX\s*MASTER\s*\d[A-Z]*|DEATHADDER\s*(?:ESSENTIAL|V\d(?:\s*PRO)?)|"
         r"VIPER\s*(?:MINI|V\d(?:\s*PRO)?)|KATAR\s*PRO(?:\s*WIRELESS)?)\b",
-        van_ban_sach_phang
+        van_ban_sach_phang,
     ):
-        cum_chuan = re.sub(r"\s+", " ", cum).strip()
+        cum_chuan = re.sub(r"^(I[3579])\s+", r"\1-", re.sub(r"\s+", " ", cum).strip())
         if cum_chuan not in models:
             models.append(cum_chuan)
 
     dong_san_pham: list[str] = []
     for special_line in [
         "XLR8 GAMING VERTO", "XLR8 GAMING", "XLR8", "ROG ASTRAL", "TUF GAMING",
-        "ULTRAGEAR", "ULTRASHARP", "FURY BEAST", "VENGEANCE LPX", "MX MASTER"
+        "ULTRAGEAR", "ULTRASHARP", "FURY BEAST", "VENGEANCE LPX", "MX MASTER",
     ]:
         if re.search(rf"(?<!\w){re.escape(special_line)}(?!\w)", van_ban_sach_phang):
             dong_san_pham.append(special_line)
@@ -290,7 +397,6 @@ def rut_trich_keywords_kwe(chu_da_dong: str, top_k: int = 3) -> list[str]:
         if h_clean not in dong_san_pham:
             dong_san_pham.append(h_clean)
 
-    # Ưu tiên hãng sản xuất card/linh kiện thực tế hơn chữ chung như GEFORCE/RADEON
     dong_san_pham = (
         [d for d in dong_san_pham if d not in GENERIC_CHIP_SERIES]
         + [d for d in dong_san_pham if d in GENERIC_CHIP_SERIES]
@@ -300,16 +406,28 @@ def rut_trich_keywords_kwe(chu_da_dong: str, top_k: int = 3) -> list[str]:
     for dong_sach in dong_sach_list:
         for ma in re.findall(
             r"\b(?:P/N|PN|MODEL|M/N|MDL|PART\s*NO|FRU|DP/N)\s*[:\-]?\s*([A-Z0-9\-\/\.]{4,28})",
-            dong_sach
+            dong_sach,
         ):
             ma_clean = ma.strip("-/.")
             if _la_ma_ky_thuat_hop_le(ma_clean) and ma_clean not in part_numbers:
                 part_numbers.append(ma_clean)
 
+    pn_doc_lap: list[str] = []
+    for dong_sach in dong_sach_list:
+        for tok in re.findall(r"[A-Z0-9\-\/\.]{4,28}", dong_sach):
+            tok_clean = tok.strip("-/.")
+            if (
+                _la_ma_ky_thuat_hop_le(tok_clean)
+                and (len(tok_clean) >= 7 or "-" in tok_clean or "/" in tok_clean)
+                and tok_clean not in part_numbers
+                and tok_clean not in pn_doc_lap
+            ):
+                pn_doc_lap.append(tok_clean)
+
     thong_so: list[str] = []
     for ts in re.findall(
         r"\b(?:\d{1,3}\s*(?:GB|TB)|DDR[345](?:\s*\d{4})?|GDDR[567]|\d{2,3}\s*HZ|1440P|2160P|1080P|4K|2K|FHD|QHD|NVME|\d{2,5}\s*DPI)\b",
-        van_ban_sach_phang
+        van_ban_sach_phang,
     ):
         ts_clean = re.sub(r"\s+", " ", ts).strip()
         if ts_clean not in thong_so:
@@ -318,8 +436,11 @@ def rut_trich_keywords_kwe(chu_da_dong: str, top_k: int = 3) -> list[str]:
     loai = phan_loai_domain_linh_kien(van_ban_sach_phang)
     ung_vien_gheps: list[str] = []
 
-    if loai in {"RAM", "STORAGE", "MOUSE"} and part_numbers:
-        ung_vien_gheps.append(part_numbers[0])
+    if loai in {"RAM", "STORAGE", "MOUSE"}:
+        if part_numbers:
+            ung_vien_gheps.append(part_numbers[0])
+        elif pn_doc_lap:
+            ung_vien_gheps.append(pn_doc_lap[0])
 
     hang_chinh = dong_san_pham[0] if dong_san_pham else None
     model_chinh = models[0] if models else None
@@ -339,6 +460,9 @@ def rut_trich_keywords_kwe(chu_da_dong: str, top_k: int = 3) -> list[str]:
             ung_vien_gheps.append(f"{hang_chinh} {model_chinh} {thong_so_chinh}")
 
     for pn in part_numbers:
+        ung_vien_gheps.append(pn)
+
+    for pn in pn_doc_lap:
         ung_vien_gheps.append(pn)
 
     for m in models:
@@ -364,7 +488,7 @@ def _go_tien_to_hang(dong_sach: str) -> str | None:
         if dong_sach == hang:
             return None
         if dong_sach.startswith(hang + " "):
-            phan_con_lai = dong_sach[len(hang) + 1:].strip()
+            phan_con_lai = dong_sach[len(hang) + 1 :].strip()
             if len(phan_con_lai) >= 4:
                 return phan_con_lai
     return None
@@ -375,7 +499,7 @@ def _trich_xuat_ung_vien_pc(chu_da_dong: str) -> list[tuple[str, int]]:
 
     def _them_ung_vien(ma: str, diem: int) -> None:
         ma_clean = re.sub(r"\s+", " ", ma.strip(" -/.+\"")).strip()
-        if len(ma_clean) >= 4 and ma_clean not in NOISE_TOKENS:
+        if len(ma_clean) >= 4 and ma_clean not in NOISE_TOKENS and not _FREQ_TOKEN_RE.search(ma_clean):
             ung_vien_diem[ma_clean] = max(ung_vien_diem.get(ma_clean, 0), diem)
 
     van_ban_tong = " ".join(
@@ -385,10 +509,14 @@ def _trich_xuat_ung_vien_pc(chu_da_dong: str) -> list[tuple[str, int]]:
     )
     co_tin_hieu_toan_anh = bool(
         re.search(
-            r"\b(?:GEFORCE|RTX|GTX|RADEON|RX|RYZEN|CORE|ULTRA|PNY|XLR8|VERTO|REVEL|TUF|ROG|STRIX|DUAL|PRIME|PHOENIX|ASTRAL|AORUS|GDDR[4567]|DDR[345]|NVME|DPI|HZ|SUS)\b|\b\d{3,4}\b",
-            van_ban_tong
+            r"\b(?:GEFORCE|RTX|GTX|RADEON|RX|RYZEN|CORE|ULTRA|PNY|XLR8|VERTO|REVEL|TUF|ROG|STRIX|DUAL|PRIME|PHOENIX|ASTRAL|AORUS|GDDR[4567]|DDR[345]|NVME|DPI|HZ|GHZ|MHZ|INTEL|CPU|LGA|SUS)\b|\b\d{3,4}\b",
+            van_ban_tong,
         )
     )
+
+    dong_sach_list: list[str] = []
+    hang_gpu_thay: list[str] = []
+    chip_gpu_thay: list[str] = []
 
     for dong in chu_da_dong.splitlines():
         dong_hoa = dong.upper().strip()
@@ -399,10 +527,15 @@ def _trich_xuat_ung_vien_pc(chu_da_dong: str) -> list[tuple[str, int]]:
         dong_sach = _chuan_hoa_van_ban_ocr(dong_sach, co_ngu_canh_linh_kien=co_tin_hieu_toan_anh)
         if not dong_sach:
             continue
+        dong_sach_list.append(dong_sach)
+
+        for hang in GPU_PARTNER_BRANDS:
+            if re.search(rf"\b{hang}\b", dong_sach) and hang not in hang_gpu_thay:
+                hang_gpu_thay.append(hang)
 
         neo_matches = re.findall(
             r"\b(?:P/N|PN|MODEL|M/N|MDL|PART\s*NO|FRU|DP/N|FCC\s*ID|IC)\s*[:\-]?\s*([A-Z0-9\-\/\.]{4,28})",
-            dong_sach
+            dong_sach,
         )
         for ma in neo_matches:
             ma = ma.strip("-/.")
@@ -414,14 +547,16 @@ def _trich_xuat_ung_vien_pc(chu_da_dong: str) -> list[tuple[str, int]]:
             r"|\bRX\s*\d{4}(?:\s*(?:XTX|XT|GRE))?"
             r"|\bRYZEN\s*\d\s*\d{4}[A-Z0-9]*"
             r"|\bI[3579][\-\s]\d{4,5}[A-Z0-9]*",
-            dong_sach
+            dong_sach,
         )
         for cum in cum_gpu_cpu:
             cum_chuan = re.sub(r"\s+", " ", cum).strip()
-            _them_ung_vien(cum_chuan, 25)
-            _them_ung_vien(cum_chuan.replace(" ", ""), 25)
+            _them_ung_vien(cum_chuan, 28)
+            _them_ung_vien(cum_chuan.replace(" ", ""), 27)
+            if re.match(r"^(?:RTX|GTX|RX)\s+\d{4}", cum_chuan) and cum_chuan not in chip_gpu_thay:
+                chip_gpu_thay.append(cum_chuan)
             if re.match(r"^I[3579]\s+\d", cum_chuan):
-                _them_ung_vien(re.sub(r"^(I[3579])\s+", r"\1-", cum_chuan), 26)
+                _them_ung_vien(re.sub(r"^(I[3579])\s+", r"\1-", cum_chuan), 30)
 
         tokens_tho = re.findall(r"[A-Z0-9\-\/\.]{4,28}", dong_sach)
         hop_le: list[str] = []
@@ -448,7 +583,6 @@ def _trich_xuat_ung_vien_pc(chu_da_dong: str) -> list[tuple[str, int]]:
         ):
             _them_ung_vien(dong_sach, 30)
 
-        # Hỗ trợ các dòng tên model đầy đủ nhiều từ (vd: RTX 4060 VENTUS 2X BLACK 8G OC, LOGITECH MX MASTER 3S)
         toks_dong = [t.strip("-/.+\"") for t in dong_sach.split() if t.strip("-/.+\"")]
         co_tu_dac_hieu = any(t not in GENERIC_ALPHA_TOKENS and not _UNIT_OR_SPEC_RE.fullmatch(t) for t in toks_dong)
         if 4 <= len(dong_sach) <= 45 and co_tu_dac_hieu:
@@ -476,6 +610,27 @@ def _trich_xuat_ung_vien_pc(chu_da_dong: str) -> list[tuple[str, int]]:
         for tok in so_thuan:
             _them_ung_vien(tok, 18)
 
+    for idx in range(len(dong_sach_list) - 1):
+        m_chip = re.search(
+            r"\b((?:RTX|GTX)\s*\d{4}(?:\s*(?:TI\s*SUPER|TI|SUPER))?|RX\s*\d{4}(?:\s*(?:XTX|XT|GRE))?)\b",
+            dong_sach_list[idx],
+        )
+        if m_chip:
+            chip_chuan = re.sub(r"\s+", " ", m_chip.group(1)).strip()
+            dong_sau = dong_sach_list[idx + 1]
+            ghep = f"{chip_chuan} {dong_sau}"
+            if 10 <= len(ghep) <= 45:
+                _them_ung_vien(ghep, 29)
+            ghep_khong_hang = _go_tien_to_hang(dong_sau)
+            if ghep_khong_hang:
+                ghep2 = f"{chip_chuan} {ghep_khong_hang}"
+                if 10 <= len(ghep2) <= 45:
+                    _them_ung_vien(ghep2, 29)
+
+    for hang in hang_gpu_thay:
+        for chip in chip_gpu_thay:
+            _them_ung_vien(f"{hang} {chip}", 26)
+
     return sorted(ung_vien_diem.items(), key=lambda x: x[1], reverse=True)
 
 
@@ -486,18 +641,12 @@ def tim_ma(chu: str) -> str | None:
     danh_sach_ma = lay_danh_sach_ma()
     if not danh_sach_ma:
         return None
-    danh_sach_ma_set = set(danh_sach_ma)
 
     ung_vien_list = _trich_xuat_ung_vien_pc(chu)
     if not ung_vien_list:
         return None
 
-    map_nguoc: dict[str, list[str]] = defaultdict(list)
-    for ma in danh_sach_ma:
-        ma_chuan = ma.translate(BANG_SUA_LOI_MOI_TRUONG)
-        map_nguoc[ma_chuan].append(ma)
-
-    ds_ma_chuan_hoa = list(map_nguoc.keys())
+    danh_sach_ma_set, map_nguoc, map_khong_cach, ds_ma_chuan_hoa = _lay_chi_muc_kho(danh_sach_ma)
 
     ma_tot_nhat = None
     diem_cao_nhat = 0.0
@@ -520,6 +669,17 @@ def tim_ma(chu: str) -> str | None:
                 diem_cao_nhat = tong_diem
                 ma_tot_nhat = uv
             continue
+
+        uv_lien = uv.replace(" ", "")
+        if len(uv_lien) >= 8 and uv_lien in map_khong_cach:
+            ung_vien_lien = [m for m in map_khong_cach[uv_lien] if _khop_so_hieu_cot_loi(uv, m)]
+            if ung_vien_lien:
+                ma_ung_vien = max(ung_vien_lien, key=lambda m: fuzz.ratio(uv, m))
+                tong_diem = 99.8 + thang_dac_hieu + (bonus * 0.15)
+                if tong_diem > diem_cao_nhat:
+                    diem_cao_nhat = tong_diem
+                    ma_tot_nhat = ma_ung_vien
+                continue
 
         uv_chuan = uv.translate(BANG_SUA_LOI_MOI_TRUONG)
         if len(uv) >= 7 and uv_chuan in map_nguoc:

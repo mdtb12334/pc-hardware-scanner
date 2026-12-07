@@ -1,0 +1,17 @@
+{
+  "name": "AI Nhận Diện Linh Kiện PC | GROUP 5GUYS",
+  "short_name": "PC Scanner",
+  "description": "Nhận diện linh kiện PC/Laptop qua ảnh tem bằng RapidOCR và Domain-aware KWE.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0F1117",
+  "theme_color": "#0D9488",
+  "icons": [
+    {
+      "src": "/static/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
