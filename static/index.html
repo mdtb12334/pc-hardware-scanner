@@ -1,285 +1,915 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Nhận Diện Linh Kiện (RapidOCR + Domain KWE)</title>
+    <title>AI Nhận Diện Linh Kiện PC — RapidOCR + Domain KWE</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#0B0F19',
+                            cyan: '#06B6D4',
+                            indigo: '#6366F1',
+                        }
+                    },
+                    boxShadow: {
+                        'cyan-glow': '0 0 25px -5px rgba(6, 182, 212, 0.45)',
+                        'indigo-glow': '0 0 30px -5px rgba(99, 102, 241, 0.35)',
+                        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.45)',
+                    },
+                    animation: {
+                        'laser-sweep': 'laserSweep 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'fade-in': 'fadeIn 0.35s ease-out forwards',
+                    },
+                    keyframes: {
+                        laserSweep: {
+                            '0%': { top: '4%', opacity: '0.3' },
+                            '50%': { top: '92%', opacity: '1' },
+                            '100%': { top: '4%', opacity: '0.3' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(8px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
     <style>
-        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { background: #f1f5f9; color: #1e293b; margin: 0; padding: 16px; display: flex; justify-content: center; }
-        .card { width: 100%; max-width: 560px; background: #ffffff; border-radius: 16px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
-        h1 { font-size: 1.25rem; text-align: center; color: #0f172a; margin: 0 0 6px; }
-        .subtitle { text-align: center; color: #475569; font-size: 0.85rem; margin: 0 0 14px; }
-        .preview-box { border: 2px dashed #cbd5e1; border-radius: 12px; min-height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #f8fafc; margin-bottom: 14px; padding: 10px; text-align: center; overflow: hidden; }
-        #previewImg, #cameraVideo { max-width: 100%; max-height: 260px; border-radius: 8px; display: none; object-fit: contain; }
-        #cameraVideo { width: 100%; background: #000; }
-        .camera-controls { display: none; gap: 8px; margin-top: 10px; width: 100%; }
-        .hint { color: #64748b; font-size: 0.9rem; margin: 0; line-height: 1.4; }
-        .actions { display: flex; gap: 10px; margin-bottom: 14px; }
-        .btn { flex: 1; padding: 12px; border: none; border-radius: 10px; font-size: 0.92rem; font-weight: 600; cursor: pointer; text-align: center; transition: 0.2s; }
-        .btn-gallery { background: #e2e8f0; color: #0f172a; }
-        .btn-camera { background: #0f172a; color: #ffffff; }
-        .btn-snap { background: #16a34a; color: #ffffff; }
-        .btn-close-cam { background: #dc2626; color: #ffffff; flex: 0.45; }
-        input[type="file"] { display: none; }
-        .status { display: none; text-align: center; padding: 10px; border-radius: 8px; font-size: 0.9rem; margin-bottom: 12px; }
-        .status.loading { display: block; background: #eff6ff; color: #1d4ed8; font-weight: 600; }
-        .status.error { display: block; background: #fef2f2; color: #b91c1c; }
-        .demo-banner { display: none; background: #fefce8; border: 1px solid #fde047; color: #854d0e; padding: 8px 10px; border-radius: 8px; font-size: 0.82rem; margin-bottom: 10px; }
-        .result-section { display: none; border-top: 1px solid #e2e8f0; padding-top: 14px; }
-        .step-box { background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px 12px; border-radius: 10px; margin-bottom: 12px; }
-        .step-title { font-size: 0.82rem; font-weight: 700; color: #334155; text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.3px; }
-        .ocr-text { font-size: 0.82rem; color: #475569; white-space: pre-line; }
-        .kw-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-        .kw-badge { background: #dbeafe; color: #1e40af; padding: 4px 10px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; }
-        .google-bar { display: flex; gap: 8px; margin-top: 8px; }
-        .google-input { flex: 1; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; font-weight: 600; color: #0f172a; background: #ffffff; }
-        .btn-google { background: #2563eb; color: #ffffff; border: none; border-radius: 8px; padding: 0 14px; font-size: 0.88rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
-        .search-note { font-size: 0.82rem; color: #64748b; margin-top: 8px; }
-        .pipeline-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; font-size: 0.8rem; color: #475569; line-height: 1.45; margin-top: 4px; }
-        table { width: 100%; border-collapse: collapse; margin-top: 6px; }
-        th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e2e8f0; font-size: 0.88rem; vertical-align: top; }
-        th { width: 32%; color: #64748b; font-weight: 600; }
-        td.code-highlight { font-weight: 700; color: #2563eb; }
+        /* Lưới kỹ thuật nền tối sâu */
+        .tech-grid-bg {
+            background-color: #0B0F19;
+            background-image:
+                linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(6, 182, 212, 0.06) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        /* Hiệu ứng kính mờ Glassmorphism */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.68);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(6, 182, 212, 0.28);
+        }
+
+        /* Thanh cuộn tối màu tinh tế */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.6);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(71, 85, 105, 0.6);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(6, 182, 212, 0.6);
+        }
     </style>
 </head>
-<body>
-<div class="card">
-    <h1>🔍 AI Nhận Diện Linh Kiện (RapidOCR + Domain KWE)</h1>
-    <p class="subtitle">RapidOCR + Domain-aware KWE + Regex + RapidFuzz</p>
+<body class="tech-grid-bg text-slate-100 min-h-screen flex flex-col antialiased selection:bg-cyan-500/30 selection:text-cyan-200 relative overflow-x-hidden">
 
-    <div class="preview-box">
-        <p id="hintText" class="hint">Tải ảnh từ máy hoặc bật Camera trực tiếp để soi tem linh kiện (CPU, GPU, RAM, SSD, Màn hình, Chuột).<br>Hệ thống đọc chữ bằng RapidOCR, xử lý bằng Domain-aware KWE + Regex + RapidFuzz và mở Google Search.</p>
-        <img id="previewImg" alt="Ảnh linh kiện">
-        <video id="cameraVideo" autoplay playsinline></video>
-        <div id="cameraControls" class="camera-controls">
-            <button type="button" id="btnSnap" class="btn btn-snap">📸 Chụp & Nhận diện</button>
-            <button type="button" id="btnCloseCam" class="btn btn-close-cam">✖ Đóng</button>
-        </div>
+    <!-- Ánh sáng Ambient Glow Cyan & Indigo ở nền -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute -top-32 left-1/4 w-[480px] h-[480px] rounded-full bg-cyan-500/15 blur-[130px] animate-pulse-slow"></div>
+        <div class="absolute top-1/3 -right-24 w-[440px] h-[440px] rounded-full bg-indigo-600/15 blur-[130px] animate-pulse-slow"></div>
+        <div class="absolute -bottom-32 left-10 w-[400px] h-[400px] rounded-full bg-cyan-600/10 blur-[120px]"></div>
     </div>
+    <!-- CONTAINER CHÍNH (MAX-WIDTH 960PX CĂN GIỮA) -->
+    <div class="relative z-10 w-full max-w-[960px] mx-auto px-4 sm:px-6 py-7 sm:py-10 flex-grow flex flex-col justify-center">
 
-    <div class="actions">
-        <label for="fileUpload" class="btn btn-gallery">🖼️ Tải ảnh lên</label>
-        <input type="file" id="fileUpload" accept="image/*">
-
-        <button type="button" id="btnOpenCam" class="btn btn-camera">📷 Chụp Camera</button>
-    </div>
-
-    <div id="statusBox" class="status"></div>
-
-    <div id="resultSection" class="result-section">
-        <div id="demoBanner" class="demo-banner">⚠️ Đang chạy dữ liệu mẫu do chưa khởi tạo được RapidOCR trên môi trường này.</div>
-
-        <div class="step-box">
-            <div class="step-title">Bước 1: Văn bản OCR thô (RapidOCR + CLAHE)</div>
-            <div id="rawText" class="ocr-text"></div>
-        </div>
-
-        <div class="step-box">
-            <div class="step-title">Bước 2: Keyword rút trích bởi Domain-aware KWE + Regex + RapidFuzz</div>
-            <div id="kwList" class="kw-list"></div>
-        </div>
-
-        <div class="step-box">
-            <div class="step-title">Bước 3: Google Search theo từ khóa KWE</div>
-            <div class="google-bar">
-                <input type="text" id="googleQueryInput" class="google-input" placeholder="Từ khóa tìm kiếm Google...">
-                <a id="btnOpenGoogle" class="btn-google" href="https://www.google.com" target="_blank" rel="noopener">Mở Google ↗</a>
+        <!-- ============================================== -->
+        <!-- 1. HEADER: CHIP AI PHÁT SÁNG & TECH PILL BADGES -->
+        <!-- ============================================== -->
+        <header class="text-center mb-8">
+            <!-- Icon Chip AI phát sáng -->
+            <div class="inline-flex items-center justify-center relative mb-4 group">
+                <div class="absolute -inset-1.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-indigo-600 opacity-50 blur-md group-hover:opacity-80 transition duration-500"></div>
+                <div class="relative w-14 h-14 rounded-2xl bg-slate-900/95 border border-cyan-400/40 flex items-center justify-center shadow-cyan-glow">
+                    <i data-lucide="cpu" class="w-7 h-7 text-cyan-400"></i>
+                    <span class="absolute -top-1 -right-1 flex h-3 w-3">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-cyan-500 border border-slate-900"></span>
+                    </span>
+                </div>
             </div>
-            <div class="search-note">Bạn có thể tự sửa từ khóa ở ô trên rồi bấm <b>Mở Google ↗</b> để tìm kiếm trực tiếp trên Google.</div>
-        </div>
 
-        <div id="localDbBox" class="step-box" style="display:none;">
-            <div class="step-title">Thông số kỹ thuật chuẩn hóa (Từ cơ sở dữ liệu)</div>
-            <table>
-                <tr><th>Mã linh kiện</th><td id="colMa" class="code-highlight"></td></tr>
-                <tr><th>Tên gọi</th><td id="colTen"></td></tr>
-                <tr><th>Công dụng</th><td id="colCongDung"></td></tr>
-                <tr><th>Thông số</th><td id="colThongSo"></td></tr>
-            </table>
-        </div>
+            <!-- Tiêu đề chính -->
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-white via-cyan-100 to-indigo-200 bg-clip-text text-transparent">
+                AI Nhận Diện Linh Kiện PC
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-400 mt-2 max-w-xl mx-auto leading-relaxed">
+                Hệ thống thị giác máy tính tự động trích xuất ký hiệu tem phần cứng, chuẩn hóa mã model và tra cứu thông số kỹ thuật tức thì.
+            </p>
 
-        <div class="pipeline-note">
-            <b>Giải thích kỹ thuật (Domain-aware KWE + Regex + RapidFuzz):</b><br>
-            • <b>Domain-aware KWE:</b> Lọc nhiễu serial/xuất xứ, sửa lỗi OCR theo ngữ cảnh linh kiện 6 nhóm (GPU, CPU, RAM, SSD/HDD, Màn hình, Chuột) và ghép cụm từ khóa.<br>
-            • <b>Regex:</b> Nhận diện mẫu hãng/dòng, model, part number và thông số kỹ thuật.<br>
-            • <b>RapidFuzz:</b> Đối khớp gần đúng mã/alias với cơ sở dữ liệu khi OCR thiếu hoặc nhầm ký tự.
-        </div>
+            <!-- Các Pill Badges công nghệ (JetBrains Mono) -->
+            <div class="flex flex-wrap items-center justify-center gap-2 mt-4">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-medium bg-cyan-500/10 text-cyan-300 border border-cyan-500/25 shadow-[0_0_12px_rgba(6,182,212,0.12)]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                    RapidOCR
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-medium bg-indigo-500/10 text-indigo-300 border border-indigo-500/25 shadow-[0_0_12px_rgba(99,102,241,0.12)]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+                    Domain-aware KWE
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-medium bg-sky-500/10 text-sky-300 border border-sky-500/25">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                    Regex
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-medium bg-violet-500/10 text-violet-300 border border-violet-500/25">
+                    <span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span>
+                    RapidFuzz
+                </span>
+            </div>
+        </header>
+
+        <!-- ============================================== -->
+        <!-- 2. MAIN GRID 2 CỘT RESPONSIVE (MAX 960PX)       -->
+        <!-- ============================================== -->
+        <main class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+
+            <!-- ========================================== -->
+            <!-- CỘT TRÁI: HERO UPLOAD & CAMERA CARD (6/12) -->
+            <!-- ========================================== -->
+            <section class="md:col-span-6 glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between transition-all duration-300">
+                <div>
+                    <!-- Tiêu đề Card trái -->
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-lg bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center">
+                                <i data-lucide="scan-line" class="w-4 h-4"></i>
+                            </span>
+                            <h2 class="font-bold text-sm sm:text-base text-white">Nguồn ảnh tem linh kiện</h2>
+                        </div>
+                        <span class="inline-flex items-center gap-1 text-[11px] font-mono text-slate-400 bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700/70">
+                            <kbd class="text-cyan-400">Ctrl</kbd>+<kbd class="text-cyan-400">V</kbd>
+                        </span>
+                    </div>
+
+                    <!-- Input file ẩn (Giữ nguyên ID fileInput) -->
+                    <input type="file" id="fileInput" accept="image/*" class="hidden">
+                    <!-- Input dự phòng camera điện thoại (capture="environment") -->
+                    <input type="file" id="nativeCameraInput" accept="image/*" capture="environment" class="hidden">
+
+                    <!-- VÙNG KÉO THẢ ẢNH (ID: dropZone) -->
+                    <div id="dropZone"
+                         tabindex="0"
+                         class="group relative cursor-pointer rounded-2xl border-2 border-dashed border-slate-700/90 hover:border-cyan-400/70 bg-slate-900/50 hover:bg-slate-900/80 p-6 sm:p-7 text-center transition-all duration-300 flex flex-col items-center justify-center min-h-[225px] focus:outline-none focus:border-cyan-400">
+
+                        <!-- Vầng sáng nhẹ bên trong khi hover -->
+                        <div class="absolute inset-0 rounded-2xl bg-gradient-to-b from-cyan-500/5 to-indigo-500/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+
+                        <div class="relative w-14 h-14 rounded-2xl bg-slate-800/90 border border-slate-700 group-hover:border-cyan-400/50 group-hover:shadow-cyan-glow flex items-center justify-center text-cyan-400 group-hover:scale-105 transition-all duration-300 mb-3.5">
+                            <i data-lucide="image-plus" class="w-7 h-7"></i>
+                        </div>
+
+                        <p class="font-semibold text-sm sm:text-base text-slate-100 group-hover:text-cyan-300 transition-colors">
+                            Kéo & thả ảnh tem linh kiện vào đây
+                        </p>
+                        <p class="text-xs text-slate-400 mt-1.5 max-w-xs leading-relaxed">
+                            Hỗ trợ <span class="font-mono text-slate-300">JPG, PNG, WEBP</span> • Bấm để duyệt tệp hoặc nhấn <span class="font-mono text-cyan-400">Ctrl+V</span> để dán ảnh chụp màn hình
+                        </p>
+                    </div>
+
+                    <!-- KHUNG NGẮM CAMERA TRỰC TIẾP (Ẩn mặc định, hiện khi bật Camera) -->
+                    <div id="cameraViewfinder" class="hidden relative rounded-2xl overflow-hidden bg-slate-950 border border-cyan-500/40 min-h-[225px] flex flex-col items-center justify-center shadow-cyan-glow">
+                        <video id="cameraVideo" autoplay playsinline class="w-full h-60 object-cover"></video>
+
+                        <!-- HUD Corner Brackets định vị tem -->
+                        <div class="absolute inset-0 pointer-events-none flex items-center justify-center p-5">
+                            <div class="w-full max-w-[240px] h-28 relative border border-cyan-400/30 rounded-lg shadow-[0_0_0_9999px_rgba(11,15,25,0.65)]">
+                                <span class="absolute -top-0.5 -left-0.5 w-4 h-4 border-t-2 border-l-2 border-cyan-400"></span>
+                                <span class="absolute -top-0.5 -right-0.5 w-4 h-4 border-t-2 border-r-2 border-cyan-400"></span>
+                                <span class="absolute -bottom-0.5 -left-0.5 w-4 h-4 border-b-2 border-l-2 border-cyan-400"></span>
+                                <span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 border-b-2 border-r-2 border-cyan-400"></span>
+                                <div class="absolute inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-cyan-400 to-transparent animate-laser-sweep"></div>
+                            </div>
+                        </div>
+
+                        <!-- Thanh điều khiển Camera -->
+                        <div class="absolute bottom-3 inset-x-0 flex items-center justify-center gap-2.5 px-3">
+                            <button type="button" id="closeCameraBtn" class="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-semibold backdrop-blur-md transition">
+                                Đóng
+                            </button>
+                            <button type="button" id="captureFrameBtn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white text-xs font-bold shadow-cyan-glow flex items-center gap-1.5 transition">
+                                <i data-lucide="aperture" class="w-4 h-4"></i>
+                                <span>Chụp tem ngay</span>
+                            </button>
+                        </div>
+                        <canvas id="captureCanvas" class="hidden"></canvas>
+                    </div>
+
+                    <!-- HAI NÚT HÀNH ĐỘNG PHÂN CẤP RÕ RÀNG -->
+                    <div class="grid grid-cols-2 gap-3 mt-4">
+                        <!-- Nút chính Gradient Cyan -> Indigo (ID: uploadBtn) -->
+                        <button type="button" id="uploadBtn"
+                                class="py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-cyan-glow transition-all duration-200 active:scale-[0.98]">
+                            <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                            <span>Tải ảnh lên</span>
+                        </button>
+
+                        <!-- Nút phụ viền kính Glassmorphism (ID: cameraBtn) -->
+                        <button type="button" id="cameraBtn"
+                                class="py-3 px-4 rounded-xl bg-slate-800/60 hover:bg-slate-800 text-slate-100 border border-slate-600/70 hover:border-cyan-400/50 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 backdrop-blur-md transition-all duration-200 active:scale-[0.98]">
+                            <i data-lucide="camera" class="w-4 h-4 text-cyan-400"></i>
+                            <span>Chụp Camera</span>
+                        </button>
+                    </div>
+
+                    <!-- THÔNG BÁO TRẠNG THÁI / LỖI TINH TẾ (ID: alertBox) -->
+                    <div id="alertBox" role="alert" class="hidden mt-4 rounded-2xl p-3.5 bg-amber-500/10 border border-amber-500/30 text-amber-200 transition-all animate-fade-in">
+                        <div class="flex items-start gap-2.5">
+                            <div id="alertIconBox" class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+                            </div>
+                            <div class="flex-1 text-xs leading-relaxed">
+                                <p id="alertTitle" class="font-semibold text-amber-300">Lưu ý quyền truy cập Camera</p>
+                                <p id="alertMessage" class="text-amber-200/85 mt-0.5">
+                                    Trình duyệt cần kết nối <span class="font-mono text-amber-300">HTTPS</span> hoặc cấp quyền Camera để quét trực tiếp. Bạn vẫn có thể tải ảnh lên hoặc chọn mẫu linh kiện bên dưới.
+                                </p>
+                                <!-- Nút mở nhanh camera gốc trên điện thoại (capture="environment") -->
+                                <div id="nativeFallbackContainer" class="mt-2.5">
+                                    <button type="button" id="nativeCameraTrigger"
+                                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 font-semibold text-[11px] transition">
+                                        <i data-lucide="smartphone" class="w-3.5 h-3.5 text-amber-300"></i>
+                                        <span>Mở Camera thiết bị (Mobile Fallback)</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="button" id="dismissAlertBtn" title="Đóng thông báo" class="text-amber-300/60 hover:text-amber-200 p-1 rounded-lg transition">
+                                <i data-lucide="x" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DANH SÁCH "LINH KIỆN HỖ TRỢ" TƯƠNG TÁC NHANH -->
+                <div class="mt-5 pt-4 border-t border-slate-800/90">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                            Linh kiện hỗ trợ (Bấm để thử mẫu)
+                        </span>
+                        <span class="text-[10px] font-mono text-cyan-400/80">6 danh mục</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" data-sample="CPU" class="sample-tag group flex items-center gap-2 px-2.5 py-2 rounded-xl bg-slate-900/70 hover:bg-cyan-500/15 border border-slate-800 hover:border-cyan-400/40 text-xs font-medium text-slate-300 hover:text-cyan-200 transition-all">
+                            <i data-lucide="cpu" class="w-3.5 h-3.5 text-cyan-400 group-hover:scale-110 transition-transform"></i>
+                            <span>CPU</span>
+                        </button>
+                        <button type="button" data-sample="GPU" class="sample-tag group flex items-center gap-2 px-2.5 py-2 rounded-xl bg-slate-900/70 hover:bg-indigo-500/15 border border-slate-800 hover:border-indigo-400/40 text-xs font-medium text-slate-300 hover:text-indigo-200 transition-all">
+                            <i data-lucide="gpu" class="w-3.5 h-3.5 text-indigo-400 group-hover:scale-110 transition-transform"></i>
+                            <span>GPU</span>
+                        </button>
+                        <button type="button" data-sample="RAM" class="sample-tag group flex items-center gap-2 px-2.5 py-2 rounded-xl bg-slate-900/70 hover:bg-cyan-500/15 border border-slate-800 hover:border-cyan-400/40 text-xs font-medium text-slate-300 hover:text-cyan-200 transition-all">
+                            <i data-lucide="memory-stick" class="w-3.5 h-3.5 text-cyan-400 group-hover:scale-110 transition-transform"></i>
+                            <span>RAM</span>
+                        </button>
+                        <button type="button" data-sample="SSD" class="sample-tag group flex items-center gap-2 px-2.5 py-2 rounded-xl bg-slate-900/70 hover:bg-indigo-500/15 border border-slate-800 hover:border-indigo-400/40 text-xs font-medium text-slate-300 hover:text-indigo-200 transition-all">
+                            <i data-lucide="hard-drive" class="w-3.5 h-3.5 text-indigo-400 group-hover:scale-110 transition-transform"></i>
+                            <span>SSD</span>
+                        </button>
+                        <button type="button" data-sample="MONITOR" class="sample-tag group flex items-center gap-2 px-2.5 py-2 rounded-xl bg-slate-900/70 hover:bg-cyan-500/15 border border-slate-800 hover:border-cyan-400/40 text-xs font-medium text-slate-300 hover:text-cyan-200 transition-all">
+                            <i data-lucide="monitor" class="w-3.5 h-3.5 text-cyan-400 group-hover:scale-110 transition-transform"></i>
+                            <span>Màn hình</span>
+                        </button>
+                        <button type="button" data-sample="MOUSE" class="sample-tag group flex items-center gap-2 px-2.5 py-2 rounded-xl bg-slate-900/70 hover:bg-indigo-500/15 border border-slate-800 hover:border-indigo-400/40 text-xs font-medium text-slate-300 hover:text-indigo-200 transition-all">
+                            <i data-lucide="mouse" class="w-3.5 h-3.5 text-indigo-400 group-hover:scale-110 transition-transform"></i>
+                            <span>Chuột</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================================================== -->
+            <!-- CỘT PHẢI: XEM TRƯỚC & KẾT QUẢ NHẬN DIỆN (6/12)     -->
+            <!-- ================================================== -->
+            <section class="md:col-span-6 glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between transition-all duration-300">
+                <div>
+                    <!-- Header của Card phải -->
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <div class="flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-lg bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            </span>
+                            <h2 class="font-bold text-sm sm:text-base text-white">Xem trước & Kết quả nhận diện</h2>
+                        </div>
+
+                        <!-- Nút Thử ảnh mẫu nhanh -->
+                        <button type="button" id="quickDemoBtn"
+                                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 font-semibold text-[11px] transition">
+                            <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+                            <span>Thử ảnh mẫu</span>
+                        </button>
+                    </div>
+
+                    <!-- KHUNG VIEWPORT XEM TRƯỚC ẢNH + HIỆU ỨNG QUÉT LASER -->
+                    <div class="relative rounded-2xl bg-slate-950/90 border border-slate-800 overflow-hidden min-h-[195px] flex items-center justify-center p-3 group">
+
+                        <!-- 4 Góc ngắm HUD tinh tế -->
+                        <span class="absolute top-2.5 left-2.5 w-3.5 h-3.5 border-t-2 border-l-2 border-cyan-500/50 pointer-events-none z-10"></span>
+                        <span class="absolute top-2.5 right-2.5 w-3.5 h-3.5 border-t-2 border-r-2 border-cyan-500/50 pointer-events-none z-10"></span>
+                        <span class="absolute bottom-2.5 left-2.5 w-3.5 h-3.5 border-b-2 border-l-2 border-cyan-500/50 pointer-events-none z-10"></span>
+                        <span class="absolute bottom-2.5 right-2.5 w-3.5 h-3.5 border-b-2 border-r-2 border-cyan-500/50 pointer-events-none z-10"></span>
+
+                        <!-- Trạng thái chờ khi chưa có ảnh -->
+                        <div id="previewPlaceholder" class="text-center py-6 px-4">
+                            <div class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-500 mx-auto mb-2.5">
+                                <i data-lucide="radar" class="w-5 h-5 text-cyan-500/70"></i>
+                            </div>
+                            <p class="text-xs font-medium text-slate-400">Chưa có hình ảnh nào được chọn</p>
+                            <p class="text-[11px] font-mono text-slate-500 mt-1">WAITING FOR HARDWARE LABEL INPUT...</p>
+                        </div>
+
+                        <!-- Ảnh xem trước thực tế (ID: previewImage) -->
+                        <img id="previewImage" src="" alt="Xem trước tem linh kiện" class="hidden max-h-48 w-auto object-contain rounded-lg relative z-0 transition-transform duration-300">
+
+                        <!-- Lớp phủ hiệu ứng quét Laser Cyan (ID: scannerOverlay) -->
+                        <div id="scannerOverlay" class="hidden absolute inset-0 bg-slate-950/65 backdrop-blur-[2px] z-20 flex flex-col items-center justify-center">
+                            <!-- Tia Laser ngang quét liên tục -->
+                            <div class="absolute inset-x-3 h-[2px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent shadow-[0_0_15px_#06B6D4,0_0_30px_#06B6D4] animate-laser-sweep"></div>
+                            <div class="px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-cyan-400/40 flex items-center gap-2 shadow-cyan-glow">
+                                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                                <span class="font-mono text-[11px] font-semibold text-cyan-300 tracking-wide">
+                                    RAPIDOCR SCANNING...
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KHUNG TRẠNG THÁI CHỜ KẾT QUẢ (Mặc định) -->
+                    <div id="idleStatePanel" class="mt-4 rounded-2xl bg-slate-900/45 border border-slate-800/80 p-4">
+                        <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+                            <span class="font-semibold text-slate-300">Quy trình xử lý AI Pipeline</span>
+                            <span class="font-mono text-[11px] text-emerald-400 flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Ready
+                            </span>
+                        </div>
+                        <div class="space-y-2 text-xs text-slate-400">
+                            <div class="flex items-center gap-2.5">
+                                <span class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-slate-800 text-cyan-400">01</span>
+                                <span>Trích xuất văn bản đa hướng trên tem bằng <strong class="text-slate-200 font-medium">RapidOCR</strong></span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <span class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-slate-800 text-indigo-400">02</span>
+                                <span>Lọc từ khóa phần cứng với <strong class="text-slate-200 font-medium">Domain KWE & Regex</strong></span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <span class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-slate-800 text-cyan-400">03</span>
+                                <span>So khớp mờ <strong class="text-slate-200 font-medium">RapidFuzz</strong> & mở trang tra cứu</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KHUNG KẾT QUẢ — 4 mục theo hợp đồng nhóm: ma, ten, cong_dung, thong_so -->
+                    <div id="resultContainer" class="hidden mt-4 space-y-3.5 animate-fade-in">
+
+                        <!-- Danh mục (chỉ hiện khi có dữ liệu category) -->
+                        <span id="categoryBadge" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                            <span id="categoryText"></span>
+                        </span>
+
+                        <!-- Mã linh kiện nổi bật (ID: modelName) + nút Copy -->
+                        <div class="rounded-2xl bg-slate-900/90 border border-cyan-500/30 p-3.5 flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <span class="block text-[11px] font-mono text-slate-400 mb-0.5">Mã linh kiện</span>
+                                <div id="modelName" class="font-mono font-bold text-base sm:text-lg text-cyan-300 truncate"></div>
+                            </div>
+                            <button type="button" id="copyCodeBtn"
+                                    class="flex-shrink-0 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition"
+                                    title="Sao chép mã linh kiện">
+                                <i data-lucide="copy" class="w-3.5 h-3.5 text-cyan-400"></i>
+                                <span id="copyBtnLabel">Copy</span>
+                            </button>
+                        </div>
+
+                        <!-- Tên gọi / Công dụng / Thông số -->
+                        <dl class="rounded-2xl bg-slate-900/50 border border-slate-800/90 divide-y divide-slate-800/90 overflow-hidden text-sm">
+                            <div class="p-3.5">
+                                <dt class="text-[11px] font-mono text-slate-400 mb-0.5">Tên gọi</dt>
+                                <dd id="kqTen" class="font-semibold text-slate-100 break-words"></dd>
+                            </div>
+                            <div class="p-3.5">
+                                <dt class="text-[11px] font-mono text-slate-400 mb-0.5">Công dụng</dt>
+                                <dd id="kqCongDung" class="text-slate-200 break-words"></dd>
+                            </div>
+                            <div class="p-3.5">
+                                <dt class="text-[11px] font-mono text-slate-400 mb-0.5">Thông số</dt>
+                                <dd id="kqThongSo" class="text-slate-200 break-words"></dd>
+                            </div>
+                        </dl>
+
+                        <!-- Chữ OCR thô: chỉ hiện khi server trả raw_text (để debug) -->
+                        <details id="rawOcrBox" class="hidden rounded-xl bg-slate-950/90 border border-slate-800/90 p-2.5">
+                            <summary class="cursor-pointer text-[11px] font-mono text-slate-400">Chữ OCR thô (để debug)</summary>
+                            <pre id="rawOcrText" class="mt-2 max-h-24 overflow-y-auto font-mono text-[11px] text-slate-300 whitespace-pre-wrap break-words leading-relaxed"></pre>
+                        </details>
+                    </div>
+                </div>
+
+                <!-- NÚT CTA TRA CỨU GOOGLE SEARCH & LÀM MỚI (Hiện khi có kết quả) -->
+                <div id="resultActionsBar" class="hidden mt-4 pt-3 border-t border-slate-800/80 flex items-center gap-2.5">
+                    <!-- Nút Google Search nổi bật (ID: googleSearchBtn) -->
+                    <button type="button" id="googleSearchBtn"
+                            class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-cyan-glow transition-all active:scale-[0.98]">
+                        <i data-lucide="search" class="w-4 h-4"></i>
+                        <span>Mở Google Search</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-80"></i>
+                    </button>
+
+                    <!-- Nút Reset làm mới -->
+                    <button type="button" id="resetScanBtn" title="Quét ảnh khác"
+                            class="py-3 px-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Làm mới</span>
+                    </button>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER TỐI GIẢN -->
+        <footer class="mt-8 text-center text-[11px] font-mono text-slate-500">
+            AI Hardware Recognition Engine • RapidOCR + Domain KWE + Regex + RapidFuzz
+        </footer>
     </div>
-</div>
 
-<script>
-    const fileUpload = document.getElementById('fileUpload');
-    const btnOpenCam = document.getElementById('btnOpenCam');
-    const btnSnap = document.getElementById('btnSnap');
-    const btnCloseCam = document.getElementById('btnCloseCam');
-    const cameraVideo = document.getElementById('cameraVideo');
-    const cameraControls = document.getElementById('cameraControls');
-    const previewImg = document.getElementById('previewImg');
-    const hintText = document.getElementById('hintText');
-    const statusBox = document.getElementById('statusBox');
-    const resultSection = document.getElementById('resultSection');
-    const demoBanner = document.getElementById('demoBanner');
-    const googleQueryInput = document.getElementById('googleQueryInput');
-    const btnOpenGoogle = document.getElementById('btnOpenGoogle');
+    <!-- ================================================== -->
+    <!-- JAVASCRIPT LOGIC (BẢO TOÀN CÁC ID CỐT LÕI)         -->
+    <!-- ================================================== -->
+    <script>
+        // Khởi tạo bộ icon Lucide
+        lucide.createIcons();
 
-    let mediaStream = null;
-    let currentPreviewUrl = null;
+        // Tham chiếu các phần tử DOM theo ID tiêu chuẩn
+        const fileInput = document.getElementById('fileInput');
+        const nativeCameraInput = document.getElementById('nativeCameraInput');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const cameraBtn = document.getElementById('cameraBtn');
+        const dropZone = document.getElementById('dropZone');
+        const alertBox = document.getElementById('alertBox');
+        const previewImage = document.getElementById('previewImage');
+        const previewPlaceholder = document.getElementById('previewPlaceholder');
+        const scannerOverlay = document.getElementById('scannerOverlay');
+        const idleStatePanel = document.getElementById('idleStatePanel');
+        const resultContainer = document.getElementById('resultContainer');
+        const resultActionsBar = document.getElementById('resultActionsBar');
+        const modelNameEl = document.getElementById('modelName');
+        const rawOcrTextEl = document.getElementById('rawOcrText');
+        const googleSearchBtn = document.getElementById('googleSearchBtn');
 
-    function tatCamera() {
-        if (mediaStream) {
-            mediaStream.getTracks().forEach(track => track.stop());
-            mediaStream = null;
-        }
-        cameraVideo.style.display = 'none';
-        cameraControls.style.display = 'none';
-    }
+        // Trạng thái hiện tại
+        let activeStream = null;
+        let currentDetectedQuery = '';
+        let currentGoogleUrl = 'https://www.google.com';
+        let sampleCycleIndex = 0;
 
-    btnOpenCam.addEventListener('click', async () => {
-        statusBox.className = 'status';
-        resultSection.style.display = 'none';
+        // ====== CẤU HÌNH: chốt với Người 5 (server.py) ======
+        const ENDPOINT = '/predict';   // đường dẫn tương đối, KHÔNG viết cứng localhost
+        const FIELD_NAME = 'file';     // tên field ảnh mà server đang đọc
+        const TIMEOUT_MS = 30000;      // Render gói free có thể "ngủ", lần đầu chậm
+        // Backend hiện trả: ma_linh_kien, du_lieu_kho, chu_tho_ocr,
+        // keywords_kwe, cau_truy_van_google và google_search_url.
+        // Lớp chuẩn hóa bên dưới giữ giao diện tương thích với cả hai hợp đồng.
 
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-            statusBox.textContent = '⚠️ Trình duyệt chặn Camera do trang chưa chạy HTTPS (hoặc thiết bị không có camera).';
-            statusBox.className = 'status error';
-            return;
-        }
-
-        try {
-            tatCamera();
-            mediaStream = await navigator.mediaDevices.getUserMedia({
-                video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
-                audio: false
-            });
-            cameraVideo.srcObject = mediaStream;
-            cameraVideo.style.display = 'block';
-            cameraControls.style.display = 'flex';
-            previewImg.style.display = 'none';
-            hintText.style.display = 'none';
-        } catch (err) {
-            statusBox.textContent = '⚠️ Không thể mở Camera (' + err.message + '). Hãy cấp quyền Camera hoặc truy cập bằng HTTPS / localhost.';
-            statusBox.className = 'status error';
-        }
-    });
-
-    btnCloseCam.addEventListener('click', () => {
-        tatCamera();
-        hintText.style.display = 'block';
-    });
-
-    btnSnap.addEventListener('click', () => {
-        if (!mediaStream) return;
-        const canvas = document.createElement('canvas');
-        canvas.width = cameraVideo.videoWidth || 1280;
-        canvas.height = cameraVideo.videoHeight || 720;
-        canvas.getContext('2d').drawImage(cameraVideo, 0, 0, canvas.width, canvas.height);
-
-        tatCamera();
-
-        canvas.toBlob((blob) => {
-            if (blob) {
-                xuLyAnhTuDong(blob);
+        // Dữ liệu mẫu 6 danh mục (chỉ dùng cho thẻ linh kiện và nút "Thử ảnh mẫu")
+        const COMPONENT_SAMPLES = {
+            CPU: {
+                category: 'CPU • Vi xử lý',
+                ma: 'i7-14700K',
+                ten: 'Intel Core i7-14700K',
+                cong_dung: 'Bộ xử lý trung tâm cho máy tính chơi game và làm việc nặng',
+                thong_so: '20 nhân (8P+12E), 28 luồng, xung tối đa 5.6GHz, socket LGA1700',
+                rawOcr: 'INTEL® CORE™ i7-14700K\nSRN3X 3.40GHZ\nBATCH: X342K891 • MADE IN VIETNAM',
+                svgLines: ['INTEL CORE i7-14700K', 'S-SPEC: SRN3X • 3.40GHz', 'BATCH: X342K891']
+            },
+            GPU: {
+                category: 'GPU • Card đồ họa',
+                ma: 'RTX 4070 Ti SUPER',
+                ten: 'ASUS TUF Gaming RTX 4070 Ti SUPER 16GB',
+                cong_dung: 'Card đồ họa xử lý hình ảnh cho game, dựng phim và AI',
+                thong_so: '16GB GDDR6X, bus 256-bit, PCIe 4.0, 8448 nhân CUDA',
+                rawOcr: 'ASUS TUF-RTX4070TIS-O16G-GAMING\nP/N: 90YV0KF0-M0NA00\n16GB GDDR6X 256-BIT PCI-E 4.0',
+                svgLines: ['ASUS TUF GAMING', 'RTX4070TIS-O16G-GAMING', 'P/N: 90YV0KF0-M0NA00']
+            },
+            RAM: {
+                category: 'RAM • Bộ nhớ trong',
+                ma: 'F5-6400J3239G16GX2',
+                ten: 'G.Skill Trident Z5 RGB 32GB (2x16GB)',
+                cong_dung: 'Bộ nhớ trong lưu dữ liệu tạm cho CPU khi chạy chương trình',
+                thong_so: 'DDR5-6400, CL32-39-39-102, điện áp 1.40V',
+                rawOcr: 'G.SKILL TRIDENT Z5 RGB\nF5-6400J3239G16GX2-TZ5RK\nDDR5-6400 CL32-39-39-102 1.40V',
+                svgLines: ['G.SKILL TRIDENT Z5 RGB', 'F5-6400J3239G16GX2', 'DDR5-6400 CL32 1.40V']
+            },
+            SSD: {
+                category: 'SSD • Ổ cứng NVMe',
+                ma: 'MZ-V9P2T0BW',
+                ten: 'Samsung 990 PRO 2TB',
+                cong_dung: 'Ổ cứng thể rắn lưu hệ điều hành, game và dữ liệu với tốc độ cao',
+                thong_so: 'NVMe M.2 PCIe 4.0, đọc tới 7.450MB/s, ghi tới 6.900MB/s',
+                rawOcr: 'SAMSUNG V-NAND SSD 990 PRO 2TB\nMODEL: MZ-V9P2T0 | P/N: MZVL22T0HBLB\nRATED: DC+3.3V 2.9A',
+                svgLines: ['SAMSUNG SSD 990 PRO', 'MODEL: MZ-V9P2T0BW', '2TB PCIe 4.0 NVMe M.2']
+            },
+            MONITOR: {
+                category: 'Màn hình • Gaming Monitor',
+                ma: '27GR95QE-B',
+                ten: 'LG UltraGear 27GR95QE-B',
+                cong_dung: 'Màn hình chơi game có tần số quét cao, hình ảnh mượt',
+                thong_so: '27 inch QHD OLED, 240Hz, thời gian phản hồi 0.03ms',
+                rawOcr: 'LG ELECTRONICS INC.\nMODEL NO.: 27GR95QE-B.ATV\nPOWER: 19V === 5.79A • MADE IN KOREA',
+                svgLines: ['LG ULTRAGEAR MONITOR', 'MODEL: 27GR95QE-B.ATV', '27" QHD OLED 240Hz']
+            },
+            MOUSE: {
+                category: 'Chuột • Gaming Mouse',
+                ma: 'M-R0096',
+                ten: 'Logitech G Pro X Superlight 2',
+                cong_dung: 'Chuột không dây siêu nhẹ dành cho game thi đấu',
+                thong_so: 'Cảm biến HERO 2 tối đa 32.000 DPI, nặng dưới 60g, kết nối LIGHTSPEED',
+                rawOcr: 'LOGITECH PRO X SUPERLIGHT 2\nM/N: M-R0096 • P/N: 910-006636\nRATING: 5V === 500mA',
+                svgLines: ['LOGITECH G PRO X', 'SUPERLIGHT 2 • M-R0096', 'P/N: 910-006636']
             }
-        }, 'image/jpeg', 0.92);
-    });
+        };
 
-    googleQueryInput.addEventListener('input', () => {
-        const q = encodeURIComponent(googleQueryInput.value.trim());
-        btnOpenGoogle.href = q ? `https://www.google.com/search?q=${q}` : 'https://www.google.com';
-    });
+        // --- 1. HỆ THỐNG THÔNG BÁO TOAST / ALERT ---
+        function showAlert(type, title, message, showMobileFallback = false) {
+            const iconBox = document.getElementById('alertIconBox');
+            const titleEl = document.getElementById('alertTitle');
+            const msgEl = document.getElementById('alertMessage');
+            const fallbackEl = document.getElementById('nativeFallbackContainer');
 
-    function nenAnhTruocKhiGui(file, maxEdge = 1600) {
-        return new Promise((resolve) => {
-            const objectUrl = URL.createObjectURL(file);
-            const img = new Image();
-            img.onload = () => {
-                URL.revokeObjectURL(objectUrl);
-                let { width, height } = img;
-                if (Math.max(width, height) <= maxEdge) {
-                    resolve(file);
+            alertBox.className = 'mt-4 rounded-2xl p-3.5 border transition-all animate-fade-in';
+
+            if (type === 'warning') {
+                alertBox.classList.add('bg-amber-500/10', 'border-amber-500/30', 'text-amber-200');
+                iconBox.className = 'w-7 h-7 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center flex-shrink-0 mt-0.5';
+                iconBox.innerHTML = '<i data-lucide="alert-triangle" class="w-4 h-4"></i>';
+                titleEl.className = 'font-semibold text-amber-300';
+            } else {
+                alertBox.classList.add('bg-cyan-500/10', 'border-cyan-500/30', 'text-cyan-100');
+                iconBox.className = 'w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center flex-shrink-0 mt-0.5';
+                iconBox.innerHTML = '<i data-lucide="info" class="w-4 h-4"></i>';
+                titleEl.className = 'font-semibold text-cyan-300';
+            }
+
+            titleEl.textContent = title;
+            msgEl.textContent = message;
+            fallbackEl.classList.toggle('hidden', !showMobileFallback);
+            alertBox.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        document.getElementById('dismissAlertBtn').addEventListener('click', () => {
+            alertBox.classList.add('hidden');
+        });
+
+        // --- 2. XỬ LÝ UPLOAD FILE, DRAG & DROP VÀ CTRL+V ---
+        uploadBtn.addEventListener('click', () => fileInput.click());
+        dropZone.addEventListener('click', () => fileInput.click());
+        document.getElementById('nativeCameraTrigger').addEventListener('click', () => nativeCameraInput.click());
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) {
+                processImageFile(e.target.files[0]);
+            }
+        });
+
+        nativeCameraInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) {
+                processImageFile(e.target.files[0]);
+            }
+        });
+
+        // Hiệu ứng Drag & Drop mượt mà
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropZone.classList.add('border-cyan-400', 'bg-cyan-500/10', 'shadow-cyan-glow');
+            });
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropZone.classList.remove('border-cyan-400', 'bg-cyan-500/10', 'shadow-cyan-glow');
+            });
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            const files = e.dataTransfer?.files;
+            if (files && files[0]) {
+                processImageFile(files[0]);
+            }
+        });
+
+        // Hỗ trợ dán ảnh trực tiếp bằng Ctrl + V
+        window.addEventListener('paste', (e) => {
+            const items = (e.clipboardData || window.clipboardData)?.items;
+            if (!items) return;
+
+            for (const item of items) {
+                if (item.type.startsWith('image/')) {
+                    const blob = item.getAsFile();
+                    const pastedFile = new File([blob], `clipboard_${Date.now()}.png`, { type: blob.type });
+                    showAlert('info', 'Đã dán ảnh từ Clipboard', 'Đang chạy RapidOCR và phân tích ký hiệu linh kiện...');
+                    processImageFile(pastedFile);
+                    break;
+                }
+            }
+        });
+
+        // --- 3. XỬ LÝ CAMERA TRỰC TIẾP & FALLBACK ---
+        cameraBtn.addEventListener('click', async () => {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showAlert(
+                    'warning',
+                    'Không thể mở Camera trực tiếp',
+                    'Trình duyệt không hỗ trợ luồng Camera trực tiếp (do thiếu HTTPS). Vui lòng dùng nút mở Camera thiết bị bên dưới.',
+                    true
+                );
+                return;
+            }
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: { ideal: 'environment' } },
+                    audio: false
+                });
+                activeStream = stream;
+                const video = document.getElementById('cameraVideo');
+                video.srcObject = stream;
+
+                dropZone.classList.add('hidden');
+                document.getElementById('cameraViewfinder').classList.remove('hidden');
+                alertBox.classList.add('hidden');
+            } catch (err) {
+                showAlert(
+                    'warning',
+                    'Không thể mở Camera (Permission dismissed)',
+                    'Hãy cấp quyền Camera trên trình duyệt, truy cập bằng HTTPS / localhost, hoặc mở nhanh Camera thiết bị bên dưới.',
+                    true
+                );
+            }
+        });
+
+        function stopCameraStream() {
+            if (activeStream) {
+                activeStream.getTracks().forEach(track => track.stop());
+                activeStream = null;
+            }
+            document.getElementById('cameraViewfinder').classList.add('hidden');
+            dropZone.classList.remove('hidden');
+        }
+
+        document.getElementById('closeCameraBtn').addEventListener('click', stopCameraStream);
+
+        document.getElementById('captureFrameBtn').addEventListener('click', () => {
+            const video = document.getElementById('cameraVideo');
+            const canvas = document.getElementById('captureCanvas');
+            canvas.width = video.videoWidth || 800;
+            canvas.height = video.videoHeight || 600;
+
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+            canvas.toBlob((blob) => {
+                const capturedFile = new File([blob], `camera_scan_${Date.now()}.jpg`, { type: 'image/jpeg' });
+                stopCameraStream();
+                processImageFile(capturedFile);
+            }, 'image/jpeg', 0.92);
+        });
+
+        // --- 4. GỬI ẢNH TỚI BACKEND POST /predict ---
+        // Chỉ thẻ linh kiện / nút "Thử ảnh mẫu" mới dùng dữ liệu giả.
+        // Nếu server lỗi, giao diện báo lỗi thật để cả nhóm biết đường sửa.
+        function showIdleState() {
+            resultContainer.classList.add('hidden');
+            resultActionsBar.classList.add('hidden');
+            idleStatePanel.classList.remove('hidden');
+        }
+
+        async function processImageFile(file, presetDemoData = null) {
+            if (!file.type.startsWith('image/')) {
+                showAlert('warning', 'Định dạng không hợp lệ', 'Vui lòng chọn tệp hình ảnh (JPG, PNG, WEBP).');
+                return;
+            }
+
+            // Hiển thị ảnh xem trước
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                previewImage.src = ev.target.result;
+                previewImage.classList.remove('hidden');
+                previewPlaceholder.classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+
+            showIdleState();
+            scannerOverlay.classList.remove('hidden');
+
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+
+            try {
+                if (presetDemoData) {
+                    await new Promise(r => setTimeout(r, 950));
+                    renderRecognitionResult(presetDemoData);
                     return;
                 }
-                const scale = maxEdge / Math.max(width, height);
-                width = Math.round(width * scale);
-                height = Math.round(height * scale);
 
-                const canvas = document.createElement('canvas');
-                canvas.width = width;
-                canvas.height = height;
-                canvas.getContext('2d').drawImage(img, 0, 0, width, height);
-                canvas.toBlob((blob) => resolve(blob || file), 'image/jpeg', 0.9);
-            };
-            img.onerror = () => {
-                URL.revokeObjectURL(objectUrl);
-                resolve(file);
-            };
-            img.src = objectUrl;
-        });
-    }
+                const formData = new FormData();
+                formData.append(FIELD_NAME, file);
 
-    async function xuLyAnhTuDong(file) {
-        if (!file) return;
-        tatCamera();
+                const response = await fetch(ENDPOINT, {
+                    method: 'POST',
+                    body: formData,
+                    signal: controller.signal
+                });
+                const data = await response.json();
+                if (!response.ok) {
+                    throw new Error(data.detail || data.thong_bao || `HTTP ${response.status}`);
+                }
 
-        if (currentPreviewUrl) {
-            URL.revokeObjectURL(currentPreviewUrl);
-        }
-        currentPreviewUrl = URL.createObjectURL(file);
-        previewImg.src = currentPreviewUrl;
-        previewImg.style.display = 'block';
-        hintText.style.display = 'none';
-        resultSection.style.display = 'none';
+                const databaseItem = data.du_lieu_kho || null;
+                const keywordQuery = (data.keywords_kwe || []).join(' ').trim();
+                const normalized = {
+                    category: databaseItem?.loai_linh_kien ? `${databaseItem.loai_linh_kien}` : '',
+                    ma: data.ma_linh_kien || databaseItem?.ma_linh_kien || keywordQuery || '',
+                    ten: databaseItem?.ten_goi || '',
+                    cong_dung: databaseItem?.cong_dung || '',
+                    thong_so: databaseItem?.thong_so || '',
+                    raw_text: data.chu_tho_ocr || '',
+                    google_url: data.google_search_url || 'https://www.google.com'
+                };
 
-        statusBox.textContent = '⏳ Đang chạy RapidOCR & Domain-aware KWE + Regex + RapidFuzz...';
-        statusBox.className = 'status loading';
+                currentGoogleUrl = normalized.google_url;
 
-        try {
-            const compressedBlob = await nenAnhTruocKhiGui(file);
-            const formData = new FormData();
-            formData.append('file', compressedBlob, 'component.jpg');
-
-            const res = await fetch('/predict', { method: 'POST', body: formData });
-            const data = await res.json();
-
-            if (!res.ok) throw new Error(data.detail || 'Lỗi từ máy chủ');
-
-            statusBox.className = 'status';
-            demoBanner.style.display = data.che_do_mau ? 'block' : 'none';
-
-            document.getElementById('rawText').textContent = data.chu_tho_ocr || '(Không đọc được chữ)';
-
-            const kwList = document.getElementById('kwList');
-            kwList.innerHTML = '';
-            (data.keywords_kwe || []).forEach(kw => {
-                const span = document.createElement('span');
-                span.className = 'kw-badge';
-                span.textContent = kw;
-                kwList.appendChild(span);
-            });
-
-            const query = data.cau_truy_van_google || '';
-            googleQueryInput.value = query;
-            btnOpenGoogle.href = data.google_search_url || 'https://www.google.com';
-
-            const localDbBox = document.getElementById('localDbBox');
-            if (data.du_lieu_kho) {
-                document.getElementById('colMa').textContent = data.du_lieu_kho.ma_linh_kien;
-                document.getElementById('colTen').textContent = data.du_lieu_kho.ten_goi;
-                document.getElementById('colCongDung').textContent = data.du_lieu_kho.cong_dung;
-                document.getElementById('colThongSo').textContent = data.du_lieu_kho.thong_so;
-                localDbBox.style.display = 'block';
-            } else {
-                localDbBox.style.display = 'none';
+                if (!normalized.ma) {
+                    showAlert(
+                        'warning',
+                        'Không tìm thấy linh kiện',
+                        data.thong_bao || 'Hãy chụp gần hơn, đủ sáng và rõ chữ trên tem rồi thử lại.'
+                    );
+                    return;
+                }
+                renderRecognitionResult(normalized);
+            } catch (error) {
+                const isTimeout = error.name === 'AbortError';
+                showAlert(
+                    'warning',
+                    isTimeout ? 'Server phản hồi quá chậm' : 'Không kết nối được server',
+                    isTimeout
+                        ? 'Server có thể đang khởi động, hãy thử lại sau vài giây.'
+                        : `Kiểm tra server đang chạy và endpoint ${ENDPOINT} hoạt động. Chi tiết: ${error.message}`
+                );
+            } finally {
+                clearTimeout(timer);
+                scannerOverlay.classList.add('hidden');
             }
-
-            resultSection.style.display = 'block';
-        } catch (err) {
-            statusBox.textContent = 'Lỗi xử lý: ' + err.message;
-            statusBox.className = 'status error';
         }
-    }
 
-    fileUpload.addEventListener('change', () => xuLyAnhTuDong(fileUpload.files[0]));
-</script>
+        // --- 5. HIỂN THỊ KẾT QUẢ (4 mục: ma, ten, cong_dung, thong_so) ---
+        function setText(id, value) {
+            document.getElementById(id).textContent = value || '—';
+        }
+
+        function renderRecognitionResult(result) {
+            currentDetectedQuery = result.ma;
+            currentGoogleUrl = result.google_url
+                || `https://www.google.com/search?q=${encodeURIComponent(result.ma || '')}`;
+
+            document.getElementById('categoryBadge').classList.toggle('hidden', !result.category);
+            document.getElementById('categoryText').textContent = result.category || '';
+
+            modelNameEl.textContent = result.ma;
+            setText('kqTen', result.ten);
+            setText('kqCongDung', result.cong_dung);
+            setText('kqThongSo', result.thong_so);
+
+            const rawText = result.raw_text || result.rawOcr || '';
+            document.getElementById('rawOcrBox').classList.toggle('hidden', !rawText);
+            rawOcrTextEl.textContent = rawText;
+
+            idleStatePanel.classList.add('hidden');
+            resultContainer.classList.remove('hidden');
+            resultActionsBar.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        // --- 6. TƯƠNG TÁC MẪU LINH KIỆN & CÁC NÚT TIỆN ÍCH ---
+        function triggerSampleScan(sampleKey) {
+            const sample = COMPONENT_SAMPLES[sampleKey] || COMPONENT_SAMPLES.GPU;
+
+            // Tạo tem linh kiện vector sắc nét để hiển thị trong khung xem trước
+            const svgString = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="480" height="220" viewBox="0 0 480 220">
+                    <rect width="480" height="220" rx="14" fill="#0f172a"/>
+                    <rect x="16" y="16" width="448" height="188" rx="10" fill="none" stroke="#1e293b" stroke-width="2" stroke-dasharray="6 4"/>
+                    <circle cx="38" cy="40" r="5" fill="#06b6d4"/>
+                    <text x="52" y="44" font-family="monospace" font-size="12" fill="#64748b" letter-spacing="2">HARDWARE SERIAL STICKER</text>
+                    <text x="34" y="92" font-family="monospace" font-size="20" font-weight="bold" fill="#f8fafc">${sample.svgLines[0]}</text>
+                    <text x="34" y="128" font-family="monospace" font-size="17" font-weight="bold" fill="#22d3ee">${sample.svgLines[1]}</text>
+                    <text x="34" y="162" font-family="monospace" font-size="13" fill="#94a3b8">${sample.svgLines[2]}</text>
+                    <g fill="#475569">
+                        <rect x="34" y="178" width="4" height="16"/><rect x="42" y="178" width="2" height="16"/>
+                        <rect x="48" y="178" width="6" height="16"/><rect x="58" y="178" width="3" height="16"/>
+                        <rect x="66" y="178" width="5" height="16"/><rect x="75" y="178" width="2" height="16"/>
+                        <rect x="82" y="178" width="6" height="16"/><rect x="92" y="178" width="4" height="16"/>
+                    </g>
+                </svg>
+            `;
+            const blob = new Blob([svgString], { type: 'image/svg+xml' });
+            const demoFile = new File([blob], `sample_${sampleKey.toLowerCase()}.svg`, { type: 'image/svg+xml' });
+            processImageFile(demoFile, sample);
+        }
+
+        // Gắn sự kiện click cho 6 thẻ danh mục linh kiện hỗ trợ
+        document.querySelectorAll('.sample-tag').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const key = btn.getAttribute('data-sample');
+                triggerSampleScan(key);
+            });
+        });
+
+        // Nút "Thử ảnh mẫu" xoay vòng qua các loại phần cứng
+        document.getElementById('quickDemoBtn').addEventListener('click', () => {
+            const keys = Object.keys(COMPONENT_SAMPLES);
+            const nextKey = keys[sampleCycleIndex % keys.length];
+            sampleCycleIndex++;
+            triggerSampleScan(nextKey);
+        });
+
+        // Sao chép mã model 1-click
+        document.getElementById('copyCodeBtn').addEventListener('click', () => {
+            const textToCopy = modelNameEl.textContent.trim();
+            if (!textToCopy) return;
+
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const label = document.getElementById('copyBtnLabel');
+            label.textContent = 'Đã chép';
+            setTimeout(() => { label.textContent = 'Copy'; }, 1600);
+        });
+
+        // Mở Google Search tra cứu linh kiện
+        googleSearchBtn.addEventListener('click', () => {
+            const query = currentDetectedQuery || modelNameEl.textContent.trim();
+            if (!query) return;
+            const targetUrl = currentGoogleUrl && currentGoogleUrl !== 'https://www.google.com'
+                ? currentGoogleUrl
+                : `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+            window.open(targetUrl, '_blank', 'noopener,noreferrer');
+        });
+
+        // Làm mới giao diện về trạng thái ban đầu
+        document.getElementById('resetScanBtn').addEventListener('click', () => {
+            fileInput.value = '';
+            nativeCameraInput.value = '';
+            previewImage.src = '';
+            previewImage.classList.add('hidden');
+            previewPlaceholder.classList.remove('hidden');
+            resultContainer.classList.add('hidden');
+            resultActionsBar.classList.add('hidden');
+            idleStatePanel.classList.remove('hidden');
+            currentDetectedQuery = '';
+            currentGoogleUrl = 'https://www.google.com';
+        });
+    </script>
 </body>
 </html>
