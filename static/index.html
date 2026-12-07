@@ -198,7 +198,7 @@
                             Kéo & thả ảnh tem linh kiện vào đây
                         </p>
                         <p class="text-xs text-slate-400 mt-1.5 max-w-xs leading-relaxed">
-                            Hỗ trợ <span class="font-mono text-slate-300">JPG, PNG, WEBP</span> • Bấm để duyệt tệp hoặc nhấn <span class="font-mono text-cyan-400">Ctrl+V</span> để dán ảnh chụp màn hình
+                            Hỗ trợ <span class="font-mono text-slate-300">JPG, PNG, WEBP</span> • Bấm để duyệt tệp hoặc nhấn <span class="font-mono text-cyan-400">Ctrl+V</span> để dán ảnh đã sao chép
                         </p>
                     </div>
 
@@ -230,7 +230,7 @@
                         <canvas id="captureCanvas" class="hidden"></canvas>
                     </div>
 
-                    <!-- HAI NÚT HÀNH ĐỘNG PHÂN CẤP RÕ RÀNG -->
+                    <!-- BA NÚT HÀNH ĐỘNG PHÂN CẤP RÕ RÀNG -->
                     <div class="grid grid-cols-2 gap-3 mt-4">
                         <!-- Nút chính Gradient Cyan -> Indigo (ID: uploadBtn) -->
                         <button type="button" id="uploadBtn"
@@ -244,6 +244,13 @@
                                 class="py-3 px-4 rounded-xl bg-slate-800/60 hover:bg-slate-800 text-slate-100 border border-slate-600/70 hover:border-cyan-400/50 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 backdrop-blur-md transition-all duration-200 active:scale-[0.98]">
                             <i data-lucide="camera" class="w-4 h-4 text-cyan-400"></i>
                             <span>Chụp Camera</span>
+                        </button>
+
+                        <!-- Nút dán ảnh từ bộ nhớ tạm (ID: pasteBtn) -->
+                        <button type="button" id="pasteBtn"
+                                class="col-span-2 py-3 px-4 rounded-xl bg-slate-800/60 hover:bg-slate-800 text-slate-100 border border-slate-600/70 hover:border-cyan-400/50 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 backdrop-blur-md transition-all duration-200 active:scale-[0.98]">
+                            <i data-lucide="clipboard-paste" class="w-4 h-4 text-cyan-400"></i>
+                            <span>Dán ảnh đã sao chép</span>
                         </button>
                     </div>
 
@@ -430,6 +437,12 @@
                             </div>
                         </dl>
 
+                        <!-- Ghi chú khi thông tin được tìm tự động trên web -->
+                        <div id="webNote" class="hidden rounded-xl bg-amber-500/10 border border-amber-500/30 p-3 text-xs text-amber-200 leading-relaxed">
+                            <p id="webNoteText"></p>
+                            <div id="webNguon" class="mt-1 space-y-1"></div>
+                        </div>
+
                         <!-- Chữ OCR thô: chỉ hiện khi server trả raw_text (để debug) -->
                         <details id="rawOcrBox" class="hidden rounded-xl bg-slate-950/90 border border-slate-800/90 p-2.5">
                             <summary class="cursor-pointer text-[11px] font-mono text-slate-400">Chữ OCR thô (để debug)</summary>
@@ -498,7 +511,7 @@
         // ====== CẤU HÌNH: chốt với Người 5 (server.py) ======
         const ENDPOINT = '/predict';   // đường dẫn tương đối, KHÔNG viết cứng localhost
         const FIELD_NAME = 'file';     // tên field ảnh mà server đang đọc
-        const TIMEOUT_MS = 30000;      // Render gói free có thể "ngủ", lần đầu chậm
+        const TIMEOUT_MS = 45000;      // Render gói free có thể "ngủ", lần đầu chậm
         // Backend hiện trả: ma_linh_kien, du_lieu_kho, chu_tho_ocr,
         // keywords_kwe, cau_truy_van_google và google_search_url.
         // Lớp chuẩn hóa bên dưới giữ giao diện tương thích với cả hai hợp đồng.
@@ -634,19 +647,46 @@
             }
         });
 
-        // Hỗ trợ dán ảnh trực tiếp bằng Ctrl + V
-        window.addEventListener('paste', (e) => {
-            const items = (e.clipboardData || window.clipboardData)?.items;
-            if (!items) return;
+        // Dán ảnh từ bộ nhớ tạm: dùng chung cho Ctrl + V và nút "Dán ảnh đã sao chép"
+        async function xuLyAnhDan(blob) {
+            stopCameraStream();
+            alertBox.classList.add('hidden');
+            await processImageFile(new File([blob], `clipboard_${Date.now()}.png`, { type: blob.type }));
+        }
 
-            for (const item of items) {
-                if (item.type.startsWith('image/')) {
-                    const blob = item.getAsFile();
-                    const pastedFile = new File([blob], `clipboard_${Date.now()}.png`, { type: blob.type });
-                    showAlert('info', 'Đã dán ảnh từ Clipboard', 'Đang chạy RapidOCR và phân tích ký hiệu linh kiện...');
-                    processImageFile(pastedFile);
-                    break;
+        function baoKhongCoAnh() {
+            showAlert('warning', 'Bộ nhớ tạm chưa có ảnh',
+                'Hãy chuột phải vào ảnh, chọn "Sao chép hình ảnh" (Copy image) rồi dán lại.');
+        }
+
+        // Cách 1: nhấn Ctrl + V ở bất kỳ đâu trên trang
+        window.addEventListener('paste', (e) => {
+            const anh = Array.from(e.clipboardData?.files || []).find(f => f.type.startsWith('image/'));
+            if (!anh) {
+                baoKhongCoAnh();
+                return;
+            }
+            e.preventDefault();
+            xuLyAnhDan(anh);
+        });
+
+        // Cách 2: bấm nút "Dán ảnh đã sao chép"
+        document.getElementById('pasteBtn').addEventListener('click', async () => {
+            if (!navigator.clipboard?.read) {
+                showAlert('warning', 'Nút dán không dùng được ở đây', 'Hãy nhấn Ctrl+V để dán ảnh.');
+                return;
+            }
+            try {
+                for (const muc of await navigator.clipboard.read()) {
+                    const kieu = muc.types.find(t => t.startsWith('image/'));
+                    if (kieu) {
+                        xuLyAnhDan(await muc.getType(kieu));
+                        return;
+                    }
                 }
+                baoKhongCoAnh();
+            } catch (err) {
+                showAlert('warning', 'Không đọc được bộ nhớ tạm', 'Hãy cấp quyền cho trang hoặc nhấn Ctrl+V để dán ảnh.');
             }
         });
 
@@ -761,7 +801,7 @@
                     throw new Error(data.detail || data.thong_bao || `HTTP ${response.status}`);
                 }
 
-                const databaseItem = data.du_lieu_kho || null;
+                const databaseItem = data.du_lieu_kho || data.du_lieu_web || null;
                 const keywordQuery = (data.keywords_kwe || []).join(' ').trim();
                 const normalized = {
                     category: databaseItem?.loai_linh_kien ? `${databaseItem.loai_linh_kien}` : '',
@@ -770,6 +810,7 @@
                     cong_dung: databaseItem?.cong_dung || '',
                     thong_so: databaseItem?.thong_so || '',
                     raw_text: data.chu_tho_ocr || '',
+                    web: data.du_lieu_kho ? null : (data.du_lieu_web || null),
                     google_url: data.google_search_url || 'https://www.google.com'
                 };
 
@@ -816,6 +857,25 @@
             setText('kqTen', result.ten);
             setText('kqCongDung', result.cong_dung);
             setText('kqThongSo', result.thong_so);
+
+            // Cho người dùng biết thông tin lấy từ web, kèm nguồn để kiểm tra lại
+            document.getElementById('webNote').classList.toggle('hidden', !result.web);
+            const webNguon = document.getElementById('webNguon');
+            webNguon.replaceChildren();
+            if (result.web) {
+                document.getElementById('webNoteText').textContent = result.web.tim_thay_tren_web
+                    ? 'Linh kiện chưa có trong kho. Thông số được tìm tự động trên web, hãy kiểm tra lại:'
+                    : 'Linh kiện chưa có trong kho và chưa tìm được trên web. Đây là thông tin suy ra từ chữ trên ảnh.';
+                for (const n of result.web.nguon || []) {
+                    const a = document.createElement('a');
+                    a.href = n.lien_ket;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    a.className = 'block truncate underline text-cyan-300';
+                    a.textContent = n.tieu_de;
+                    webNguon.appendChild(a);
+                }
+            }
 
             const rawText = result.raw_text || result.rawOcr || '';
             document.getElementById('rawOcrBox').classList.toggle('hidden', !rawText);
