@@ -104,6 +104,10 @@ def _la_ma_ky_thuat_hop_le(tok: str) -> bool:
 
 
 def _khop_so_hieu_cot_loi(uv: str, ma_kho: str) -> bool:
+    # RTX 4060 TI và RTX 4060 (hoặc SUPER, XT) là hai linh kiện khác nhau
+    mau_duoi = r"(?:RTX|GTX|RX)\s*\d{4}\s*(TI|SUPER|XT)\b"
+    if re.findall(mau_duoi, uv) != re.findall(mau_duoi, ma_kho):
+        return False
     so_uv = re.findall(r"\d{4}", uv)
     so_kho = re.findall(r"\d{4}", ma_kho)
     if so_uv and so_kho:

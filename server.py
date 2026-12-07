@@ -11,6 +11,7 @@ from starlette.concurrency import run_in_threadpool
 from doc_anh import MAX_INPUT_PIXELS, doc_chu, la_che_do_mau
 from kho_du_lieu import tra_cuu
 from loc_ma import rut_trich_keywords_kwe, tim_ma
+from thong_tin_web import tim_thong_tin_web
 from tim_kiem_google import tao_link_google_search
 
 load_dotenv()
@@ -138,6 +139,7 @@ async def predict(file: UploadFile = File(...)):
                 "cau_truy_van_google": "",
                 "google_search_url": "https://www.google.com",
                 "du_lieu_kho": None,
+                "du_lieu_web": None,
                 "thong_bao": "Không đọc được chữ nào từ ảnh. Vui lòng thử ảnh rõ nét và đủ sáng hơn.",
             }
 
@@ -148,6 +150,14 @@ async def predict(file: UploadFile = File(...)):
         # Bước 3: Tra cứu kho dữ liệu nội bộ & tạo truy vấn Google Search
         thong_tin_kho = tra_cuu(ma_linh_kien) if ma_linh_kien else None
         cau_truy_van, google_search_url = tao_link_google_search(keywords_kwe)
+
+        # Kho chưa có linh kiện này: tự động tìm thông tin trên web
+        thong_tin_web = None
+        if thong_tin_kho is None:
+            try:
+                thong_tin_web = await run_in_threadpool(tim_thong_tin_web, keywords_kwe, chu_ocr)
+            except Exception as exc:
+                print(f"[CẢNH BÁO] Tìm thông tin web thất bại: {exc}")
 
         co_ket_qua = bool(thong_tin_kho or keywords_kwe or cau_truy_van)
 
@@ -170,6 +180,7 @@ async def predict(file: UploadFile = File(...)):
             "cau_truy_van_google": cau_truy_van,
             "google_search_url": google_search_url,
             "du_lieu_kho": thong_tin_kho,
+            "du_lieu_web": thong_tin_web,
             "thong_bao": thong_bao,
         }
 

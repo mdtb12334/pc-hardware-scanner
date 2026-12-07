@@ -100,11 +100,8 @@ def doc_chu(anh: bytes | str) -> str:
 
     engine = _lay_ocr_engine()
     if engine is None:
-        return (
-            "[CHE DO MAU - CHUA KHOI TAO DUOC RAPIDOCR]\n"
-            "PNY GeForce RTX 4060 8GB XLR8\n"
-            "P/N: VCG40608DFXPB1-O\n"
-            "S/N: PNY804602019283 MADE IN CHINA"
+        raise EnvironmentError(
+            "Chưa khởi tạo được RapidOCR. Hãy chạy: pip install -r requirements.txt (Python 3.10-3.12)."
         )
 
     anh_sach = _tien_xu_ly_anh(image_bytes)
@@ -124,3 +121,16 @@ def doc_chu(anh: bytes | str) -> str:
                 cac_dong.append(text)
 
     return "\n".join(cac_dong)
+
+
+if __name__ == "__main__":
+    import sys
+
+    if len(sys.argv) < 2:
+        print("Cách dùng: python doc_anh.py <ảnh 1> [ảnh 2] ...")
+    for duong_dan in sys.argv[1:]:
+        print(f"=== {duong_dan} ===")
+        try:
+            print(doc_chu(duong_dan) or "(không đọc được chữ)")
+        except Exception as exc:
+            print(f"LỖI: {exc}")
