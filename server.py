@@ -1,3 +1,4 @@
+import asyncio
 import io
 import os
 from dotenv import load_dotenv
@@ -8,7 +9,7 @@ from fastapi.staticfiles import StaticFiles
 from PIL import Image, UnidentifiedImageError
 from starlette.concurrency import run_in_threadpool
 
-from doc_anh import MAX_INPUT_PIXELS, doc_chu, la_che_do_mau
+from doc_anh import MAX_INPUT_PIXELS, doc_chu
 from kho_du_lieu import tra_cuu
 from loc_ma import rut_trich_keywords_kwe, tim_ma
 from thong_tin_web import tim_thong_tin_web
@@ -33,13 +34,24 @@ MAX_IMAGE_BYTES = MAX_IMAGE_SIZE_MB * 1024 * 1024
 MAX_IMAGE_PIXELS = MAX_INPUT_PIXELS
 Image.MAX_IMAGE_PIXELS = MAX_IMAGE_PIXELS
 UPLOAD_CHUNK_SIZE = 1024 * 1024
+ALLOWED_IMAGE_FORMATS = {"JPEG", "PNG", "WEBP"}
+_OCR_SEMAPHORE = asyncio.Semaphore(1)
+
+
+def _lay_allowed_origins() -> list[str]:
+    raw = os.environ.get("ALLOWED_ORIGINS", "*").strip()
+    if not raw or raw == "*":
+        return ["*"]
+    origins = [o.strip() for o in raw.split(",") if o.strip()]
+    return origins or ["*"]
+
 
 app = FastAPI(title="Hệ thống Nhận diện Linh kiện AI (RapidOCR + Domain-aware KWE + Regex + RapidFuzz)")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
+    allow_origins=_lay_allowed_origins(),
+    allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
 
@@ -63,9 +75,12 @@ async def _doc_file_co_gioi_han(file: UploadFile, max_bytes: int) -> bytes:
 
 
 def _kiem_tra_anh_hop_le(image_bytes: bytes) -> tuple[bool, str | None]:
-    """Xác thực header và độ phân giải ảnh bằng Pillow để không decode toàn bộ ma trận thừa vào RAM."""
+    """Xác thực định dạng (JPG/PNG/WEBP), header và độ phân giải ảnh bằng Pillow."""
     try:
         with Image.open(io.BytesIO(image_bytes)) as img:
+            fmt = (img.format or "").upper()
+            if fmt not in ALLOWED_IMAGE_FORMATS:
+                return False, "Chỉ hỗ trợ định dạng ảnh JPG, PNG hoặc WEBP."
             w, h = img.size
             if w <= 0 or h <= 0:
                 return False, "Kích thước ảnh không hợp lệ."
@@ -124,15 +139,15 @@ async def predict(file: UploadFile = File(...)):
         )
 
     try:
-        # Bước 1: Đọc chữ từ ảnh
-        chu_ocr_raw = await run_in_threadpool(doc_chu, image_bytes)
+        # Bước 1: Đọc chữ từ ảnh (giới hạn 1 tác vụ OCR cùng lúc để tránh tràn RAM 512MB)
+        async with _OCR_SEMAPHORE:
+            chu_ocr_raw = await run_in_threadpool(doc_chu, image_bytes)
         chu_ocr = chu_ocr_raw if isinstance(chu_ocr_raw, str) else str(chu_ocr_raw or "")
-        che_do_mau = la_che_do_mau(chu_ocr)
 
         if not chu_ocr.strip():
             return {
                 "thanh_cong": False,
-                "che_do_mau": che_do_mau,
+                "che_do_mau": False,
                 "chu_tho_ocr": "",
                 "ma_linh_kien": None,
                 "keywords_kwe": [],
@@ -144,11 +159,12 @@ async def predict(file: UploadFile = File(...)):
             }
 
         # Bước 2: Lọc mã linh kiện và rút trích từ khóa kỹ thuật
-        ma_linh_kien = tim_ma(chu_ocr)
+        ma_khop = tim_ma(chu_ocr)
         keywords_kwe = rut_trich_keywords_kwe(chu_ocr, top_k=3)
 
         # Bước 3: Tra cứu kho dữ liệu nội bộ & tạo truy vấn Google Search
-        thong_tin_kho = tra_cuu(ma_linh_kien) if ma_linh_kien else None
+        thong_tin_kho = tra_cuu(ma_khop) if ma_khop else None
+        ma_linh_kien = thong_tin_kho["ma_linh_kien"] if thong_tin_kho else ma_khop
         cau_truy_van, google_search_url = tao_link_google_search(keywords_kwe)
 
         # Kho chưa có linh kiện này: tự động tìm thông tin trên web
@@ -173,7 +189,7 @@ async def predict(file: UploadFile = File(...)):
         # Bước 4: Trả kết quả JSON chuẩn hóa tương thích với static/index.html
         return {
             "thanh_cong": co_ket_qua,
-            "che_do_mau": che_do_mau,
+            "che_do_mau": False,
             "chu_tho_ocr": chu_ocr,
             "ma_linh_kien": ma_linh_kien,
             "keywords_kwe": keywords_kwe,

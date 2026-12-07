@@ -134,8 +134,7 @@
     "cong_dung": "Xử lý đồ họa 3D, dựng phim, AI cơ bản nhờ dung lượng VRAM lớn 12GB.",
     "thong_so": "VRAM: 12GB GDDR6 | Bus: 192-bit | Giao tiếp: PCIe 4.0 x16 | Nguồn khuyến nghị: 650W",
     "aliases": [
-      "RTX 3060",
-      "RTX3060",
+      "ASUS RTX 3060",
       "DUAL-RTX3060",
       "90YV0GB2-M0NA10"
     ]
@@ -148,6 +147,7 @@
     "cong_dung": "Xử lý hình ảnh, thiết kế đồ họa và chơi game mượt mà ở thiết lập cao.",
     "thong_so": "VRAM: 12GB GDDR6 | Bus: 192-bit | Giao tiếp: PCIe 4.0 x16 | Nguồn khuyến nghị: 550W",
     "aliases": [
+      "GIGABYTE RTX 3060",
       "GV-N3060EAGLE",
       "N3060EAGLE"
     ]
@@ -160,8 +160,7 @@
     "cong_dung": "Card đồ họa thế hệ Ada Lovelace 3 quạt hỗ trợ DLSS 3 và Ray Tracing tiết kiệm điện.",
     "thong_so": "VRAM: 8GB GDDR6 | Bus: 128-bit | Giao tiếp: PCIe 4.0 x8 | Nguồn khuyến nghị: 450W",
     "aliases": [
-      "RTX 4060",
-      "RTX4060",
+      "GIGABYTE RTX 4060",
       "GV-N4060EAGLE",
       "N4060EAGLE"
     ]
@@ -174,6 +173,7 @@
     "cong_dung": "Card đồ họa 2 quạt gọn nhẹ cho PC Gaming và sáng tạo nội dung.",
     "thong_so": "VRAM: 8GB GDDR6 | Bus: 128-bit | Cổng xuất hình: 3x DisplayPort 1.4a, 1x HDMI 2.1",
     "aliases": [
+      "MSI RTX 4060",
       "V397-246R",
       "RTX4060VENTUS",
       "912-V397-246"
@@ -325,7 +325,8 @@
     "cong_dung": "Bộ nhớ RAM tản nhiệt chiều cao thấp chuyên dụng cho PC lắp tản nhiệt khí cỡ lớn.",
     "thong_so": "Dung lượng: 16GB (2x8GB) | Chuẩn: DDR4 UDIMM | Bus: 3200MHz | Điện áp: 1.35V",
     "aliases": [
-      "CMK8GX4M1E3200C16"
+      "CMK16GX4M2B3200",
+      "VENGEANCE LPX 16GB"
     ]
   },
   "CMK32GX5M2B5600C36": {
@@ -360,7 +361,8 @@
     "thong_so": "Dung lượng: 500GB | Chuẩn: M.2 2280 PCIe Gen 3.0 x4 | Đọc/Ghi: 3100/2600 MB/s",
     "aliases": [
       "MZ-V8V500BW",
-      "MZVLB512HBJQ"
+      "MZVLB512HBJQ",
+      "SAMSUNG 980 500GB"
     ]
   },
   "MZ-V8P1T0": {
@@ -372,7 +374,9 @@
     "thong_so": "Dung lượng: 1TB | Chuẩn: M.2 2280 PCIe Gen 4.0 x4 | Đọc/Ghi: 7000/5000 MB/s",
     "aliases": [
       "MZ-V8P1T0BW",
-      "MZVL21T0HCLR"
+      "MZVL21T0HCLR",
+      "980 PRO 1TB",
+      "SAMSUNG 980 PRO 1TB"
     ]
   },
   "MZ-V9P1T0": {
@@ -384,7 +388,9 @@
     "thong_so": "Dung lượng: 1TB | Chuẩn: M.2 2280 PCIe Gen 4.0 x4 | Đọc/Ghi: 7450/6900 MB/s",
     "aliases": [
       "MZ-V9P1T0BW",
-      "MZVL21T0HDLU"
+      "MZVL21T0HDLU",
+      "990 PRO 1TB",
+      "SAMSUNG 990 PRO 1TB"
     ]
   },
   "SNV2S/500G": {
@@ -445,7 +451,7 @@
     "thong_so": "Dung lượng: 240GB | Chuẩn: 2.5 inch SATA III 6Gb/s | Đọc/Ghi: 500/350 MB/s",
     "aliases": [
       "SA400S37",
-      "SUV500"
+      "KINGSTON A400 240GB"
     ]
   },
   "ST1000DM010": {

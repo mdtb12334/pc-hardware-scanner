@@ -6,7 +6,7 @@ import re
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
-from loc_ma import _la_ma_ky_thuat_hop_le, phan_loai_domain_linh_kien
+from loc_ma import _chuan_hoa_van_ban_ocr, _la_ma_ky_thuat_hop_le, phan_loai_domain_linh_kien
 from tim_kiem_google import tim_kiem_web_tu_dong
 
 THOI_GIAN_CHO = 12  # giây
@@ -87,7 +87,8 @@ def _gpu(s: str) -> list[str]:
 
 def tim_so_hieu(keywords: list[str], chu_ocr: str) -> str | None:
     """Tìm số hiệu đủ cụ thể để tra web (RTX 4060 TI, I5-12400F...). Chỉ có tên hãng thì trả None."""
-    for van_ban in (" ".join(keywords).upper(), " ".join(chu_ocr.upper().split())):
+    chu_ocr_sach = _chuan_hoa_van_ban_ocr(chu_ocr or "", co_ngu_canh_linh_kien=True)
+    for van_ban in (" ".join(keywords).upper(), chu_ocr_sach):
         gpu = _gpu(van_ban)
         if gpu:
             return max(gpu, key=len)
@@ -151,7 +152,8 @@ def tim_thong_tin_web(keywords: list[str], chu_ocr: str) -> dict | None:
     if not so_hieu:
         return None
 
-    tat_ca = " ".join([so_hieu, *keywords, *chu_ocr.split()])
+    chu_ocr_sach = _chuan_hoa_van_ban_ocr(chu_ocr or "", co_ngu_canh_linh_kien=True)
+    tat_ca = " ".join([so_hieu, *keywords, chu_ocr_sach])
     loai = phan_loai_domain_linh_kien(so_hieu)
     if re.match(r"I[3579][\s-]?\d", so_hieu) or so_hieu.startswith("ULTRA"):
         loai = "CPU"
@@ -159,7 +161,7 @@ def tim_thong_tin_web(keywords: list[str], chu_ocr: str) -> dict | None:
         loai = phan_loai_domain_linh_kien(tat_ca)
 
     chuoi_kw = " ".join(keywords).upper()
-    dl = re.search(r"\b(\d{1,3})\s?(GB|TB)\b", chuoi_kw)
+    dl = re.search(r"\b(\d{1,3})\s?(GB|TB)\b", chuoi_kw) or re.search(r"\b(\d{1,3})\s?(GB|TB)\b", chu_ocr_sach)
     dung_luong = f"{dl.group(1)}{dl.group(2)}" if dl and loai in ("GPU", "RAM", "STORAGE") else None
     hang = re.search(r"\b(ASUS|MSI|GIGABYTE|PNY|ASROCK|SAMSUNG|KINGSTON|CORSAIR|CRUCIAL|INTEL|AMD|SEAGATE|WD|DELL|LG|LOGITECH|RAZER)\b", chuoi_kw)
     ten_goc = " ".join(x for x in (hang.group(1) if hang else "", so_hieu, dung_luong or "") if x)
@@ -170,6 +172,12 @@ def tim_thong_tin_web(keywords: list[str], chu_ocr: str) -> dict | None:
     if loai == "GENERAL" and ket_qua:
         loai = phan_loai_domain_linh_kien(" ".join(f"{r['tieu_de']} {r['mo_ta']}" for r in ket_qua))
     ma_loai, ten_loai, cong_dung = LOAI.get(loai, ("", "", ""))
+    if loai == "STORAGE":
+        ngu_canh_o_cung = tat_ca.upper()
+        if re.search(r"\b(?:HDD|BARRACUDA|RPM)\b", ngu_canh_o_cung):
+            ma_loai = "HDD"
+        elif re.search(r"\b(?:SSD|NVME|M\.2|SN\d{3}X?|9[89]0\s*PRO)\b", ngu_canh_o_cung):
+            ma_loai = "SSD"
 
     thong_so = _rut_thong_so(loai, [f"{r['tieu_de']} {r['mo_ta']}" for r in ket_qua], dung_luong)
     return {
