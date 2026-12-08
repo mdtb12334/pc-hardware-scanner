@@ -221,6 +221,13 @@ class TestDocAnhVaServer(unittest.TestCase):
         self.assertEqual(client.get("/").status_code, 200)
         self.assertEqual(client.get("/static/manifest.json").status_code, 200)
         self.assertEqual(client.get("/static/icon.svg").status_code, 200)
+        for size in (192, 512):
+            icon = client.get(f"/static/icon-{size}.png")
+            self.assertEqual(icon.status_code, 200)
+            self.assertEqual(icon.headers["content-type"], "image/png")
+        service_worker = client.get("/static/sw.js")
+        self.assertEqual(service_worker.status_code, 200)
+        self.assertEqual(service_worker.headers["service-worker-allowed"], "/")
 
         self.assertEqual(client.post("/predict", files={"file": ("e.jpg", b"", "image/jpeg")}).status_code, 400)
         self.assertEqual(client.post("/predict", files={"file": ("b.jpg", b"not-img", "image/jpeg")}).status_code, 400)

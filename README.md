@@ -56,7 +56,7 @@
 - Sau khi deploy xong, kiểm tra `/health` trả về `{"status": "ok"}`, `/static/manifest.json` trả `200`, và mở `/` trên trình duyệt/điện thoại.
 
 ## Cài đặt PWA lên màn hình chính điện thoại
-Ứng dụng đã cấu hình `static/manifest.json` (`/manifest.json` và `/static/manifest.json`) cùng Service Worker (`/sw.js`):
+Ứng dụng đã cấu hình `static/manifest.json` (`/manifest.json` và `/static/manifest.json`), icon PNG 192/512, và Service Worker (`/static/sw.js`) với scope `/`:
 - **Android (Chrome / Edge):** Mở địa chỉ web (qua HTTPS hoặc `localhost`) -> nhấn biểu tượng menu `⋮` -> chọn **Cài đặt ứng dụng** (*Install app*) hoặc **Thêm vào màn hình chính** (*Add to Home screen*).
 - **iOS (Safari):** Mở địa chỉ web -> nhấn nút **Chia sẻ** (*Share*) -> chọn **Thêm vào MH chính** (*Add to Home Screen*).
 
