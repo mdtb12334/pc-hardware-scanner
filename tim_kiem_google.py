@@ -1,5 +1,6 @@
 import os
 import urllib.parse
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as HetGio, as_completed
 import requests
 from dotenv import load_dotenv
 
@@ -46,14 +47,30 @@ def tao_link_google_search(keywords: list[str]) -> tuple[str, str]:
 def _lay_ddgs_class():
     try:
         from ddgs import DDGS
-        return DDGS
+
+        return DDGS, True
     except Exception:
         pass
     try:
         from duckduckgo_search import DDGS
-        return DDGS
+
+        return DDGS, False
     except Exception:
-        return None
+        return None, False
+
+
+NGUON_TIM_KIEM = ("duckduckgo", "brave", "yahoo", "mojeek")
+_POOL_TIM = ThreadPoolExecutor(max_workers=8)
+GOOGLE_API_TIMEOUT = 4
+DDGS_BACKEND_TIMEOUT = 6
+DDGS_TOTAL_TIMEOUT = 7
+
+
+def _hoi_mot_nguon(DDGSClass, is_ddgs_v2: bool, nguon: str, query: str, max_results: int) -> list[dict]:
+    if is_ddgs_v2:
+        return list(DDGSClass(timeout=DDGS_BACKEND_TIMEOUT).text(query, max_results=max_results, backend=nguon) or [])
+    with DDGSClass(timeout=DDGS_BACKEND_TIMEOUT) as ddgs:
+        return list(ddgs.text(keywords=query, max_results=max_results, backend="auto") or [])
 
 
 def tim_kiem_web_tu_dong(keywords: list[str], max_results: int = 4) -> list[dict[str, str]]:
@@ -70,34 +87,51 @@ def tim_kiem_web_tu_dong(keywords: list[str], max_results: int = 4) -> list[dict
                 "key": GOOGLE_API_KEY,
                 "cx": GOOGLE_CX,
                 "q": query,
-                "num": max_results
+                "num": max_results,
             }
-            resp = requests.get(url, params=params, timeout=6)
+            resp = requests.get(url, params=params, timeout=GOOGLE_API_TIMEOUT)
             if resp.status_code == 200:
                 items = resp.json().get("items", [])
                 for item in items:
                     ket_qua.append({
                         "tieu_de": item.get("title", ""),
                         "mo_ta": item.get("snippet", ""),
-                        "lien_ket": item.get("link", "")
+                        "lien_ket": item.get("link", ""),
                     })
                 if ket_qua:
                     return ket_qua
         except Exception:
             pass
 
-    DDGSClass = _lay_ddgs_class()
+    DDGSClass, is_ddgs_v2 = _lay_ddgs_class()
     if DDGSClass is not None:
+        cac_nguon = NGUON_TIM_KIEM if is_ddgs_v2 else ("auto",)
+        viec = {
+            _POOL_TIM.submit(_hoi_mot_nguon, DDGSClass, is_ddgs_v2, nguon, f"{query} specs", max_results): nguon
+            for nguon in cac_nguon
+        }
+        da_co: set[str] = set()
         try:
-            with DDGSClass() as ddgs:
-                results = ddgs.text(f"{query} specs", max_results=max_results) or []
+            for v in as_completed(viec, timeout=DDGS_TOTAL_TIMEOUT):
+                try:
+                    results = v.result()
+                except Exception as exc:
+                    print(f"[TÌM WEB] {viec[v]} lỗi: {str(exc)[:150]}", flush=True)
+                    continue
+                print(f"[TÌM WEB] {viec[v]}: {len(results)} kết quả", flush=True)
                 for r in results:
+                    link = r.get("href", "")
+                    if link in da_co:
+                        continue
+                    da_co.add(link)
                     ket_qua.append({
                         "tieu_de": r.get("title", ""),
                         "mo_ta": r.get("body", ""),
-                        "lien_ket": r.get("href", "")
+                        "lien_ket": link,
                     })
-        except Exception:
-            pass
+        except HetGio:
+            print(f"[TÌM WEB] Hết {DDGS_TOTAL_TIMEOUT} giây, dùng các kết quả đã có.", flush=True)
+    else:
+        print("[TÌM WEB] Chưa cài ddgs, hãy chạy: pip install -U ddgs", flush=True)
 
     return ket_qua

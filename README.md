@@ -1,16 +1,17 @@
 # Hệ thống Nhận diện Linh kiện PC/Laptop bằng OCR
 
 Ứng dụng web FastAPI kết nối pipeline 4 bước:
-1. **Đọc ảnh (`doc_anh.py`)**: Tiền xử lý ảnh (CLAHE + làm nét) và nhận diện chữ bằng RapidOCR (tự fallback sang chế độ mẫu nếu chưa khởi tạo được engine).
-2. **Lọc mã & từ khóa (`loc_ma.py`)**: Chuẩn hóa văn bản OCR, trích xuất mã linh kiện (`tim_ma`) và từ khóa kỹ thuật (`rut_trich_keywords_kwe`) bằng Domain-aware KWE + Regex + RapidFuzz.
-3. **Tra cứu kho (`kho_du_lieu.py`)**: Đối chiếu mã linh kiện với `kho.json` để lấy tên gọi, công dụng, thông số kỹ thuật (`tra_cuu`) và tạo link Google Search (`tim_kiem_google.py`).
-4. **API & Giao diện (`server.py`, `static/index.html`, `static/manifest.json`)**: Phục vụ giao diện web mobile-first/PWA tại `/` và API `POST /predict`.
+1. **Đọc ảnh (`doc_anh.py`)**: Xoay đúng chiều EXIF (kể cả PNG nền trong suốt), ghép nền tương phản, tăng tương phản (CLAHE), làm nét và nhận diện chữ theo thứ tự đọc bằng RapidOCR (`rapidocr_onnxruntime`). Trả lỗi `503` nếu môi trường chưa cài đặt được RapidOCR.
+2. **Lọc mã & từ khóa (`loc_ma.py`)**: Tách chữ OCR dính liền, loại bỏ số serial/nhiễu, trích xuất mã linh kiện (`tim_ma`) có khóa hậu tố GPU/CPU và dung lượng RAM/SSD, đồng thời rút trích từ khóa kỹ thuật (`rut_trich_keywords_kwe`) bằng Domain-aware KWE + Regex + RapidFuzz.
+3. **Tra cứu kho & tìm web (`kho_du_lieu.py`, `thong_tin_web.py`, `tim_kiem_google.py`)**: Đối chiếu mã linh kiện với `kho.json` (`tra_cuu`) để lấy tên gọi, công dụng, thông số kỹ thuật; nếu kho chưa có thì tự động tìm trên web (qua Google Custom Search API hoặc `ddgs` đa nguồn) và tạo link Google Search.
+4. **API & Giao diện (`server.py`, `static/index.html`, `static/manifest.json`, `static/icon.svg`)**: Phục vụ giao diện web mobile-first/PWA tại `/` và API `POST /predict` (hỗ trợ JPG, PNG, WEBP).
 
 ## Chạy Local
 
-1. Cài đặt thư viện (khuyến nghị Python 3.10–3.12 để hỗ trợ đầy đủ `rapidocr_onnxruntime`):
+1. Tạo môi trường ảo với **Python 3.10–3.12** (khuyến nghị `3.11.9` để hỗ trợ đầy đủ `rapidocr_onnxruntime`) và cài thư viện:
    ```bash
-   pip install -r requirements.txt
+   py -3.11 -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
    ```
 2. Tạo file `.env` từ mẫu (tùy chọn):
    ```bash
@@ -18,16 +19,26 @@
    ```
 3. Khởi động server:
    ```bash
-   uvicorn server:app --reload
+   .\.venv\Scripts\python.exe -m uvicorn server:app --reload
    ```
 4. Mở trình duyệt tại `http://localhost:8000` (hoặc dùng tunnel HTTPS nếu test camera trên điện thoại).
+
+## Chạy Kiểm thử Tự động
+
+```bash
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+*(Nếu muốn chạy kèm bộ kiểm thử HTTP `TestClient` cho `server.py`, cài thêm `httpx` trong môi trường dev/test).*
 
 ## Triển khai lên Render (Gói Free 512 MB RAM - Môi trường Python gốc)
 
 ### Biến môi trường cần cài (Environment Variables)
 - `PYTHON_VERSION`: Đặt `3.11.9` để cài `rapidocr_onnxruntime` / `onnxruntime` ổn định.
 - `PORT`: Render tự gán (mặc định `8000` khi chạy local nếu không truyền `PORT`).
-- `MAX_IMAGE_SIZE_MB`: *(Tùy chọn, mặc định `8`)* Giới hạn dung lượng ảnh tải lên tối đa (MB) để tránh tràn RAM; hệ thống cũng tự kiểm tra độ phân giải tối đa `25 MP`, thu nhỏ cạnh dài về `<= 1024px` trước khi đưa vào RapidOCR và nạp model RapidOCR theo kiểu lazy singleton (chỉ nạp 1 lần).
+- `UVICORN_RELOAD`: *(Tùy chọn, mặc định `false`)* Chỉ bật `true` khi phát triển local bằng `python server.py`.
+- `ALLOWED_ORIGINS`: *(Tùy chọn, mặc định `*`)* Danh sách origin được phép gọi CORS, cách nhau bằng dấu phẩy (ví dụ `https://your-app.onrender.com`).
+- `MAX_IMAGE_SIZE_MB`: *(Tùy chọn, mặc định `8`)* Giới hạn dung lượng ảnh tải lên tối đa (MB) để tránh tràn RAM; hệ thống kiểm tra định dạng (`JPG`/`PNG`/`WEBP`), giới hạn độ phân giải `25 MP`, thu nhỏ cạnh dài về `<= 1024px`, giới hạn 1 tác vụ OCR cùng lúc và nạp model RapidOCR theo kiểu lazy singleton (chỉ nạp 1 lần).
 - `GOOGLE_API_KEY`, `GOOGLE_CX`: *(Tùy chọn)* Dùng khi gọi tìm kiếm Google Custom Search API tự động.
 
 > **Lưu ý:** Hệ thống thống nhất dùng **RapidOCR (`rapidocr_onnxruntime`)** kết hợp `opencv-python-headless` làm engine OCR cục bộ mặc định, không cần API key OCR bên ngoài.
@@ -42,7 +53,7 @@
   ```bash
   uvicorn server:app --host 0.0.0.0 --port $PORT
   ```
-- Sau khi deploy xong, kiểm tra `/health` trả về `{"status": "ok"}` và mở `/` trên trình duyệt/điện thoại.
+- Sau khi deploy xong, kiểm tra `/health` trả về `{"status": "ok"}`, `/static/manifest.json` trả `200`, và mở `/` trên trình duyệt/điện thoại.
 
 ## Cài đặt PWA lên màn hình chính điện thoại
 Ứng dụng đã cấu hình `static/manifest.json` (`/manifest.json` và `/static/manifest.json`) cùng Service Worker (`/sw.js`):

@@ -8,6 +8,4 @@ opencv-python-headless
 numpy
 pillow
 ddgs
-duckduckgo-search
 requests
-httpx
