@@ -57,6 +57,7 @@
 
 ## Cài đặt PWA lên màn hình chính điện thoại
 Ứng dụng đã cấu hình `static/manifest.json` (`/manifest.json` và `/static/manifest.json`), icon PNG 192/512, và Service Worker (`/static/sw.js`) với scope `/`:
+- Nút **Tải ứng dụng** trên web mở hộp thoại cài PWA khi trình duyệt hỗ trợ; nếu không, nút hướng dẫn cài từ menu trình duyệt (iOS dùng Safari → Chia sẻ → Thêm vào màn hình chính).
 - **Android (Chrome / Edge):** Mở địa chỉ web (qua HTTPS hoặc `localhost`) -> nhấn biểu tượng menu `⋮` -> chọn **Cài đặt ứng dụng** (*Install app*) hoặc **Thêm vào màn hình chính** (*Add to Home screen*).
 - **iOS (Safari):** Mở địa chỉ web -> nhấn nút **Chia sẻ** (*Share*) -> chọn **Thêm vào MH chính** (*Add to Home Screen*).
 

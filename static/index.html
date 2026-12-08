@@ -208,6 +208,10 @@
 
       <!-- Cụm nút bên phải (Chống rớt chữ) -->
       <div class="flex items-center gap-2.5 shrink-0 self-start md:self-center">
+        <button type="button" id="install-app-btn" class="btn-primary flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0">
+          <i data-lucide="download" class="w-4 h-4 shrink-0"></i>
+          <span>Tải ứng dụng</span>
+        </button>
         <div class="bento-card hidden sm:flex items-center gap-2 px-3 py-2 rounded-xl text-xs text-sec whitespace-nowrap">
           <i data-lucide="clipboard-paste" class="w-3.5 h-3.5 text-teal-500 shrink-0"></i>
           <span>Dán nhanh:</span>
@@ -551,10 +555,12 @@
     const ocrTokensBox = document.getElementById('ocr-tokens');
     const rawOcrDetails = document.getElementById('raw-ocr-details');
     const rawOcrText = document.getElementById('raw-ocr-text');
+    const installAppBtn = document.getElementById('install-app-btn');
     let activeStream = null;
     let activeRequest = null;
     let activeSampleTimer = null;
     let toastTimer = null;
+    let deferredInstallPrompt = null;
     let selectedFile = null;
     let sampleIndex = 0;
     let liveCameraPreviousImage = false;
@@ -1123,6 +1129,44 @@
     document.getElementById('quick-demo').addEventListener('click', () => {
       runSample(SAMPLE_KEYS[sampleIndex % SAMPLE_KEYS.length]);
       sampleIndex += 1;
+    });
+
+    function isAppInstalled() {
+      return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    }
+
+    if (isAppInstalled()) installAppBtn.classList.add('hidden');
+
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+    });
+
+    installAppBtn.addEventListener('click', async () => {
+      if (!deferredInstallPrompt) {
+        const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+        showToast(isIOS
+          ? 'Trên iPhone/iPad: mở bằng Safari, chọn Chia sẻ rồi “Thêm vào màn hình chính”.'
+          : 'Mở menu trình duyệt (⋮/…) rồi chọn “Cài đặt ứng dụng” hoặc “Thêm vào màn hình chính”.');
+        return;
+      }
+
+      const installPrompt = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      try {
+        await installPrompt.prompt();
+        const choice = await installPrompt.userChoice;
+        if (choice.outcome === 'accepted') showToast('Đang cài đặt ứng dụng.');
+      } catch (error) {
+        console.error('Không thể mở hộp thoại cài đặt ứng dụng.', error);
+        showToast('Không thể mở hộp thoại cài đặt. Hãy thử cài từ menu trình duyệt.', true);
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      installAppBtn.classList.add('hidden');
+      showToast('Đã cài đặt ứng dụng.');
     });
 
     if ('serviceWorker' in navigator) {
