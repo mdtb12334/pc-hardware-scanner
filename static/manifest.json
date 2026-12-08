@@ -1,0 +1,11 @@
+{
+  "name": "AI Nhận Diện Linh Kiện PC",
+  "short_name": "PC Scanner",
+  "description": "Quét tem và tra cứu thông số linh kiện máy tính.",
+  "lang": "vi",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0F1117",
+  "theme_color": "#0F1117"
+}
