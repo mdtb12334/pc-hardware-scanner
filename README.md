@@ -27,7 +27,7 @@
 ### Biến môi trường cần cài (Environment Variables)
 - `PYTHON_VERSION`: Đặt `3.11.9` để cài `rapidocr_onnxruntime` / `onnxruntime` ổn định.
 - `PORT`: Render tự gán (mặc định `8000` khi chạy local nếu không truyền `PORT`).
-- `MAX_IMAGE_SIZE_MB`: *(Tùy chọn, mặc định `10`)* Giới hạn dung lượng ảnh tải lên tối đa (MB) để tránh tràn RAM; hệ thống cũng tự kiểm tra độ phân giải tối đa `25 MP`, thu nhỏ cạnh dài về `<= 1024px` trước khi đưa vào RapidOCR và nạp model RapidOCR theo kiểu lazy singleton (chỉ nạp 1 lần).
+- `MAX_IMAGE_SIZE_MB`: *(Tùy chọn, mặc định `8`)* Giới hạn dung lượng ảnh tải lên tối đa (MB) để tránh tràn RAM; hệ thống cũng tự kiểm tra độ phân giải tối đa `25 MP`, thu nhỏ cạnh dài về `<= 1024px` trước khi đưa vào RapidOCR và nạp model RapidOCR theo kiểu lazy singleton (chỉ nạp 1 lần).
 - `GOOGLE_API_KEY`, `GOOGLE_CX`: *(Tùy chọn)* Dùng khi gọi tìm kiếm Google Custom Search API tự động.
 
 > **Lưu ý:** Hệ thống thống nhất dùng **RapidOCR (`rapidocr_onnxruntime`)** kết hợp `opencv-python-headless` làm engine OCR cục bộ mặc định, không cần API key OCR bên ngoài.
@@ -43,3 +43,14 @@
   uvicorn server:app --host 0.0.0.0 --port $PORT
   ```
 - Sau khi deploy xong, kiểm tra `/health` trả về `{"status": "ok"}` và mở `/` trên trình duyệt/điện thoại.
+
+## Cài đặt PWA lên màn hình chính điện thoại
+Ứng dụng đã cấu hình `static/manifest.json` (`/manifest.json` và `/static/manifest.json`) cùng Service Worker (`/sw.js`):
+- **Android (Chrome / Edge):** Mở địa chỉ web (qua HTTPS hoặc `localhost`) -> nhấn biểu tượng menu `⋮` -> chọn **Cài đặt ứng dụng** (*Install app*) hoặc **Thêm vào màn hình chính** (*Add to Home screen*).
+- **iOS (Safari):** Mở địa chỉ web -> nhấn nút **Chia sẻ** (*Share*) -> chọn **Thêm vào MH chính** (*Add to Home Screen*).
+
+## Theo dõi thống kê phiên chạy (`/stats`)
+- Truy cập `GET /stats` (ví dụ: `http://localhost:8000/stats` hoặc `https://<ten-app>.onrender.com/stats`) để xem thống kê nhẹ trong bộ nhớ phiên chạy hiện tại:
+  - `tong_luot_quet`: tổng số lượt quét đã xử lý.
+  - `thoi_gian_xu_ly_tb_ms`: thời gian xử lý trung bình mỗi lượt (ms).
+  - `tu_khoa_chua_co_trong_kho`: danh sách mã/từ khóa KWE chưa tìm thấy trong `kho.json` để nhóm bổ sung dữ liệu.
