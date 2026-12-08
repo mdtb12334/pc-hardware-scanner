@@ -375,7 +375,7 @@
             <div id="result-data" class="hidden space-y-4">
               <div class="flex flex-wrap items-center gap-2">
                 <span id="brand-badge" class="pill-surface px-2.5 py-1 rounded-lg text-heading text-xs font-bold tracking-wide whitespace-nowrap">
-                  NVIDIA
+                  GIGABYTE
                 </span>
                 <span id="category-badge" class="px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap" style="background: var(--accent-soft); color: var(--accent);">
                   Card đồ họa (GPU)
@@ -385,7 +385,7 @@
               <div>
                 <p class="text-xs text-sec">Tên linh kiện chuẩn hóa:</p>
                 <h2 id="component-title" class="text-lg sm:text-xl font-bold text-heading mt-1 leading-snug">
-                  GIGABYTE GeForce RTX 4060 GAMING OC 8G
+                  Card đồ họa GIGABYTE GeForce RTX 4060 EAGLE OC 8GB
                 </h2>
               </div>
 
@@ -397,7 +397,7 @@
                 </div>
                 <div class="sub-surface rounded-xl p-2.5 min-w-0">
                   <span class="block text-[10px] text-mut uppercase font-bold whitespace-nowrap">Thông số chính</span>
-                  <span id="spec-detail" class="text-xs font-semibold text-heading mt-1 block whitespace-pre-line break-words leading-relaxed">VRAM: 8GB GDDR6 • Bus: 128-bit</span>
+                  <span id="spec-detail" class="text-xs font-semibold text-heading mt-1 block whitespace-pre-line break-words leading-relaxed">VRAM: 8GB GDDR6 | Bus: 128-bit | Giao tiếp: PCIe 4.0 x8 | Nguồn khuyến nghị: 450W</span>
                 </div>
               </div>
               <div class="sub-surface rounded-xl p-2.5 min-w-0">
@@ -1009,17 +1009,17 @@
         }
       },
       ram: {
-        svg: `<svg xmlns="http://www.w3.org/2000/svg" width="460" height="240" viewBox="0 0 460 240"><rect width="460" height="240" rx="12" fill="#1e222d"/><rect x="35" y="65" width="390" height="110" rx="6" fill="#f1f5f9"/><text x="58" y="102" font-family="monospace" font-weight="bold" font-size="15" fill="#0f172a">KINGSTON FURY BEAST DDR4</text><text x="58" y="130" font-family="monospace" font-size="13" fill="#334155">KF432C16BB/8 • 8GB 3200MHz</text><text x="58" y="155" font-family="monospace" font-size="12" fill="#64748b">CL16 • Intel XMP Ready</text></svg>`,
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" width="460" height="240" viewBox="0 0 460 240"><rect width="460" height="240" rx="12" fill="#1e222d"/><rect x="35" y="65" width="390" height="110" rx="6" fill="#f1f5f9"/><text x="58" y="102" font-family="monospace" font-weight="bold" font-size="15" fill="#0f172a">KINGSTON FURY BEAST DDR4</text><text x="58" y="130" font-family="monospace" font-size="13" fill="#334155">KF432C16BB1/16 • 16GB 3200MHz</text><text x="58" y="155" font-family="monospace" font-size="12" fill="#64748b">CL16 • Intel XMP Ready</text></svg>`,
         data: {
           brand: 'KINGSTON',
           category: 'RAM',
-          title: 'RAM PC Kingston FURY Beast 8GB DDR4 3200MHz',
-          model: 'KF432C16BB/8',
-          detail: 'Dung lượng: 8GB | Chuẩn: DDR4 UDIMM | Bus: 3200MHz | Độ trễ: CL16',
-          purpose: 'Bộ nhớ trong có tản nhiệt nhôm cho PC, hỗ trợ cấu hình ép xung Intel XMP.',
+          title: 'RAM PC Kingston FURY Beast 16GB DDR4 3200MHz',
+          model: 'KF432C16BB1/16',
+          detail: 'Dung lượng: 16GB | Chuẩn: DDR4 UDIMM | Bus: 3200MHz | Độ trễ: CL16',
+          purpose: 'Bộ nhớ trong hiệu năng cao cho máy tính để bàn Gaming và Workstation.',
           confidence: '99%',
-          tokens: ['FURY BEAST', 'KF432C16BB/8', 'DDR4', '3200MHz'],
-          rawText: 'KINGSTON FURY BEAST DDR4\nKF432C16BB/8 8GB 3200MHz\nCL16'
+          tokens: ['FURY BEAST', 'KF432C16BB1/16', 'DDR4', '3200MHz'],
+          rawText: 'KINGSTON FURY BEAST DDR4\nKF432C16BB1/16 16GB 3200MHz\nCL16'
         }
       },
       ssd: {
@@ -1092,6 +1092,14 @@
       runSample(SAMPLE_KEYS[sampleIndex % SAMPLE_KEYS.length]);
       sampleIndex += 1;
     });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch((error) => {
+          console.error('Không thể đăng ký Service Worker.', error);
+        });
+      });
+    }
   </script>
 </body>
 </html>
