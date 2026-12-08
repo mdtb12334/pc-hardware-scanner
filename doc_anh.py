@@ -23,7 +23,12 @@ def _lay_ocr_engine() -> Any:
             try:
                 from rapidocr_onnxruntime import RapidOCR
 
-                _OCR_ENGINE = RapidOCR()
+                # Giảm RAM và thời gian xử lý cho Render gói free (512 MB)
+                try:
+                    _OCR_ENGINE = RapidOCR(rec_batch_num=1, det_limit_type="max", det_limit_side_len=960)
+                except Exception:
+                    # RapidOCR bản cũ (Python 3.13) không nhận cấu hình trên
+                    _OCR_ENGINE = RapidOCR()
             except Exception as exc:
                 print(f"[CẢNH BÁO] Không khởi tạo được RapidOCR: {exc}", flush=True)
                 return None
@@ -189,4 +194,4 @@ if __name__ == "__main__":
         try:
             print(doc_chu(duong_dan) or "(không đọc được chữ)")
         except Exception as exc:
-            print(f"LỖI: {exc}")
+            print(f"LỖI: {exc}")

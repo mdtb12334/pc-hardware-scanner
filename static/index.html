@@ -805,6 +805,31 @@
       reader.readAsDataURL(file);
     }
 
+    // Thu nhỏ ảnh trước khi gửi: ảnh điện thoại rất nặng, máy chủ giới hạn 8 MB / 25 MP.
+    // PNG/WEBP xuất ra PNG để giữ nền trong suốt (doc_anh.py tự ghép nền).
+    async function shrinkImage(file, maxEdge = 1600) {
+      const url = URL.createObjectURL(file);
+      try {
+        const img = new Image();
+        img.src = url;
+        await img.decode();
+        const scale = Math.min(1, maxEdge / Math.max(img.naturalWidth, img.naturalHeight));
+        const supported = ['image/jpeg', 'image/png', 'image/webp'].includes(file.type);
+        if (scale === 1 && supported && file.size < 4 * 1024 * 1024) return file;
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+        canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        const type = file.type === 'image/jpeg' ? 'image/jpeg' : 'image/png';
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, type, 0.9));
+        return blob ? new File([blob], type === 'image/png' ? 'anh.png' : 'anh.jpg', { type }) : file;
+      } catch (error) {
+        return file; // Trình duyệt không mở được ảnh: gửi ảnh gốc để máy chủ báo lỗi cụ thể
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+
     async function recognizeSelectedFile() {
       if (!selectedFile || btnRecognize.disabled) return;
       startScanningUI();
@@ -812,10 +837,12 @@
 
       const controller = new AbortController();
       activeRequest = controller;
-      const timeoutId = setTimeout(() => controller.abort(), 30000);
+      const timeoutId = setTimeout(() => controller.abort(), 60000);
       try {
         const formData = new FormData();
-        formData.append('file', selectedFile);
+        const uploadFile = await shrinkImage(selectedFile);
+        if (activeRequest !== controller) return;
+        formData.append('file', uploadFile);
 
         const res = await fetch('/predict', {
           method: 'POST',
@@ -1107,4 +1134,4 @@
     }
   </script>
 </body>
-</html>
+</html>

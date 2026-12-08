@@ -104,8 +104,6 @@ class TestLocMaVaKWE(unittest.TestCase):
             "AMD RYZEN 5 5600G",
             "AMD RYZEN 7 7800X",
             "AMD RYZEN 5 7500",
-            "GEFORCE RTX 4060 TI",
-            "RTX 4060 T1",
             "GEFORCE RTX 4070 TI SUPER",
             "RTX 4060 5UPER",
             "SAPPHIRE NITRO+ RX 7600 XT",
@@ -122,6 +120,14 @@ class TestLocMaVaKWE(unittest.TestCase):
         for text in must_be_none:
             with self.subTest(text=text):
                 self.assertIsNone(loc_ma.tim_ma(text), f"Nhận nhầm cho đầu vào: {text!r}")
+
+    def test_rtx_4060_ti_khong_nham_voi_rtx_4060(self):
+        for text in ("GEFORCE RTX 4060 TI", "RTX 4060 T1", "ASUS GEFORCE\nRTX 4060 Ti 16GB"):
+            with self.subTest(text=text):
+                ma = loc_ma.tim_ma(text)
+                self.assertIsNotNone(ma)
+                self.assertEqual(kho_du_lieu.tra_cuu(ma)["ma_linh_kien"], "RTX 4060 TI")
+        self.assertIsNone(loc_ma.tim_ma("GEFORCE RTX 4060"))
 
     def test_positive_matching_and_ocr_degluing(self):
         cases = [
@@ -268,4 +274,4 @@ class TestDocAnhVaServer(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main()
+    unittest.main()

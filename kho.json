@@ -192,6 +192,18 @@
       "VCG40608DFXPB1"
     ]
   },
+  "RTX 4060 TI": {
+    "ma_linh_kien": "RTX 4060 TI",
+    "loai_linh_kien": "GPU",
+    "hang_san_xuat": "NVIDIA",
+    "ten_goi": "Card đồ họa NVIDIA GeForce RTX 4060 Ti",
+    "cong_dung": "Card đồ họa chơi game 1080p, hỗ trợ DLSS 3 và Ray Tracing.",
+    "thong_so": "VRAM: 8GB hoặc 16GB GDDR6 (tùy phiên bản) | Bus: 128-bit | Nhân CUDA: 4352 | Giao tiếp: PCIe 4.0 x8",
+    "aliases": [
+      "RTX4060TI",
+      "DUAL-RTX4060TI-O16G"
+    ]
+  },
   "DUAL-RTX4070-O12G": {
     "ma_linh_kien": "DUAL-RTX4070-O12G",
     "loai_linh_kien": "GPU",
@@ -663,4 +675,4 @@
       "KATARPROWIRELESS"
     ]
   }
-}
+}
