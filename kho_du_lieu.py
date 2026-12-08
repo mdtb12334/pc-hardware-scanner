@@ -44,7 +44,7 @@ def _nap_du_lieu() -> None:
             if alias_chuan in bang_tam and bang_tam[alias_chuan]["ma_linh_kien"] != ban_ghi_chuan["ma_linh_kien"]:
                 warnings.warn(
                     f"Cảnh báo trùng alias '{alias_chuan}' giữa '{bang_tam[alias_chuan]['ma_linh_kien']}' và '{ma_chuan}'.",
-                    RuntimeWarning
+                    RuntimeWarning,
                 )
                 continue
             bang_tam[alias_chuan] = ban_ghi_chuan

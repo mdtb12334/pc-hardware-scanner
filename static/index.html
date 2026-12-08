@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Nhận Diện Linh Kiện PC | GROUP 5GUYS</title>
   <meta name="theme-color" content="#0F1117" />
   <link rel="manifest" href="/static/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg" />
+  <title>AI Nhận Diện Linh Kiện PC | GROUP 5GUYS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <style>
     :root {
       --bg-page: #0F1117;
@@ -319,27 +320,27 @@
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
             <button type="button" onclick="runSample('gpu')" class="sub-surface text-left hover:border-teal-500/50 rounded-xl p-2.5 transition-all cursor-pointer min-w-0">
               <div class="text-[10px] font-mono-code font-bold text-teal-500 mb-0.5 whitespace-nowrap">GPU</div>
-              <div class="text-xs font-semibold text-heading truncate">RTX 4060</div>
+              <div class="text-xs font-semibold text-heading truncate">RTX 4060 EAGLE</div>
             </button>
             <button type="button" onclick="runSample('cpu')" class="sub-surface text-left hover:border-teal-500/50 rounded-xl p-2.5 transition-all cursor-pointer min-w-0">
               <div class="text-[10px] font-mono-code font-bold text-sky-500 mb-0.5 whitespace-nowrap">CPU</div>
-              <div class="text-xs font-semibold text-heading truncate">Core i7-13620H</div>
+              <div class="text-xs font-semibold text-heading truncate">Core i5-12400F</div>
             </button>
             <button type="button" onclick="runSample('ram')" class="sub-surface text-left hover:border-teal-500/50 rounded-xl p-2.5 transition-all cursor-pointer min-w-0">
               <div class="text-[10px] font-mono-code font-bold text-indigo-500 mb-0.5 whitespace-nowrap">RAM</div>
-              <div class="text-xs font-semibold text-heading truncate">Kingston DDR5</div>
+              <div class="text-xs font-semibold text-heading truncate">Kingston DDR4 16GB</div>
             </button>
             <button type="button" onclick="runSample('ssd')" class="sub-surface text-left hover:border-teal-500/50 rounded-xl p-2.5 transition-all cursor-pointer min-w-0">
               <div class="text-[10px] font-mono-code font-bold text-amber-500 mb-0.5 whitespace-nowrap">SSD</div>
-              <div class="text-xs font-semibold text-heading truncate">Samsung 980 Pro</div>
+              <div class="text-xs font-semibold text-heading truncate">Samsung 980 PRO</div>
             </button>
             <button type="button" onclick="runSample('monitor')" class="sub-surface text-left hover:border-teal-500/50 rounded-xl p-2.5 transition-all cursor-pointer min-w-0">
               <div class="text-[10px] font-mono-code font-bold text-sky-500 mb-0.5 whitespace-nowrap">MÀN HÌNH</div>
-              <div class="text-xs font-semibold text-heading truncate">LG UltraGear</div>
+              <div class="text-xs font-semibold text-heading truncate">LG 27GP850-B</div>
             </button>
             <button type="button" onclick="runSample('mouse')" class="sub-surface text-left hover:border-teal-500/50 rounded-xl p-2.5 transition-all cursor-pointer min-w-0">
               <div class="text-[10px] font-mono-code font-bold text-indigo-500 mb-0.5 whitespace-nowrap">CHUỘT</div>
-              <div class="text-xs font-semibold text-heading truncate">Logitech G Pro</div>
+              <div class="text-xs font-semibold text-heading truncate">Logitech G Pro X</div>
             </button>
           </div>
         </div>
@@ -389,14 +390,14 @@
               </div>
 
               <!-- Bảng thông số tóm tắt -->
-              <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <div class="space-y-2.5 pt-1">
                 <div class="sub-surface rounded-xl p-2.5 min-w-0">
                   <span class="block text-[10px] text-mut uppercase font-bold whitespace-nowrap">Mã Model (P/N)</span>
-                  <span id="spec-model" class="font-mono-code text-xs font-semibold text-heading mt-0.5 block truncate">GV-N4060GAMING</span>
+                  <span id="spec-model" class="font-mono-code text-xs font-semibold text-heading mt-0.5 block break-all">GV-N4060EAGLE OC-8GD</span>
                 </div>
-                <div class="sub-surface rounded-xl p-2.5 min-w-0 col-span-2">
+                <div class="sub-surface rounded-xl p-2.5 min-w-0">
                   <span class="block text-[10px] text-mut uppercase font-bold whitespace-nowrap">Thông số chính</span>
-                  <span id="spec-detail" class="text-xs font-semibold text-heading mt-0.5 block whitespace-normal break-words">8GB GDDR6 • 128-bit</span>
+                  <span id="spec-detail" class="text-xs font-semibold text-heading mt-1 block whitespace-pre-line break-words leading-relaxed">VRAM: 8GB GDDR6 • Bus: 128-bit</span>
                 </div>
               </div>
               <div class="sub-surface rounded-xl p-2.5 min-w-0">
@@ -458,7 +459,37 @@
   </main>
 
   <script>
-    lucide.createIcons();
+    function safeCreateIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+    safeCreateIcons();
+
+    const CATEGORY_LABELS = {
+      GPU: 'Card đồ họa (GPU)',
+      CPU: 'Vi xử lý (CPU)',
+      RAM: 'Bộ nhớ trong (RAM)',
+      SSD: 'Ổ cứng thể rắn (SSD)',
+      HDD: 'Ổ cứng cơ (HDD)',
+      'SSD/HDD': 'Ổ cứng (SSD/HDD)',
+      STORAGE: 'Ổ cứng lưu trữ',
+      MONITOR: 'Màn hình (Monitor)',
+      MOUSE: 'Chuột (Mouse)'
+    };
+
+    function formatCategoryLabel(raw) {
+      if (!raw) return 'Chưa xác định danh mục';
+      const key = String(raw).trim().toUpperCase();
+      return CATEGORY_LABELS[key] || raw;
+    }
+
+    function formatSpecsMultiline(detail) {
+      if (!detail) return 'Chưa có thông số trong kho dữ liệu';
+      const text = String(detail).trim();
+      if (!text.includes('|')) return text;
+      return text.split('|').map(part => `• ${part.trim()}`).filter(Boolean).join('\n');
+    }
 
     // ================= QUẢN LÝ DARK / LIGHT MODE =================
     function applyTheme(isLight) {
@@ -475,7 +506,7 @@
         icon.setAttribute('data-lucide', 'sun');
         label.textContent = 'Light Mode';
       }
-      lucide.createIcons();
+      safeCreateIcons();
     }
 
     function toggleTheme() {
@@ -518,6 +549,7 @@
     let activeStream = null;
     let activeRequest = null;
     let activeSampleTimer = null;
+    let toastTimer = null;
     let selectedFile = null;
     let sampleIndex = 0;
     let liveCameraPreviousImage = false;
@@ -527,12 +559,15 @@
       const toast = document.getElementById('toast');
       const icon = toast.querySelector('[data-lucide]');
       document.getElementById('toast-msg').textContent = text;
-      icon.setAttribute('data-lucide', isError ? 'circle-alert' : 'check-circle-2');
-      icon.classList.toggle('text-red-500', isError);
-      icon.classList.toggle('text-teal-500', !isError);
+      if (icon) {
+        icon.setAttribute('data-lucide', isError ? 'circle-alert' : 'check-circle-2');
+        icon.classList.toggle('text-red-500', isError);
+        icon.classList.toggle('text-teal-500', !isError);
+      }
       toast.classList.remove('hidden');
-      lucide.createIcons();
-      setTimeout(() => toast.classList.add('hidden'), 2600);
+      safeCreateIcons();
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
     }
 
     async function copyText(text) {
@@ -874,10 +909,10 @@
       if (info.confidence) confidencePill.textContent = `Khớp ${info.confidence}`;
 
       document.getElementById('brand-badge').textContent = info.brand;
-      document.getElementById('category-badge').textContent = info.category;
+      document.getElementById('category-badge').textContent = formatCategoryLabel(info.category);
       document.getElementById('component-title').textContent = info.title;
       document.getElementById('spec-model').textContent = info.model;
-      document.getElementById('spec-detail').textContent = info.detail;
+      document.getElementById('spec-detail').textContent = formatSpecsMultiline(info.detail);
       document.getElementById('spec-purpose').textContent = info.purpose || 'Chưa có dữ liệu công dụng trong kho.';
 
       const webNote = document.getElementById('web-note');
@@ -941,86 +976,92 @@
 
       rawOcrDetails.classList.toggle('hidden', !info.rawText);
       rawOcrText.textContent = info.rawText || '';
-      lucide.createIcons();
+      safeCreateIcons();
     }
 
     const SAMPLES = {
       gpu: {
-        svg: `<svg xmlns="http://www.w3.org/2000/svg" width="460" height="240" viewBox="0 0 460 240"><rect width="460" height="240" rx="12" fill="#1e222d"/><rect x="45" y="35" width="370" height="170" rx="6" fill="#f8fafc"/><text x="68" y="75" font-family="monospace" font-weight="bold" font-size="16" fill="#0f172a">GIGABYTE GeForce RTX 4060 EAGLE</text><text x="68" y="105" font-family="monospace" font-size="13" fill="#475569">MODEL: GV-N4060EAGLE OC-8GD</text><text x="68" y="132" font-family="monospace" font-size="13" fill="#475569">8GB GDDR6 • PCIe 4.0 x8</text><rect x="68" y="152" width="220" height="24" fill="#0f172a"/></svg>`,
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" width="460" height="240" viewBox="0 0 460 240"><rect width="460" height="240" rx="12" fill="#1e222d"/><rect x="45" y="35" width="370" height="170" rx="6" fill="#f8fafc"/><text x="68" y="75" font-family="monospace" font-weight="bold" font-size="16" fill="#0f172a">GIGABYTE GeForce RTX 4060 EAGLE</text><text x="68" y="105" font-family="monospace" font-size="13" fill="#475569">MODEL: GV-N4060EAGLE OC-8GD</text><text x="68" y="132" font-family="monospace" font-size="13" fill="#475569">MEMORY: 8GB GDDR6 128-bit</text><rect x="68" y="152" width="220" height="24" fill="#0f172a"/></svg>`,
         data: {
           brand: 'GIGABYTE',
-          category: 'Card đồ họa (GPU)',
+          category: 'GPU',
           title: 'Card đồ họa GIGABYTE GeForce RTX 4060 EAGLE OC 8GB',
           model: 'GV-N4060EAGLE OC-8GD',
           detail: 'VRAM: 8GB GDDR6 | Bus: 128-bit | Giao tiếp: PCIe 4.0 x8 | Nguồn khuyến nghị: 450W',
           purpose: 'Card đồ họa thế hệ Ada Lovelace 3 quạt hỗ trợ DLSS 3 và Ray Tracing tiết kiệm điện.',
           confidence: '99%',
-          tokens: ['RTX 4060', 'GV-N4060EAGLE OC-8GD', '8GB GDDR6', 'PCIe 4.0 x8']
+          tokens: ['RTX 4060', 'GV-N4060EAGLE OC-8GD', '8GB GDDR6', 'PCIe 4.0 x8'],
+          rawText: 'GIGABYTE GeForce RTX 4060\nMODEL: GV-N4060EAGLE OC-8GD\nMEMORY: 8GB GDDR6 128-bit'
         }
       },
       cpu: {
-        svg: `<svg xmlns="http://www.w3.org/2000/svg" width="460" height="240" viewBox="0 0 460 240"><rect width="460" height="240" rx="12" fill="#1e222d"/><rect x="115" y="25" width="230" height="190" rx="12" fill="#cbd5e1" stroke="#64748b" stroke-width="3"/><text x="145" y="75" font-family="monospace" font-weight="bold" font-size="16" fill="#0f172a">intel CORE i5</text><text x="145" y="110" font-family="monospace" font-size="15" fill="#1e293b">i5-12400F</text><text x="145" y="140" font-family="monospace" font-size="12" fill="#475569">SRL4W • LGA 1700</text></svg>`,
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" width="460" height="240" viewBox="0 0 460 240"><rect width="460" height="240" rx="12" fill="#1e222d"/><rect x="115" y="25" width="230" height="190" rx="12" fill="#cbd5e1" stroke="#64748b" stroke-width="3"/><text x="145" y="75" font-family="monospace" font-weight="bold" font-size="16" fill="#0f172a">intel CORE i5</text><text x="145" y="110" font-family="monospace" font-size="15" fill="#1e293b">i5-12400F SRL4W</text><text x="145" y="140" font-family="monospace" font-size="12" fill="#475569">BX8071512400F</text></svg>`,
         data: {
           brand: 'INTEL',
-          category: 'Vi xử lý (CPU)',
+          category: 'CPU',
           title: 'Vi xử lý CPU Intel Core i5-12400F',
           model: 'I5-12400F',
           detail: 'Socket: LGA 1700 | 6 nhân 12 luồng | Xung nhịp tối đa: 4.4 GHz | Cache: 18MB | TDP: 65W',
           purpose: 'Bộ xử lý trung tâm tầm trung cho PC Gaming và làm việc (yêu cầu card đồ họa rời).',
-          confidence: '98%',
-          tokens: ['intel CORE i5', 'I5-12400F', 'SRL4W', 'LGA 1700']
+          confidence: '99%',
+          tokens: ['INTEL CORE I5-12400F', 'SRL4W', 'BX8071512400F'],
+          rawText: 'intel CORE i5\ni5-12400F SRL4W\nBX8071512400F'
         }
       },
       ram: {
-        svg: `<svg xmlns="http://www.w3.org/2000/svg" width="460" height="240" viewBox="0 0 460 240"><rect width="460" height="240" rx="12" fill="#1e222d"/><rect x="35" y="65" width="390" height="110" rx="6" fill="#f1f5f9"/><text x="58" y="102" font-family="monospace" font-weight="bold" font-size="15" fill="#0f172a">KINGSTON FURY BEAST DDR4</text><text x="58" y="130" font-family="monospace" font-size="13" fill="#334155">KF432C16BB/8 • 8GB 3200MHz</text><text x="58" y="155" font-family="monospace" font-size="12" fill="#64748b">UDIMM • CL16</text></svg>`,
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" width="460" height="240" viewBox="0 0 460 240"><rect width="460" height="240" rx="12" fill="#1e222d"/><rect x="35" y="65" width="390" height="110" rx="6" fill="#f1f5f9"/><text x="58" y="102" font-family="monospace" font-weight="bold" font-size="15" fill="#0f172a">KINGSTON FURY BEAST DDR4</text><text x="58" y="130" font-family="monospace" font-size="13" fill="#334155">KF432C16BB/8 • 8GB 3200MHz</text><text x="58" y="155" font-family="monospace" font-size="12" fill="#64748b">CL16 • Intel XMP Ready</text></svg>`,
         data: {
           brand: 'KINGSTON',
-          category: 'Bộ nhớ trong (RAM)',
+          category: 'RAM',
           title: 'RAM PC Kingston FURY Beast 8GB DDR4 3200MHz',
           model: 'KF432C16BB/8',
           detail: 'Dung lượng: 8GB | Chuẩn: DDR4 UDIMM | Bus: 3200MHz | Độ trễ: CL16',
           purpose: 'Bộ nhớ trong có tản nhiệt nhôm cho PC, hỗ trợ cấu hình ép xung Intel XMP.',
           confidence: '99%',
-          tokens: ['FURY BEAST', 'KF432C16BB/8', 'DDR4', '3200MHz']
+          tokens: ['FURY BEAST', 'KF432C16BB/8', 'DDR4', '3200MHz'],
+          rawText: 'KINGSTON FURY BEAST DDR4\nKF432C16BB/8 8GB 3200MHz\nCL16'
         }
       },
       ssd: {
         svg: `<svg xmlns="http://www.w3.org/2000/svg" width="460" height="240" viewBox="0 0 460 240"><rect width="460" height="240" rx="12" fill="#1e222d"/><rect x="45" y="55" width="370" height="130" rx="6" fill="#0f172a" stroke="#334155" stroke-width="2"/><text x="68" y="95" font-family="monospace" font-weight="bold" font-size="16" fill="#f8fafc">SAMSUNG SSD 980 PRO 1TB</text><text x="68" y="125" font-family="monospace" font-size="13" fill="#94a3b8">MODEL: MZ-V8P1T0 • NVMe M.2</text><text x="68" y="152" font-family="monospace" font-size="12" fill="#2dd4bf">PCIe Gen 4.0 x4</text></svg>`,
         data: {
           brand: 'SAMSUNG',
-          category: 'Ổ cứng (SSD)',
+          category: 'SSD',
           title: 'Ổ cứng SSD Samsung 980 PRO 1TB NVMe PCIe 4.0',
           model: 'MZ-V8P1T0',
           detail: 'Dung lượng: 1TB | Chuẩn: M.2 2280 PCIe Gen 4.0 x4 | Đọc/Ghi: 7000/5000 MB/s',
           purpose: 'Ổ cứng tốc độ siêu cao chuyên dụng cho dựng phim 4K, đồ họa nặng và PS5.',
           confidence: '99%',
-          tokens: ['SAMSUNG', '980 PRO', 'MZ-V8P1T0', '1TB NVMe']
+          tokens: ['SAMSUNG', '980 PRO', 'MZ-V8P1T0', '1TB NVMe'],
+          rawText: 'SAMSUNG SSD 980 PRO 1TB\nMODEL: MZ-V8P1T0 NVMe M.2\nPCIe 4.0 x4'
         }
       },
       monitor: {
         svg: `<svg xmlns="http://www.w3.org/2000/svg" width="460" height="240" viewBox="0 0 460 240"><rect width="460" height="240" rx="12" fill="#1e222d"/><rect x="95" y="30" width="270" height="145" rx="8" fill="#0f172a" stroke="#64748b" stroke-width="4"/><text x="120" y="85" font-family="monospace" font-weight="bold" font-size="17" fill="#f8fafc">LG ULTRAGEAR</text><text x="120" y="118" font-family="monospace" font-size="14" fill="#2dd4bf">27GP850-B • Nano IPS</text><path d="M205 176v24m50-24v24m-75 0h100" stroke="#94a3b8" stroke-width="5"/></svg>`,
         data: {
           brand: 'LG',
-          category: 'Màn hình',
+          category: 'MONITOR',
           title: 'Màn hình Gaming LG UltraGear 27GP850-B 27 inch 2K Nano IPS',
           model: '27GP850-B',
           detail: 'Kích thước: 27 inch | Tấm nền: Nano IPS | Độ phân giải: 2560x1440 | Tần số quét: 165Hz (OC 180Hz)',
           purpose: 'Màn hình cao cấp dải màu rộng DCI-P3 98% phục vụ song song Gaming 2K và chỉnh sửa ảnh/video.',
           confidence: '99%',
-          tokens: ['LG ULTRAGEAR', '27GP850-B', 'Nano IPS', '165Hz']
+          tokens: ['ULTRAGEAR 27GP850-B', 'LG', '2K NANO IPS'],
+          rawText: 'LG ULTRAGEAR\n27GP850-B Nano IPS'
         }
       },
       mouse: {
-        svg: `<svg xmlns="http://www.w3.org/2000/svg" width="460" height="240" viewBox="0 0 460 240"><rect width="460" height="240" rx="12" fill="#1e222d"/><path d="M210 35c-42 0-68 31-68 75v42c0 38 25 61 68 61s68-23 68-61v-42c0-44-26-75-68-75z" fill="#0f172a" stroke="#94a3b8" stroke-width="4"/><path d="M210 38v56m-1 0h2" stroke="#2dd4bf" stroke-width="4"/><text x="300" y="95" font-family="monospace" font-weight="bold" font-size="14" fill="#f8fafc">LOGITECH G PRO X</text><text x="300" y="125" font-family="monospace" font-size="13" fill="#2dd4bf">910-005882</text></svg>`,
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" width="460" height="240" viewBox="0 0 460 240"><rect width="460" height="240" rx="12" fill="#1e222d"/><path d="M210 35c-42 0-68 31-68 75v42c0 38 25 61 68 61s68-23 68-61v-42c0-44-26-75-68-75z" fill="#0f172a" stroke="#94a3b8" stroke-width="4"/><path d="M210 38v56m-1 0h2" stroke="#2dd4bf" stroke-width="4"/><text x="292" y="92" font-family="monospace" font-weight="bold" font-size="13" fill="#f8fafc">G PRO X SUPERLIGHT</text><text x="292" y="122" font-family="monospace" font-size="13" fill="#2dd4bf">M-R0083 • 910-005882</text></svg>`,
         data: {
           brand: 'LOGITECH',
-          category: 'Chuột',
+          category: 'MOUSE',
           title: 'Chuột Gaming siêu nhẹ Logitech G Pro X Superlight',
           model: '910-005882',
           detail: 'Cảm biến: HERO 25K (25.600 DPI) | Kết nối: Wireless Lightspeed | Trọng lượng: <63g',
           purpose: 'Chuột không dây thi đấu eSports chuyên nghiệp siêu nhẹ dưới 63 gram.',
           confidence: '99%',
-          tokens: ['LOGITECH G PRO X', '910-005882', 'HERO 25K', 'LIGHTSPEED']
+          tokens: ['M-R0083', 'LOGITECH G PRO X SUPERLIGHT', '910-005882'],
+          rawText: 'LOGITECH G PRO X SUPERLIGHT\nM-R0083 910-005882'
         }
       }
     };
@@ -1037,7 +1078,12 @@
       showImageInViewfinder(url);
       startScanningUI();
       activeSampleTimer = setTimeout(() => {
-        renderResult(sample.data);
+        const sampleQuery = (sample.data.tokens || []).join(' ') || sample.data.title;
+        renderResult({
+          ...sample.data,
+          googleUrl: `https://www.google.com/search?q=${encodeURIComponent(sampleQuery)}`,
+          showHighlight: true
+        });
         showToast(`Đã quét mẫu: ${sample.data.title}`);
       }, 950);
     }
