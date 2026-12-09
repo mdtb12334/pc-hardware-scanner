@@ -1,7 +1,7 @@
 import re
 from collections import defaultdict
 from rapidfuzz import process, fuzz
-from kho_du_lieu import lay_danh_sach_ma
+from kho_du_lieu import lay_danh_sach_ma, lay_danh_sach_ma_chinh, tra_cuu
 
 BANG_SUA_LOI_MOI_TRUONG = str.maketrans({
     "O": "0",
@@ -666,6 +666,27 @@ def tim_ma(chu: str) -> str | None:
     danh_sach_ma = lay_danh_sach_ma()
     if not danh_sach_ma:
         return None
+
+    van_ban_lien = re.sub(r"[^A-Z0-9]", "", chu.upper())
+    ma_truc_tiep = []
+    for ma in lay_danh_sach_ma_chinh():
+        ma_lien = re.sub(r"[^A-Z0-9]", "", ma.upper())
+        thong_tin = tra_cuu(ma)
+        la_serial_mouse = bool(thong_tin and thong_tin.get("loai_linh_kien") == "MOUSE")
+        co_nhan_serial = bool(re.search(r"(?:S/N|SERIAL|SN)\s*[:\-]?", chu.upper()))
+        if (
+            len(ma_lien) >= 8
+            and ma_lien in van_ban_lien
+            and not (la_serial_mouse and co_nhan_serial)
+            and _khop_so_hieu_cot_loi(chu.upper(), ma)
+        ):
+            ma_truc_tiep.append((ma, len(ma_lien)))
+    if ma_truc_tiep:
+        ma_truc_tiep.sort(key=lambda item: item[1], reverse=True)
+        ma_tot_nhat = ma_truc_tiep[0][0]
+        thong_tin = tra_cuu(ma_tot_nhat)
+        if thong_tin:
+            return thong_tin["ma_linh_kien"]
 
     ung_vien_list = _trich_xuat_ung_vien_pc(chu)
     if not ung_vien_list:

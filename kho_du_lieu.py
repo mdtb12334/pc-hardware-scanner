@@ -7,10 +7,11 @@ _KHO_PATH = os.path.join(_BASE_DIR, "kho.json")
 
 _BANG_TRA_CUU: dict[str, dict[str, str]] = {}
 _DANH_SACH_MA_CACHE: list[str] = []
+_DANH_SACH_MA_CHINH_CACHE: list[str] = []
 
 
 def _nap_du_lieu() -> None:
-    global _BANG_TRA_CUU, _DANH_SACH_MA_CACHE
+    global _BANG_TRA_CUU, _DANH_SACH_MA_CACHE, _DANH_SACH_MA_CHINH_CACHE
 
     if not os.path.exists(_KHO_PATH):
         raise FileNotFoundError(f"Không tìm thấy tệp cơ sở dữ liệu tại: {_KHO_PATH}")
@@ -51,6 +52,7 @@ def _nap_du_lieu() -> None:
 
     _BANG_TRA_CUU = bang_tam
     _DANH_SACH_MA_CACHE = list(_BANG_TRA_CUU.keys())
+    _DANH_SACH_MA_CHINH_CACHE = [ma.strip().upper() for ma in du_lieu_tho]
 
 
 _nap_du_lieu()
@@ -58,6 +60,10 @@ _nap_du_lieu()
 
 def lay_danh_sach_ma() -> list[str]:
     return _DANH_SACH_MA_CACHE
+
+
+def lay_danh_sach_ma_chinh() -> list[str]:
+    return _DANH_SACH_MA_CHINH_CACHE
 
 
 def tra_cuu(ma: str | None) -> dict[str, str] | None:

@@ -282,6 +282,11 @@ async def predict(file: UploadFile = File(...)):
             "che_do_mau": False,
             "chu_tho_ocr": chu_ocr,
             "ma_linh_kien": ma_linh_kien,
+            "ten_linh_kien": thong_tin_kho["ten_goi"] if thong_tin_kho else (
+                f"Card đồ họa {ma_linh_kien}" if ma_linh_kien and ma_linh_kien.upper().startswith(("RTX", "GTX", "RX"))
+                else (f"Vi xử lý {ma_linh_kien}" if ma_linh_kien and ma_linh_kien.upper().startswith(("I5-", "I7-", "I9-", "RYZEN"))
+                      else (ma_linh_kien or ""))
+            ),
             "keywords_kwe": keywords_kwe,
             "cau_truy_van_google": cau_truy_van,
             "google_search_url": google_search_url,
