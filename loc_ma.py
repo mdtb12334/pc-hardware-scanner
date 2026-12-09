@@ -634,6 +634,31 @@ def _trich_xuat_ung_vien_pc(chu_da_dong: str) -> list[tuple[str, int]]:
     return sorted(ung_vien_diem.items(), key=lambda x: x[1], reverse=True)
 
 
+def tim_so_hieu_hien_thi(chu: str) -> str | None:
+    """Trả về số hiệu OCR tổng quát để hiển thị khi chưa khớp chính xác vào kho."""
+    if not chu or not chu.strip():
+        return None
+
+    sach = _chuan_hoa_van_ban_ocr(chu, co_ngu_canh_linh_kien=True)
+    gpu = re.search(
+        r"\b((?:RTX|GTX)\s*\d{4}(?:\s*(?:TI\s*SUPER|TI|SUPER))?"
+        r"|RX\s*\d{4}(?:\s*(?:XTX|XT|GRE))?)\b",
+        sach,
+    )
+    if gpu:
+        return re.sub(r"\s+", " ", gpu.group(1)).strip()
+
+    cpu = re.search(r"\b(I[3579][\-\s]\d{4,5}[A-Z0-9]*)\b", sach)
+    if cpu:
+        return re.sub(r"^(I[3579])\s+", r"\1-", " ".join(cpu.group(1).split()))
+
+    cpu = re.search(r"\bRYZEN\s*[3579]\s*\d{4}[A-Z0-9]*\b", sach)
+    if cpu:
+        return re.sub(r"\s+", " ", cpu.group(0)).strip()
+
+    return None
+
+
 def tim_ma(chu: str) -> str | None:
     if not chu or not chu.strip():
         return None
@@ -668,6 +693,15 @@ def tim_ma(chu: str) -> str | None:
             if tong_diem > diem_cao_nhat:
                 diem_cao_nhat = tong_diem
                 ma_tot_nhat = uv
+            continue
+
+        uv_chuan_ocr = re.sub(r"\bGEFORCE\b", "", uv, flags=re.IGNORECASE)
+        uv_chuan_ocr = re.sub(r"\s+", " ", uv_chuan_ocr).strip()
+        if uv_chuan_ocr in danh_sach_ma_set:
+            tong_diem = 99.9 + thang_dac_hieu + (bonus * 0.15)
+            if tong_diem > diem_cao_nhat:
+                diem_cao_nhat = tong_diem
+                ma_tot_nhat = uv_chuan_ocr
             continue
 
         uv_lien = uv.replace(" ", "")

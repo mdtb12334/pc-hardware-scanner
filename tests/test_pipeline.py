@@ -129,6 +129,11 @@ class TestLocMaVaKWE(unittest.TestCase):
                 self.assertEqual(kho_du_lieu.tra_cuu(ma)["ma_linh_kien"], "RTX 4060 TI")
         self.assertIsNone(loc_ma.tim_ma("GEFORCE RTX 4060"))
 
+    def test_display_model_fallback_for_unmatched_gpu_ocr(self):
+        self.assertEqual(loc_ma.tim_so_hieu_hien_thi("GIGABYTE GEFORCE RTX 4060 EAGLE 8GB"), "RTX 4060")
+        self.assertEqual(loc_ma.tim_so_hieu_hien_thi("INTEL CORE I5-12400F"), "I5-12400F")
+        self.assertIsNone(loc_ma.tim_so_hieu_hien_thi("MADE IN CHINA"))
+
     def test_positive_matching_and_ocr_degluing(self):
         cases = [
             ("ASUS PHOENIX GEFORCE GTX 1650 OC 4GB", "PH-GTX1650-O4GD6-P"),
@@ -268,7 +273,7 @@ class TestDocAnhVaServer(unittest.TestCase):
             r_4080 = client.post("/predict", files={"file": ("4080.jpg", buf_4080.getvalue(), "image/jpeg")})
         self.assertEqual(r_4080.status_code, 200)
         body_4080 = r_4080.json()
-        self.assertIsNone(body_4080["ma_linh_kien"])
+        self.assertEqual(body_4080["ma_linh_kien"], "RTX 4080")
         self.assertTrue(any("RTX 4080" in k for k in body_4080["keywords_kwe"]), f"KWE sai: {body_4080['keywords_kwe']}")
         self.assertIn("RTX+4080", body_4080["google_search_url"])
 

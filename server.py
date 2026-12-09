@@ -14,7 +14,7 @@ from starlette.concurrency import run_in_threadpool
 
 from doc_anh import MAX_INPUT_PIXELS, doc_chu
 from kho_du_lieu import tra_cuu
-from loc_ma import rut_trich_keywords_kwe, tim_ma
+from loc_ma import rut_trich_keywords_kwe, tim_ma, tim_so_hieu_hien_thi
 from thong_tin_web import tim_thong_tin_web
 from tim_kiem_google import tao_link_google_search
 
@@ -249,7 +249,11 @@ async def predict(file: UploadFile = File(...)):
 
         # Bước 3: Tra cứu kho dữ liệu nội bộ (có cache), tìm thông tin web & tạo truy vấn Google Search
         thong_tin_kho = _tra_cuu_co_cache(ma_chuan) if ma_chuan else None
-        ma_linh_kien = thong_tin_kho["ma_linh_kien"] if thong_tin_kho else ma_khop
+        ma_linh_kien = (
+            thong_tin_kho["ma_linh_kien"]
+            if thong_tin_kho
+            else (ma_khop or tim_so_hieu_hien_thi(chu_ocr))
+        )
         cau_truy_van, google_search_url = tao_link_google_search(keywords_kwe)
 
         thong_tin_web = None
