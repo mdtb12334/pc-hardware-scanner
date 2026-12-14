@@ -25,7 +25,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 SCENARIOS = ("Văn bản chuẩn", "OCR RapidOCR")
-TOOL_NAMES = ("KeyBERT", "spaCy rule-based", "YAKE", "LlamaIndex", "Qwen API", "KWE ứng dụng")
+TOOL_NAMES = ("KeyBERT", "spaCy rule-based", "YAKE", "LlamaIndex", "KWE ứng dụng")
 BRANDS = (
     "ASUS", "MSI", "GIGABYTE", "ASROCK", "INTEL", "AMD", "NVIDIA", "SAMSUNG",
     "KINGSTON", "CORSAIR", "CRUCIAL", "WD", "WESTERN DIGITAL", "KIOXIA",

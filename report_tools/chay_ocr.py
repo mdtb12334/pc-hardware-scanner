@@ -35,7 +35,6 @@ TOOL_NAMES = [
     "Google Cloud Vision",
     "Tesseract",
     "PaddleOCR",
-    "Amazon Textract",
     "RapidOCR (ứng dụng)",
 ]
 

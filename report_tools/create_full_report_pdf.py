@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 import re
 
@@ -19,7 +20,7 @@ from reportlab.platypus import (
 
 
 ROOT = Path(__file__).resolve().parent.parent
-MARKDOWN = ROOT / "docs" / "REPORT_DATA.md"
+MARKDOWN = ROOT / "docs" / "BAO_CAO_5_CHUONG.md"
 OUTPUT = ROOT / "docs" / "BAO_CAO_CHI_TIET_PC_HARDWARE_SCANNER.pdf"
 
 
@@ -46,9 +47,24 @@ def main() -> None:
     if not MARKDOWN.is_file():
         raise FileNotFoundError(f"Không tìm thấy: {MARKDOWN}")
 
-    pdfmetrics.registerFont(TTFont("Arial", r"C:\Windows\Fonts\arial.ttf"))
-    pdfmetrics.registerFont(TTFont("Arial-Bold", r"C:\Windows\Fonts\arialbd.ttf"))
-    pdfmetrics.registerFont(TTFont("Consolas", r"C:\Windows\Fonts\consola.ttf"))
+    font_dir = Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts"
+    regular_font = font_dir / "arial.ttf"
+    bold_font = font_dir / "arialbd.ttf"
+    mono_font = font_dir / "consola.ttf"
+    if not all(path.is_file() for path in (regular_font, bold_font, mono_font)):
+        try:
+            from matplotlib import get_data_path
+            mpl_fonts = Path(get_data_path()) / "fonts" / "ttf"
+            regular_font = mpl_fonts / "DejaVuSans.ttf"
+            bold_font = mpl_fonts / "DejaVuSans-Bold.ttf"
+            mono_font = mpl_fonts / "DejaVuSansMono.ttf"
+        except Exception:
+            regular_font = bold_font = mono_font = Path()
+    if regular_font.is_file() and bold_font.is_file():
+        pdfmetrics.registerFont(TTFont("Arial", str(regular_font)))
+        pdfmetrics.registerFont(TTFont("Arial-Bold", str(bold_font)))
+    if mono_font.is_file():
+        pdfmetrics.registerFont(TTFont("Consolas", str(mono_font)))
 
     styles = getSampleStyleSheet()
     title = ParagraphStyle(
@@ -169,20 +185,11 @@ def main() -> None:
 
     content.append(Paragraph("Mục lục nội dung", h1))
     sections = [
-        "1. Tổng quan",
-        "2. Luồng xử lý end-to-end",
-        "3. OCR",
-        "4. KWE và lọc mã",
-        "5. Kho dữ liệu",
-        "6. Tra cứu web dự phòng",
-        "7. Backend và Frontend",
-        "8. Bảo mật và xử lý lỗi",
-        "9. Triển khai Render",
-        "10. Kiểm thử và số liệu",
-        "11. Xác minh báo cáo kiểm định",
-        "12. Quản lý dự án",
-        "13. Hạn chế và hướng phát triển",
-        "14. Danh sách thiếu",
+        "Chương 1 - Giới thiệu lĩnh vực và kiến trúc",
+        "Chương 2 - OCR",
+        "Chương 3 - KWE",
+        "Chương 4 - Kết nối OCR và KWE trong application",
+        "Chương 5 - Đánh giá thành viên",
     ]
     for item in sections:
         content.append(Paragraph(item, bullet))

@@ -2,6 +2,7 @@ import io
 import json
 import sys
 import unittest
+import unicodedata
 from collections import defaultdict
 from pathlib import Path
 from unittest.mock import patch
@@ -87,6 +88,12 @@ class TestKhoDuLieu(unittest.TestCase):
 
 
 class TestLocMaVaKWE(unittest.TestCase):
+    def test_unicode_nfc_normalization(self):
+        text_nfd = unicodedata.normalize("NFD", "VIỆT NAM GEFORCE RTX 4060")
+        text_nfc = unicodedata.normalize("NFC", text_nfd)
+        normalized = loc_ma._chuan_hoa_van_ban_ocr(text_nfd)
+        self.assertEqual(normalized, loc_ma._chuan_hoa_van_ban_ocr(text_nfc))
+
     def test_cpu_suffix_and_capacity_strict_distinction(self):
         must_be_none = [
             "",

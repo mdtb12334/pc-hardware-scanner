@@ -4,6 +4,7 @@ import platform
 import re
 import statistics
 import sys
+import unicodedata
 from datetime import datetime
 from importlib import metadata
 from pathlib import Path
@@ -68,7 +69,8 @@ def read_labels() -> list[dict[str, str]]:
 
 
 def normalize_text(value: str) -> str:
-    return re.sub(r"\s+", " ", (value or "").upper()).strip()
+    normalized = unicodedata.normalize("NFC", value or "")
+    return re.sub(r"\s+", " ", normalized.upper()).strip()
 
 
 def normalize_key(value: str) -> str:
@@ -273,6 +275,8 @@ def write_charts(ocr_rows: list[dict[str, str]], kwe_rows: list[dict[str, str]])
         ])
         plt.title("Tỷ lệ lỗi ký tự (CER) theo công cụ OCR")
         plt.ylabel("CER (thấp hơn là tốt hơn)")
+        plt.xlabel("Công cụ OCR")
+        plt.ylim(bottom=0)
         plt.xticks(rotation=35, ha="right")
         plt.tight_layout()
         plt.savefig(OUTPUT_DIR / "hinh_2_1_cer.png", dpi=160)
@@ -295,6 +299,8 @@ def write_charts(ocr_rows: list[dict[str, str]], kwe_rows: list[dict[str, str]])
         ])
         plt.title("F1 trung bình theo công cụ KWE")
         plt.ylabel("F1 (cao hơn là tốt hơn)")
+        plt.xlabel("Công cụ KWE")
+        plt.ylim(bottom=0)
         plt.xticks(rotation=35, ha="right")
         plt.tight_layout()
         plt.savefig(OUTPUT_DIR / "hinh_3_1_f1.png", dpi=160)

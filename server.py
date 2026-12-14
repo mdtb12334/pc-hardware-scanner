@@ -1,6 +1,7 @@
 import asyncio
 import functools
 import io
+import logging
 import os
 import threading
 import time
@@ -19,6 +20,8 @@ from thong_tin_web import tim_thong_tin_web
 from tim_kiem_google import tao_link_google_search
 
 load_dotenv()
+logging.basicConfig(level=os.environ.get("LOG_LEVEL", "INFO").upper())
+LOGGER = logging.getLogger("pc-hardware-scanner")
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 STATIC_DIR = os.path.join(BASE_DIR, "static")
@@ -261,7 +264,7 @@ async def predict(file: UploadFile = File(...)):
             try:
                 thong_tin_web = await run_in_threadpool(tim_thong_tin_web, keywords_kwe, chu_ocr)
             except Exception as exc:
-                print(f"[CẢNH BÁO] Tìm thông tin web thất bại: {exc}")
+                LOGGER.warning("Tim thong tin web that bai: %s", type(exc).__name__)
 
         elapsed_ms = (time.perf_counter() - bat_dau) * 1000.0
         _ghi_nhan_thong_ke(elapsed_ms, thong_tin_kho, ma_chuan or ma_linh_kien, keywords_kwe)

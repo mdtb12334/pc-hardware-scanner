@@ -1,6 +1,7 @@
 import csv
 import os
 import sys
+import unicodedata
 from pathlib import Path
 from typing import TypedDict
 
@@ -9,6 +10,9 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUTPUT_DIR = ROOT / "report_tools" / "dataset_verified"
 INVENTORY_PATH = ROOT / "kho.json"
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 
 class Sample(TypedDict):

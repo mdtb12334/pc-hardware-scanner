@@ -1,10 +1,12 @@
 import os
+import logging
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as HetGio, as_completed
 import requests
 from dotenv import load_dotenv
 
 load_dotenv()
+LOGGER = logging.getLogger("pc-hardware-scanner.search")
 
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 GOOGLE_CX = os.getenv("GOOGLE_CX")
@@ -49,8 +51,10 @@ def _lay_ddgs_class():
         from ddgs import DDGS
 
         return DDGS, True
-    except Exception:
-        pass
+    except requests.RequestException as exc:
+        LOGGER.warning("Google Custom Search that bai: %s", type(exc).__name__)
+    except ValueError as exc:
+        LOGGER.warning("Google Custom Search tra ve JSON khong hop le: %s", type(exc).__name__)
     try:
         from duckduckgo_search import DDGS
 

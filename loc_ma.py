@@ -1,4 +1,5 @@
 import re
+import unicodedata
 from collections import defaultdict
 from rapidfuzz import process, fuzz
 from kho_du_lieu import lay_danh_sach_ma, lay_danh_sach_ma_chinh, tra_cuu
@@ -157,7 +158,7 @@ def _tach_chu_ocr_dinh_lien(s: str) -> str:
 
 
 def _chuan_hoa_van_ban_ocr(van_ban: str, co_ngu_canh_linh_kien: bool = False) -> str:
-    s = _tach_chu_ocr_dinh_lien(van_ban.upper())
+    s = _tach_chu_ocr_dinh_lien(unicodedata.normalize("NFC", van_ban).upper())
     s = re.sub(r"\bPNV\b", " PNY ", s)
     s = re.sub(r"(?<![A-Z0-9\-/])RTX\s*([2345]\d{3})(?![A-Z0-9\-/])", r" RTX \1 ", s)
     s = re.sub(r"(?<![A-Z0-9\-/])GTX\s*([1]\d{3})(?![A-Z0-9\-/])", r" GTX \1 ", s)
@@ -435,12 +436,6 @@ def rut_trich_keywords_kwe(chu_da_dong: str, top_k: int = 3) -> list[str]:
 
     loai = phan_loai_domain_linh_kien(van_ban_sach_phang)
     ung_vien_gheps: list[str] = []
-
-    if loai in {"RAM", "STORAGE", "MOUSE"}:
-        if part_numbers:
-            ung_vien_gheps.append(part_numbers[0])
-        elif pn_doc_lap:
-            ung_vien_gheps.append(pn_doc_lap[0])
 
     hang_chinh = dong_san_pham[0] if dong_san_pham else None
     model_chinh = models[0] if models else None
