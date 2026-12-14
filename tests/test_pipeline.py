@@ -175,6 +175,22 @@ class TestLocMaVaKWE(unittest.TestCase):
                 actual = kho_du_lieu.tra_cuu(ma)["ma_linh_kien"]
                 self.assertEqual(actual, expected_parent)
 
+    def test_superlight_2_not_matched_as_generation_one(self):
+        self.assertIsNone(loc_ma.tim_ma("LOGITECH G PRO X SUPERLIGHT 2"))
+        self.assertIsNone(loc_ma.tim_ma("G PRO X SUPERLIGHT 2 WHITE"))
+        old_match = loc_ma.tim_ma("LOGITECH G PRO X SUPERLIGHT")
+        self.assertEqual(kho_du_lieu.tra_cuu(old_match)["ma_linh_kien"], "910-005882")
+
+    def test_irrelevant_text_not_turning_into_kwe_keywords(self):
+        irrelevant = [
+            "Benchmarking SPARQL Engines on Wikidata Queries",
+            "Annual Report 2024 Final Environmental Impact Statement",
+            "Photo of a person standing in front of a building",
+        ]
+        for text in irrelevant:
+            with self.subTest(text=text):
+                self.assertEqual(loc_ma.rut_trich_keywords_kwe(text, top_k=3), [])
+
     def test_kwe_glued_ocr_and_pn_priority(self):
         kw_4080 = loc_ma.rut_trich_keywords_kwe("ASUSGEFORCERTX408016GB")
         self.assertIn("ASUS RTX 4080 16GB", kw_4080)

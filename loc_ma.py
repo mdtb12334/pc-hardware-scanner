@@ -475,6 +475,9 @@ def rut_trich_keywords_kwe(chu_da_dong: str, top_k: int = 3) -> list[str]:
             if _la_ma_ky_thuat_hop_le(tok_clean):
                 ung_vien_gheps.append(tok_clean)
 
+    if loai == "GENERAL" and not (models or part_numbers or pn_doc_lap or dong_san_pham or thong_so):
+        return []
+
     return _khu_trung_cum_tu_va_token(ung_vien_gheps, top_k=top_k)
 
 
@@ -656,6 +659,10 @@ def tim_so_hieu_hien_thi(chu: str) -> str | None:
 
 def tim_ma(chu: str) -> str | None:
     if not chu or not chu.strip():
+        return None
+
+    sach = _chuan_hoa_van_ban_ocr(chu, co_ngu_canh_linh_kien=True)
+    if re.search(r"\bG\s*PRO\s*X\s*SUPERLIGHT\s*2(?:\b|$)", sach):
         return None
 
     danh_sach_ma = lay_danh_sach_ma()
