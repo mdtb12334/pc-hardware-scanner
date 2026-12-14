@@ -1,0 +1,289 @@
+﻿ten_anh,cong_cu,kich_ban,trang_thai,tu_khoa_du_doan,tu_khoa_chuan,precision,recall,f1,nhieu,thoi_gian_giay,loi
+01_cpu_01_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,INTEL;CORE I5-12400F,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+01_cpu_02_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,INTEL;CORE I5-13400F,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+01_cpu_03_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,AMD;RYZEN 5 5600,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+01_cpu_04_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,INTEL;CORE I7-12700K,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+02_gpu_01_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,ASUS;GTX 1650;PH-GTX1650-O4GD6-P,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+02_gpu_02_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,ASUS;RTX 3060;DUAL-RTX3060-O12G-V2,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+02_gpu_03_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,GIGABYTE;RTX 4060;GV-N4060EAGLE OC-8GD,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+02_gpu_04_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,ASROCK;RX 6600;RX6600 CLD 8G,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+03_ram_01_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,SAMSUNG;DDR4;M471A1K43DB1-CWE,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+03_ram_02_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,KINGSTON;FURY BEAST;KF432C16BB/8,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+03_ram_03_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,CORSAIR;VENGEANCE LPX;CMK16GX4M2B3200C16,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+03_ram_04_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,SK HYNIX;DDR4;HMA81GS6DJR8N-XN,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+04_ssd_01_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,SAMSUNG;980 PRO;MZ-V8P1T0,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+04_ssd_02_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,KINGSTON;NV2;SNV2S/500G,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+04_ssd_03_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,WD;SN570;WDS500G3B0C,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+04_ssd_04_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,PNY;CS3140;M280CS3140-1TB-RB,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+05_monitor_01_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,ASUS;TUF GAMING;VG249Q3A,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+05_monitor_02_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,LG;ULTRAGEAR;24GN65R-B,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+05_monitor_03_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,DELL;ULTRASHARP;U2723QE,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+05_monitor_04_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,GIGABYTE;G24F 2,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+06_mouse_01_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,LOGITECH;G102;910-005823,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+06_mouse_02_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,LOGITECH;G304;910-005284,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+06_mouse_03_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,LOGITECH;G PRO X SUPERLIGHT;910-005882,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+06_mouse_04_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,RAZER;DEATHADDER ESSENTIAL;RZ01-03850100-R3M1,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+01_cpu_01_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,INTEL;CORE I5-12400F,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+01_cpu_02_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,INTEL;CORE I5-13400F,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+01_cpu_03_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,AMD;RYZEN 5 5600,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+01_cpu_04_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,INTEL;CORE I7-12700K,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+02_gpu_01_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,ASUS;GTX 1650;PH-GTX1650-O4GD6-P,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+02_gpu_02_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,ASUS;RTX 3060;DUAL-RTX3060-O12G-V2,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+02_gpu_03_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,GIGABYTE;RTX 4060;GV-N4060EAGLE OC-8GD,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+02_gpu_04_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,ASROCK;RX 6600;RX6600 CLD 8G,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+03_ram_01_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,SAMSUNG;DDR4;M471A1K43DB1-CWE,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+03_ram_02_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,KINGSTON;FURY BEAST;KF432C16BB/8,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+03_ram_03_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,CORSAIR;VENGEANCE LPX;CMK16GX4M2B3200C16,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+03_ram_04_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,SK HYNIX;DDR4;HMA81GS6DJR8N-XN,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+04_ssd_01_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,SAMSUNG;980 PRO;MZ-V8P1T0,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+04_ssd_02_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,KINGSTON;NV2;SNV2S/500G,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+04_ssd_03_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,WD;SN570;WDS500G3B0C,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+04_ssd_04_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,PNY;CS3140;M280CS3140-1TB-RB,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+05_monitor_01_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,ASUS;TUF GAMING;VG249Q3A,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+05_monitor_02_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,LG;ULTRAGEAR;24GN65R-B,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+05_monitor_03_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,DELL;ULTRASHARP;U2723QE,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+05_monitor_04_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,GIGABYTE;G24F 2,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+06_mouse_01_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,LOGITECH;G102;910-005823,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+06_mouse_02_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,LOGITECH;G304;910-005284,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+06_mouse_03_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,LOGITECH;G PRO X SUPERLIGHT;910-005882,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+06_mouse_04_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,RAZER;DEATHADDER ESSENTIAL;RZ01-03850100-R3M1,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+01_cpu_01_01.png,spaCy rule-based,Văn bản chuẩn,OK,INTEL;CORE I5-12400F;I5-12400F,INTEL;CORE I5-12400F,0.6666666666666666,1.0,0.8,,0.002333,
+01_cpu_02_01.png,spaCy rule-based,Văn bản chuẩn,OK,INTEL;CORE I5-13400F;I5-13400F,INTEL;CORE I5-13400F,0.6666666666666666,1.0,0.8,,0.000291,
+01_cpu_03_01.png,spaCy rule-based,Văn bản chuẩn,OK,AMD;RYZEN 5 5600;000000927,AMD;RYZEN 5 5600,0.6666666666666666,1.0,0.8,,0.000346,
+01_cpu_04_01.png,spaCy rule-based,Văn bản chuẩn,OK,INTEL;CORE I7-12700K;I7-12700K,INTEL;CORE I7-12700K,0.6666666666666666,1.0,0.8,,0.000408,
+02_gpu_01_01.png,spaCy rule-based,Văn bản chuẩn,OK,ASUS;GTX1650-O4GD6;4GB,ASUS;GTX 1650;PH-GTX1650-O4GD6-P,0.3333333333333333,0.3333333333333333,0.3333333333333333,,0.000622,
+02_gpu_02_01.png,spaCy rule-based,Văn bản chuẩn,OK,ASUS;RTX 3060;RTX3060-O12G-V2,ASUS;RTX 3060;DUAL-RTX3060-O12G-V2,0.6666666666666666,0.6666666666666666,0.6666666666666666,,0.000302,
+02_gpu_03_01.png,spaCy rule-based,Văn bản chuẩn,OK,GIGABYTE;RTX 4060;8GB,GIGABYTE;RTX 4060;GV-N4060EAGLE OC-8GD,0.6666666666666666,0.6666666666666666,0.6666666666666666,,0.000287,
+02_gpu_04_01.png,spaCy rule-based,Văn bản chuẩn,OK,ASROCK;RX 6600;8GB,ASROCK;RX 6600;RX6600 CLD 8G,0.6666666666666666,0.6666666666666666,0.6666666666666666,,0.000311,
+03_ram_01_01.png,spaCy rule-based,Văn bản chuẩn,OK,SAMSUNG;M471A1K43DB1-CWE;8GB,SAMSUNG;DDR4;M471A1K43DB1-CWE,0.6666666666666666,0.6666666666666666,0.6666666666666666,,0.000322,
+03_ram_02_01.png,spaCy rule-based,Văn bản chuẩn,OK,KINGSTON;8GB,KINGSTON;FURY BEAST;KF432C16BB/8,0.5,0.3333333333333333,0.4,,0.000267,
+03_ram_03_01.png,spaCy rule-based,Văn bản chuẩn,OK,CORSAIR;16GB;3200MHZ,CORSAIR;VENGEANCE LPX;CMK16GX4M2B3200C16,0.3333333333333333,0.3333333333333333,0.3333333333333333,,0.000261,
+03_ram_04_01.png,spaCy rule-based,Văn bản chuẩn,OK,HMA81GS6DJR8N-XN;8GB;3200MHZ,SK HYNIX;DDR4;HMA81GS6DJR8N-XN,0.3333333333333333,0.3333333333333333,0.3333333333333333,,0.000244,
+04_ssd_01_01.png,spaCy rule-based,Văn bản chuẩn,OK,SAMSUNG;1TB,SAMSUNG;980 PRO;MZ-V8P1T0,0.5,0.3333333333333333,0.4,,0.000290,
+04_ssd_02_01.png,spaCy rule-based,Văn bản chuẩn,OK,KINGSTON;SNV2S/500G;500GB,KINGSTON;NV2;SNV2S/500G,0.6666666666666666,0.6666666666666666,0.6666666666666666,,0.000230,
+04_ssd_03_01.png,spaCy rule-based,Văn bản chuẩn,OK,WD;500GB,WD;SN570;WDS500G3B0C,0.5,0.3333333333333333,0.4,,0.000292,
+04_ssd_04_01.png,spaCy rule-based,Văn bản chuẩn,OK,M280CS3140-1TB-RB;1TB,PNY;CS3140;M280CS3140-1TB-RB,0.5,0.3333333333333333,0.4,,0.000304,
+05_monitor_01_01.png,spaCy rule-based,Văn bản chuẩn,OK,ASUS,ASUS;TUF GAMING;VG249Q3A,1.0,0.3333333333333333,0.5,,0.000276,
+05_monitor_02_01.png,spaCy rule-based,Văn bản chuẩn,OK,LG,LG;ULTRAGEAR;24GN65R-B,1.0,0.3333333333333333,0.5,,0.000255,
+05_monitor_03_01.png,spaCy rule-based,Văn bản chuẩn,OK,DELL,DELL;ULTRASHARP;U2723QE,1.0,0.3333333333333333,0.5,,0.000238,
+05_monitor_04_01.png,spaCy rule-based,Văn bản chuẩn,OK,GIGABYTE,GIGABYTE;G24F 2,1.0,0.5,0.6666666666666666,,0.000218,
+06_mouse_01_01.png,spaCy rule-based,Văn bản chuẩn,OK,LOGITECH;005823,LOGITECH;G102;910-005823,0.5,0.3333333333333333,0.4,,0.000275,
+06_mouse_02_01.png,spaCy rule-based,Văn bản chuẩn,OK,LOGITECH;005284,LOGITECH;G304;910-005284,0.5,0.3333333333333333,0.4,,0.000528,
+06_mouse_03_01.png,spaCy rule-based,Văn bản chuẩn,OK,LOGITECH;005882,LOGITECH;G PRO X SUPERLIGHT;910-005882,0.5,0.3333333333333333,0.4,,0.000320,
+06_mouse_04_01.png,spaCy rule-based,Văn bản chuẩn,OK,RAZER;03850100-R3M1;03850100,RAZER;DEATHADDER ESSENTIAL;RZ01-03850100-R3M1,0.3333333333333333,0.3333333333333333,0.3333333333333333,,0.000342,
+01_cpu_01_01.png,spaCy rule-based,OCR RapidOCR,OK,INTEL,INTEL;CORE I5-12400F,1.0,0.5,0.6666666666666666,,0.001623,
+01_cpu_02_01.png,spaCy rule-based,OCR RapidOCR,OK,INTEL,INTEL;CORE I5-13400F,1.0,0.5,0.6666666666666666,,0.000167,
+01_cpu_03_01.png,spaCy rule-based,OCR RapidOCR,OK,AMD;RYZEN 5 5600;000000927,AMD;RYZEN 5 5600,0.6666666666666666,1.0,0.8,,0.000177,
+01_cpu_04_01.png,spaCy rule-based,OCR RapidOCR,OK,INTEL,INTEL;CORE I7-12700K,1.0,0.5,0.6666666666666666,,0.000176,
+02_gpu_01_01.png,spaCy rule-based,OCR RapidOCR,OK,ASUS;GTX1650-O4GD6;4GB,ASUS;GTX 1650;PH-GTX1650-O4GD6-P,0.3333333333333333,0.3333333333333333,0.3333333333333333,,0.000174,
+02_gpu_02_01.png,spaCy rule-based,OCR RapidOCR,OK,ASUS;RTX 3060;RTX3060-O12G-V2,ASUS;RTX 3060;DUAL-RTX3060-O12G-V2,0.6666666666666666,0.6666666666666666,0.6666666666666666,,0.000896,
+02_gpu_03_01.png,spaCy rule-based,OCR RapidOCR,OK,GIGABYTE;RTX 4060;8GB,GIGABYTE;RTX 4060;GV-N4060EAGLE OC-8GD,0.6666666666666666,0.6666666666666666,0.6666666666666666,,0.000300,
+02_gpu_04_01.png,spaCy rule-based,OCR RapidOCR,OK,ASROCK;RX 6600;8GB,ASROCK;RX 6600;RX6600 CLD 8G,0.6666666666666666,0.6666666666666666,0.6666666666666666,,0.000224,
+03_ram_01_01.png,spaCy rule-based,OCR RapidOCR,OK,SAMSUNG;M471A1K43DB1-CWE;8GB,SAMSUNG;DDR4;M471A1K43DB1-CWE,0.6666666666666666,0.6666666666666666,0.6666666666666666,,0.000201,
+03_ram_02_01.png,spaCy rule-based,OCR RapidOCR,OK,KINGSTON;8GB,KINGSTON;FURY BEAST;KF432C16BB/8,0.5,0.3333333333333333,0.4,,0.000188,
+03_ram_03_01.png,spaCy rule-based,OCR RapidOCR,OK,CORSAIR;16GB;3200MHZ,CORSAIR;VENGEANCE LPX;CMK16GX4M2B3200C16,0.3333333333333333,0.3333333333333333,0.3333333333333333,,0.000196,
+03_ram_04_01.png,spaCy rule-based,OCR RapidOCR,OK,HMA81GS6DJR8N-XN;8GB;3200MHZ,SK HYNIX;DDR4;HMA81GS6DJR8N-XN,0.3333333333333333,0.3333333333333333,0.3333333333333333,,0.000198,
+04_ssd_01_01.png,spaCy rule-based,OCR RapidOCR,OK,SAMSUNG;1TB,SAMSUNG;980 PRO;MZ-V8P1T0,0.5,0.3333333333333333,0.4,,0.000180,
+04_ssd_02_01.png,spaCy rule-based,OCR RapidOCR,OK,KINGSTON;SNV2S/500G;500GB,KINGSTON;NV2;SNV2S/500G,0.6666666666666666,0.6666666666666666,0.6666666666666666,,0.000186,
+04_ssd_03_01.png,spaCy rule-based,OCR RapidOCR,OK,WD;500GB,WD;SN570;WDS500G3B0C,0.5,0.3333333333333333,0.4,,0.000195,
+04_ssd_04_01.png,spaCy rule-based,OCR RapidOCR,OK,M280CS3140-1TB-RB;1TB,PNY;CS3140;M280CS3140-1TB-RB,0.5,0.3333333333333333,0.4,,0.000204,
+05_monitor_01_01.png,spaCy rule-based,OCR RapidOCR,OK,ASUS,ASUS;TUF GAMING;VG249Q3A,1.0,0.3333333333333333,0.5,,0.000218,
+05_monitor_02_01.png,spaCy rule-based,OCR RapidOCR,OK,LG,LG;ULTRAGEAR;24GN65R-B,1.0,0.3333333333333333,0.5,,0.000191,
+05_monitor_03_01.png,spaCy rule-based,OCR RapidOCR,OK,DELL,DELL;ULTRASHARP;U2723QE,1.0,0.3333333333333333,0.5,,0.000184,
+05_monitor_04_01.png,spaCy rule-based,OCR RapidOCR,OK,GIGABYTE,GIGABYTE;G24F 2,1.0,0.5,0.6666666666666666,,0.000189,
+06_mouse_01_01.png,spaCy rule-based,OCR RapidOCR,OK,LOGITECH;005823,LOGITECH;G102;910-005823,0.5,0.3333333333333333,0.4,,0.000206,
+06_mouse_02_01.png,spaCy rule-based,OCR RapidOCR,OK,LOGITECH;005284,LOGITECH;G304;910-005284,0.5,0.3333333333333333,0.4,,0.000198,
+06_mouse_03_01.png,spaCy rule-based,OCR RapidOCR,OK,LOGITECH;005882,LOGITECH;G PRO X SUPERLIGHT;910-005882,0.5,0.3333333333333333,0.4,,0.000176,
+06_mouse_04_01.png,spaCy rule-based,OCR RapidOCR,OK,RAZER;03850100-R3M1;03850100,RAZER;DEATHADDER ESSENTIAL;RZ01-03850100-R3M1,0.3333333333333333,0.3333333333333333,0.3333333333333333,,0.000183,
+01_cpu_01_01.png,YAKE,Văn bản chuẩn,OK,SYNTHETIC OCR BENCHMARK;HARDWARE INTEL CORE;OCR BENCHMARK SAMPLE,INTEL;CORE I5-12400F,0.0,0.0,0.0,,0.002890,
+01_cpu_02_01.png,YAKE,Văn bản chuẩn,OK,SYNTHETIC OCR BENCHMARK;HARDWARE INTEL CORE;OCR BENCHMARK SAMPLE,INTEL;CORE I5-13400F,0.0,0.0,0.0,,0.002005,
+01_cpu_03_01.png,YAKE,Văn bản chuẩn,OK,HARDWARE AMD RYZEN;CORE SYNTHETIC OCR;OCR BENCHMARK SAMPLE,AMD;RYZEN 5 5600,0.0,0.0,0.0,,0.000929,
+01_cpu_04_01.png,YAKE,Văn bản chuẩn,OK,SYNTHETIC OCR BENCHMARK;HARDWARE INTEL CORE;OCR BENCHMARK SAMPLE,INTEL;CORE I7-12700K,0.0,0.0,0.0,,0.000751,
+02_gpu_01_01.png,YAKE,Văn bản chuẩn,OK,PHOENIX GEFORCE GTX;SYNTHETIC OCR BENCHMARK;OCR BENCHMARK SAMPLE,ASUS;GTX 1650;PH-GTX1650-O4GD6-P,0.0,0.0,0.0,,0.000919,
+02_gpu_02_01.png,YAKE,Văn bản chuẩn,OK,DUAL GEFORCE RTX;SYNTHETIC OCR BENCHMARK;OCR BENCHMARK SAMPLE,ASUS;RTX 3060;DUAL-RTX3060-O12G-V2,0.0,0.0,0.0,,0.000931,
+02_gpu_03_01.png,YAKE,Văn bản chuẩn,OK,GIGABYTE GEFORCE RTX;SYNTHETIC OCR BENCHMARK;OCR BENCHMARK SAMPLE,GIGABYTE;RTX 4060;GV-N4060EAGLE OC-8GD,0.0,0.0,0.0,,0.001007,
+02_gpu_04_01.png,YAKE,Văn bản chuẩn,OK,SYNTHETIC OCR BENCHMARK;OCR BENCHMARK SAMPLE;HARDWARE ASROCK RADEON,ASROCK;RX 6600;RX6600 CLD 8G,0.0,0.0,0.0,,0.000985,
+03_ram_01_01.png,YAKE,Văn bản chuẩn,OK,LAPTOP MEMORY SYNTHETIC;OCR BENCHMARK SAMPLE;MEMORY SYNTHETIC OCR,SAMSUNG;DDR4;M471A1K43DB1-CWE,0.0,0.0,0.0,,0.009393,
+03_ram_02_01.png,YAKE,Văn bản chuẩn,OK,KINGSTON FURY BEAST;OCR BENCHMARK SAMPLE;HARDWARE KINGSTON FURY,KINGSTON;FURY BEAST;KF432C16BB/8,0.0,0.0,0.0,,0.002734,
+03_ram_03_01.png,YAKE,Văn bản chuẩn,OK,CORSAIR VENGEANCE LPX;SYNTHETIC OCR BENCHMARK;OCR BENCHMARK SAMPLE,CORSAIR;VENGEANCE LPX;CMK16GX4M2B3200C16,0.0,0.0,0.0,,0.000976,
+03_ram_04_01.png,YAKE,Văn bản chuẩn,OK,LAPTOP MEMORY SYNTHETIC;OCR BENCHMARK SAMPLE;MEMORY SYNTHETIC OCR,SK HYNIX;DDR4;HMA81GS6DJR8N-XN,0.0,0.0,0.0,,0.001044,
+04_ssd_01_01.png,YAKE,Văn bản chuẩn,OK,SYNTHETIC OCR BENCHMARK;OCR BENCHMARK SAMPLE;HARDWARE SAMSUNG,SAMSUNG;980 PRO;MZ-V8P1T0,0.0,0.0,0.0,,0.001115,
+04_ssd_02_01.png,YAKE,Văn bản chuẩn,OK,SYNTHETIC OCR BENCHMARK;OCR BENCHMARK SAMPLE;HARDWARE KINGSTON,KINGSTON;NV2;SNV2S/500G,0.0,0.0,0.0,,0.001775,
+04_ssd_03_01.png,YAKE,Văn bản chuẩn,OK,SOLID STATE DRIVE;OCR BENCHMARK SAMPLE;STATE DRIVE SYNTHETIC,WD;SN570;WDS500G3B0C,0.0,0.0,0.0,,0.004106,
+04_ssd_04_01.png,YAKE,Văn bản chuẩn,OK,SYNTHETIC OCR BENCHMARK;OCR BENCHMARK SAMPLE;HARDWARE PNY,PNY;CS3140;M280CS3140-1TB-RB,0.0,0.0,0.0,,0.002408,
+05_monitor_01_01.png,YAKE,Văn bản chuẩn,OK,ASUS TUF GAMING;SYNTHETIC OCR BENCHMARK;OCR BENCHMARK SAMPLE,ASUS;TUF GAMING;VG249Q3A,0.0,0.0,0.0,,0.001062,
+05_monitor_02_01.png,YAKE,Văn bản chuẩn,OK,SYNTHETIC OCR BENCHMARK;OCR BENCHMARK SAMPLE;INCH FHD,LG;ULTRAGEAR;24GN65R-B,0.0,0.0,0.0,,0.000992,
+05_monitor_03_01.png,YAKE,Văn bản chuẩn,OK,IPS SYNTHETIC OCR;HARDWARE DELL ULTRASHARP;OCR BENCHMARK SAMPLE,DELL;ULTRASHARP;U2723QE,0.0,0.0,0.0,,0.001039,
+05_monitor_04_01.png,YAKE,Văn bản chuẩn,OK,SYNTHETIC OCR BENCHMARK;OCR BENCHMARK SAMPLE;GIGABYTE GAMING MONITOR,GIGABYTE;G24F 2,0.0,0.0,0.0,,0.001067,
+06_mouse_01_01.png,YAKE,Văn bản chuẩn,OK,OCR BENCHMARK SAMPLE;SYNTHETIC OCR BENCHMARK;910-005823 WIRED GAMING,LOGITECH;G102;910-005823,0.0,0.0,0.0,,0.001026,
+06_mouse_02_01.png,YAKE,Văn bản chuẩn,OK,OCR BENCHMARK SAMPLE;SYNTHETIC OCR BENCHMARK;910-005284 WIRELESS GAMING,LOGITECH;G304;910-005284,0.0,0.0,0.0,,0.000974,
+06_mouse_03_01.png,YAKE,Văn bản chuẩn,OK,OCR BENCHMARK SAMPLE;SYNTHETIC OCR BENCHMARK;910-005882 WIRELESS GAMING,LOGITECH;G PRO X SUPERLIGHT;910-005882,0.0,0.0,0.0,,0.001078,
+06_mouse_04_01.png,YAKE,Văn bản chuẩn,OK,OCR BENCHMARK SAMPLE;WIRED GAMING MOUSE;HARDWARE RAZER DEATHADDER,RAZER;DEATHADDER ESSENTIAL;RZ01-03850100-R3M1,0.0,0.0,0.0,,0.000974,
+01_cpu_01_01.png,YAKE,OCR RapidOCR,OK,HARDWARE INTEL CORE;INTEL CORE;HARDWARE INTEL,INTEL;CORE I5-12400F,0.0,0.0,0.0,,0.000813,
+01_cpu_02_01.png,YAKE,OCR RapidOCR,OK,HARDWARE INTEL CORE;INTEL CORE;HARDWARE INTEL,INTEL;CORE I5-13400F,0.0,0.0,0.0,,0.000848,
+01_cpu_03_01.png,YAKE,OCR RapidOCR,OK,HARDWARE AMD RYZEN;AMD RYZEN;HARDWARE AMD,AMD;RYZEN 5 5600,0.0,0.0,0.0,,0.000838,
+01_cpu_04_01.png,YAKE,OCR RapidOCR,OK,HARDWARE INTEL CORE;INTEL CORE;HARDWARE INTEL,INTEL;CORE I7-12700K,0.0,0.0,0.0,,0.000908,
+02_gpu_01_01.png,YAKE,OCR RapidOCR,OK,PHOENIX GEFORCE GTX;HARDWARE ASUS PHOENIX;ASUS PHOENIX GEFORCE,ASUS;GTX 1650;PH-GTX1650-O4GD6-P,0.0,0.0,0.0,,0.001038,
+02_gpu_02_01.png,YAKE,OCR RapidOCR,OK,DUAL GEFORCE RTX;HARDWARE ASUS DUAL;ASUS DUAL GEFORCE,ASUS;RTX 3060;DUAL-RTX3060-O12G-V2,0.0,0.0,0.0,,0.001004,
+02_gpu_03_01.png,YAKE,OCR RapidOCR,OK,GIGABYTE GEFORCE RTX;HARDWARE GIGABYTE GEFORCE;GEFORCE RTX,GIGABYTE;RTX 4060;GV-N4060EAGLE OC-8GD,0.0,0.0,0.0,,0.000991,
+02_gpu_04_01.png,YAKE,OCR RapidOCR,OK,HARDWARE ASROCK RADEON;HARDWARE ASROCK;ASROCK RADEON,ASROCK;RX 6600;RX6600 CLD 8G,0.0,0.0,0.0,,0.001056,
+03_ram_01_01.png,YAKE,OCR RapidOCR,OK,LAPTOP MEMORY SYNTHETICOCRBENCHMARKSAMPLE;HARDWARE SAMSUNG;LAPTOP MEMORY,SAMSUNG;DDR4;M471A1K43DB1-CWE,0.0,0.0,0.0,,0.000849,
+03_ram_02_01.png,YAKE,OCR RapidOCR,OK,KINGSTON FURY BEAST;HARDWARE KINGSTON FURY;FURY BEAST,KINGSTON;FURY BEAST;KF432C16BB/8,0.3333333333333333,0.3333333333333333,0.3333333333333333,,0.000969,
+03_ram_03_01.png,YAKE,OCR RapidOCR,OK,CORSAIR VENGEANCE LPX;HARDWARE CORSAIR VENGEANCE;VENGEANCE LPX,CORSAIR;VENGEANCE LPX;CMK16GX4M2B3200C16,0.3333333333333333,0.3333333333333333,0.3333333333333333,,0.000867,
+03_ram_04_01.png,YAKE,OCR RapidOCR,OK,LAPTOP MEMORY SYNTHETICOCRBENCHMARKSAMPLE;HARDWARE SK HYNIX;LAPTOP MEMORY,SK HYNIX;DDR4;HMA81GS6DJR8N-XN,0.0,0.0,0.0,,0.000899,
+04_ssd_01_01.png,YAKE,OCR RapidOCR,OK,HARDWARE SAMSUNG;PRO;PCIE,SAMSUNG;980 PRO;MZ-V8P1T0,0.0,0.0,0.0,,0.000973,
+04_ssd_02_01.png,YAKE,OCR RapidOCR,OK,HARDWARE KINGSTON;PCIE;SYNTHETICOCRBENCHMARKSAMPLE,KINGSTON;NV2;SNV2S/500G,0.0,0.0,0.0,,0.000887,
+04_ssd_03_01.png,YAKE,OCR RapidOCR,OK,SOLID STATE DRIVE;STATE DRIVE SYNTHETICOCRBENCHMARKSAMPLE;HARDWARE WD BLUE,WD;SN570;WDS500G3B0C,0.0,0.0,0.0,,0.001013,
+04_ssd_04_01.png,YAKE,OCR RapidOCR,OK,HARDWARE PNY;PCIE;SYNTHETICOCRBENCHMARKSAMPLE,PNY;CS3140;M280CS3140-1TB-RB,0.0,0.0,0.0,,0.000956,
+05_monitor_01_01.png,YAKE,OCR RapidOCR,OK,INCH FHD;HARDWARE ASUS;SYNTHETICOCRBENCHMARKSAMPLE,ASUS;TUF GAMING;VG249Q3A,0.0,0.0,0.0,,0.000921,
+05_monitor_02_01.png,YAKE,OCR RapidOCR,OK,INCH FHD;HARDWARE LG ULTRAGEAR;SYNTHETICOCRBENCHMARKSAMPLE,LG;ULTRAGEAR;24GN65R-B,0.0,0.0,0.0,,0.001393,
+05_monitor_03_01.png,YAKE,OCR RapidOCR,OK,HARDWARE DELL ULTRASHARP;IPS SYNTHETICOCRBENCHMARKSAMPLE;DELL ULTRASHARP,DELL;ULTRASHARP;U2723QE,0.0,0.0,0.0,,0.001541,
+05_monitor_04_01.png,YAKE,OCR RapidOCR,OK,HARDWARE GIGABYTE GAMING;GIGABYTE GAMING MONITOR;INCH FHD,GIGABYTE;G24F 2,0.0,0.0,0.0,,0.001636,
+06_mouse_01_01.png,YAKE,OCR RapidOCR,OK,GAMING MOUSE SYNTHETICOCRBENCHMARKSAMPLE;910-005823 WIRED GAMING;WIRED GAMING MOUSE,LOGITECH;G102;910-005823,0.0,0.0,0.0,,0.001432,
+06_mouse_02_01.png,YAKE,OCR RapidOCR,OK,910-005284 WIRELESSGAMINGMOUSE SYNTHETICOCRBENCHMARKSAMPLE;HARDWARE LOGITECH;WIRELESSGAMINGMOUSE SYNTHETICOCRBENCHMARKSAMPLE,LOGITECH;G304;910-005284,0.0,0.0,0.0,,0.000804,
+06_mouse_03_01.png,YAKE,OCR RapidOCR,OK,GAMING MOUSE SYNTHETICOCRBENCHMARKSAMPLE;910-005882 WIRELESS GAMING;WIRELESS GAMING MOUSE,LOGITECH;G PRO X SUPERLIGHT;910-005882,0.0,0.0,0.0,,0.001039,
+06_mouse_04_01.png,YAKE,OCR RapidOCR,OK,WIRED GAMING MOUSE;GAMING MOUSE SYNTHETICOCRBENCHMARKSAMPLE;HARDWARE RAZER DEATHADDERESSENTIAL,RAZER;DEATHADDER ESSENTIAL;RZ01-03850100-R3M1,0.0,0.0,0.0,,0.000871,
+01_cpu_01_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,INTEL;CORE I5-12400F,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+01_cpu_02_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,INTEL;CORE I5-13400F,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+01_cpu_03_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,AMD;RYZEN 5 5600,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+01_cpu_04_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,INTEL;CORE I7-12700K,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+02_gpu_01_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,ASUS;GTX 1650;PH-GTX1650-O4GD6-P,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+02_gpu_02_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,ASUS;RTX 3060;DUAL-RTX3060-O12G-V2,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+02_gpu_03_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,GIGABYTE;RTX 4060;GV-N4060EAGLE OC-8GD,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+02_gpu_04_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,ASROCK;RX 6600;RX6600 CLD 8G,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+03_ram_01_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,SAMSUNG;DDR4;M471A1K43DB1-CWE,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+03_ram_02_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,KINGSTON;FURY BEAST;KF432C16BB/8,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+03_ram_03_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,CORSAIR;VENGEANCE LPX;CMK16GX4M2B3200C16,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+03_ram_04_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,SK HYNIX;DDR4;HMA81GS6DJR8N-XN,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+04_ssd_01_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,SAMSUNG;980 PRO;MZ-V8P1T0,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+04_ssd_02_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,KINGSTON;NV2;SNV2S/500G,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+04_ssd_03_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,WD;SN570;WDS500G3B0C,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+04_ssd_04_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,PNY;CS3140;M280CS3140-1TB-RB,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+05_monitor_01_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,ASUS;TUF GAMING;VG249Q3A,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+05_monitor_02_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,LG;ULTRAGEAR;24GN65R-B,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+05_monitor_03_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,DELL;ULTRASHARP;U2723QE,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+05_monitor_04_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,GIGABYTE;G24F 2,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+06_mouse_01_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,LOGITECH;G102;910-005823,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+06_mouse_02_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,LOGITECH;G304;910-005284,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+06_mouse_03_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,LOGITECH;G PRO X SUPERLIGHT;910-005882,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+06_mouse_04_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,RAZER;DEATHADDER ESSENTIAL;RZ01-03850100-R3M1,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+01_cpu_01_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,INTEL;CORE I5-12400F,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+01_cpu_02_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,INTEL;CORE I5-13400F,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+01_cpu_03_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,AMD;RYZEN 5 5600,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+01_cpu_04_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,INTEL;CORE I7-12700K,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+02_gpu_01_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,ASUS;GTX 1650;PH-GTX1650-O4GD6-P,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+02_gpu_02_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,ASUS;RTX 3060;DUAL-RTX3060-O12G-V2,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+02_gpu_03_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,GIGABYTE;RTX 4060;GV-N4060EAGLE OC-8GD,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+02_gpu_04_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,ASROCK;RX 6600;RX6600 CLD 8G,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+03_ram_01_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,SAMSUNG;DDR4;M471A1K43DB1-CWE,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+03_ram_02_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,KINGSTON;FURY BEAST;KF432C16BB/8,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+03_ram_03_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,CORSAIR;VENGEANCE LPX;CMK16GX4M2B3200C16,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+03_ram_04_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,SK HYNIX;DDR4;HMA81GS6DJR8N-XN,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+04_ssd_01_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,SAMSUNG;980 PRO;MZ-V8P1T0,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+04_ssd_02_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,KINGSTON;NV2;SNV2S/500G,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+04_ssd_03_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,WD;SN570;WDS500G3B0C,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+04_ssd_04_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,PNY;CS3140;M280CS3140-1TB-RB,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+05_monitor_01_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,ASUS;TUF GAMING;VG249Q3A,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+05_monitor_02_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,LG;ULTRAGEAR;24GN65R-B,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+05_monitor_03_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,DELL;ULTRASHARP;U2723QE,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+05_monitor_04_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,GIGABYTE;G24F 2,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+06_mouse_01_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,LOGITECH;G102;910-005823,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+06_mouse_02_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,LOGITECH;G304;910-005284,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+06_mouse_03_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,LOGITECH;G PRO X SUPERLIGHT;910-005882,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+06_mouse_04_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,RAZER;DEATHADDER ESSENTIAL;RZ01-03850100-R3M1,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+01_cpu_01_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,INTEL;CORE I5-12400F,,,,,,thiếu QWEN_API_KEY
+01_cpu_02_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,INTEL;CORE I5-13400F,,,,,,thiếu QWEN_API_KEY
+01_cpu_03_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,AMD;RYZEN 5 5600,,,,,,thiếu QWEN_API_KEY
+01_cpu_04_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,INTEL;CORE I7-12700K,,,,,,thiếu QWEN_API_KEY
+02_gpu_01_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,ASUS;GTX 1650;PH-GTX1650-O4GD6-P,,,,,,thiếu QWEN_API_KEY
+02_gpu_02_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,ASUS;RTX 3060;DUAL-RTX3060-O12G-V2,,,,,,thiếu QWEN_API_KEY
+02_gpu_03_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,GIGABYTE;RTX 4060;GV-N4060EAGLE OC-8GD,,,,,,thiếu QWEN_API_KEY
+02_gpu_04_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,ASROCK;RX 6600;RX6600 CLD 8G,,,,,,thiếu QWEN_API_KEY
+03_ram_01_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,SAMSUNG;DDR4;M471A1K43DB1-CWE,,,,,,thiếu QWEN_API_KEY
+03_ram_02_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,KINGSTON;FURY BEAST;KF432C16BB/8,,,,,,thiếu QWEN_API_KEY
+03_ram_03_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,CORSAIR;VENGEANCE LPX;CMK16GX4M2B3200C16,,,,,,thiếu QWEN_API_KEY
+03_ram_04_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,SK HYNIX;DDR4;HMA81GS6DJR8N-XN,,,,,,thiếu QWEN_API_KEY
+04_ssd_01_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,SAMSUNG;980 PRO;MZ-V8P1T0,,,,,,thiếu QWEN_API_KEY
+04_ssd_02_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,KINGSTON;NV2;SNV2S/500G,,,,,,thiếu QWEN_API_KEY
+04_ssd_03_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,WD;SN570;WDS500G3B0C,,,,,,thiếu QWEN_API_KEY
+04_ssd_04_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,PNY;CS3140;M280CS3140-1TB-RB,,,,,,thiếu QWEN_API_KEY
+05_monitor_01_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,ASUS;TUF GAMING;VG249Q3A,,,,,,thiếu QWEN_API_KEY
+05_monitor_02_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,LG;ULTRAGEAR;24GN65R-B,,,,,,thiếu QWEN_API_KEY
+05_monitor_03_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,DELL;ULTRASHARP;U2723QE,,,,,,thiếu QWEN_API_KEY
+05_monitor_04_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,GIGABYTE;G24F 2,,,,,,thiếu QWEN_API_KEY
+06_mouse_01_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,LOGITECH;G102;910-005823,,,,,,thiếu QWEN_API_KEY
+06_mouse_02_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,LOGITECH;G304;910-005284,,,,,,thiếu QWEN_API_KEY
+06_mouse_03_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,LOGITECH;G PRO X SUPERLIGHT;910-005882,,,,,,thiếu QWEN_API_KEY
+06_mouse_04_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,RAZER;DEATHADDER ESSENTIAL;RZ01-03850100-R3M1,,,,,,thiếu QWEN_API_KEY
+01_cpu_01_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,INTEL;CORE I5-12400F,,,,,,thiếu QWEN_API_KEY
+01_cpu_02_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,INTEL;CORE I5-13400F,,,,,,thiếu QWEN_API_KEY
+01_cpu_03_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,AMD;RYZEN 5 5600,,,,,,thiếu QWEN_API_KEY
+01_cpu_04_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,INTEL;CORE I7-12700K,,,,,,thiếu QWEN_API_KEY
+02_gpu_01_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,ASUS;GTX 1650;PH-GTX1650-O4GD6-P,,,,,,thiếu QWEN_API_KEY
+02_gpu_02_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,ASUS;RTX 3060;DUAL-RTX3060-O12G-V2,,,,,,thiếu QWEN_API_KEY
+02_gpu_03_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,GIGABYTE;RTX 4060;GV-N4060EAGLE OC-8GD,,,,,,thiếu QWEN_API_KEY
+02_gpu_04_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,ASROCK;RX 6600;RX6600 CLD 8G,,,,,,thiếu QWEN_API_KEY
+03_ram_01_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,SAMSUNG;DDR4;M471A1K43DB1-CWE,,,,,,thiếu QWEN_API_KEY
+03_ram_02_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,KINGSTON;FURY BEAST;KF432C16BB/8,,,,,,thiếu QWEN_API_KEY
+03_ram_03_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,CORSAIR;VENGEANCE LPX;CMK16GX4M2B3200C16,,,,,,thiếu QWEN_API_KEY
+03_ram_04_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,SK HYNIX;DDR4;HMA81GS6DJR8N-XN,,,,,,thiếu QWEN_API_KEY
+04_ssd_01_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,SAMSUNG;980 PRO;MZ-V8P1T0,,,,,,thiếu QWEN_API_KEY
+04_ssd_02_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,KINGSTON;NV2;SNV2S/500G,,,,,,thiếu QWEN_API_KEY
+04_ssd_03_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,WD;SN570;WDS500G3B0C,,,,,,thiếu QWEN_API_KEY
+04_ssd_04_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,PNY;CS3140;M280CS3140-1TB-RB,,,,,,thiếu QWEN_API_KEY
+05_monitor_01_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,ASUS;TUF GAMING;VG249Q3A,,,,,,thiếu QWEN_API_KEY
+05_monitor_02_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,LG;ULTRAGEAR;24GN65R-B,,,,,,thiếu QWEN_API_KEY
+05_monitor_03_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,DELL;ULTRASHARP;U2723QE,,,,,,thiếu QWEN_API_KEY
+05_monitor_04_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,GIGABYTE;G24F 2,,,,,,thiếu QWEN_API_KEY
+06_mouse_01_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,LOGITECH;G102;910-005823,,,,,,thiếu QWEN_API_KEY
+06_mouse_02_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,LOGITECH;G304;910-005284,,,,,,thiếu QWEN_API_KEY
+06_mouse_03_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,LOGITECH;G PRO X SUPERLIGHT;910-005882,,,,,,thiếu QWEN_API_KEY
+06_mouse_04_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,RAZER;DEATHADDER ESSENTIAL;RZ01-03850100-R3M1,,,,,,thiếu QWEN_API_KEY
+01_cpu_01_01.png,KWE ứng dụng,Văn bản chuẩn,OK,INTEL CORE I5-12400F;LGA1700,INTEL;CORE I5-12400F,0.0,0.0,0.0,,0.008654,
+01_cpu_02_01.png,KWE ứng dụng,Văn bản chuẩn,OK,INTEL CORE I5-13400F;LGA1700,INTEL;CORE I5-13400F,0.0,0.0,0.0,,0.000439,
+01_cpu_03_01.png,KWE ứng dụng,Văn bản chuẩn,OK,AMD RYZEN 5 5600;100-000000927,AMD;RYZEN 5 5600,0.0,0.0,0.0,,0.000427,
+01_cpu_04_01.png,KWE ứng dụng,Văn bản chuẩn,OK,INTEL CORE I7-12700K;LGA1700,INTEL;CORE I7-12700K,0.0,0.0,0.0,,0.000377,
+02_gpu_01_01.png,KWE ứng dụng,Văn bản chuẩn,OK,ASUS GTX 1650 4GB;PH-GTX1650-O4GD6-P;PHOENIX,ASUS;GTX 1650;PH-GTX1650-O4GD6-P,0.3333333333333333,0.3333333333333333,0.3333333333333333,,0.000778,
+02_gpu_02_01.png,KWE ứng dụng,Văn bản chuẩn,OK,ASUS RTX 3060 12GB;DUAL-RTX3060-O12G-V2;GEFORCE,ASUS;RTX 3060;DUAL-RTX3060-O12G-V2,0.3333333333333333,0.3333333333333333,0.3333333333333333,,0.000714,
+02_gpu_03_01.png,KWE ứng dụng,Văn bản chuẩn,OK,GIGABYTE RTX 4060 8GB;GV-N4060EAGLE;OC-8GD,GIGABYTE;RTX 4060;GV-N4060EAGLE OC-8GD,0.0,0.0,0.0,,0.000767,
+02_gpu_04_01.png,KWE ứng dụng,Văn bản chuẩn,OK,ASROCK RX 6600 8GB;CHALLENGER;RADEON,ASROCK;RX 6600;RX6600 CLD 8G,0.0,0.0,0.0,,0.000592,
+03_ram_01_01.png,KWE ứng dụng,Văn bản chuẩn,OK,M471A1K43DB1-CWE;SAMSUNG;8GB,SAMSUNG;DDR4;M471A1K43DB1-CWE,0.6666666666666666,0.6666666666666666,0.6666666666666666,,0.000631,
+03_ram_02_01.png,KWE ứng dụng,Văn bản chuẩn,OK,KF432C16BB/8;3200MT/S;FURY BEAST,KINGSTON;FURY BEAST;KF432C16BB/8,0.6666666666666666,0.6666666666666666,0.6666666666666666,,0.000569,
+03_ram_03_01.png,KWE ứng dụng,Văn bản chuẩn,OK,CMK16GX4M2B3200C16;VENGEANCE LPX;CORSAIR,CORSAIR;VENGEANCE LPX;CMK16GX4M2B3200C16,1.0,1.0,1.0,,0.000598,
+03_ram_04_01.png,KWE ứng dụng,Văn bản chuẩn,OK,HMA81GS6DJR8N-XN;SK HYNIX;8GB,SK HYNIX;DDR4;HMA81GS6DJR8N-XN,0.6666666666666666,0.6666666666666666,0.6666666666666666,,0.000466,
+04_ssd_01_01.png,KWE ứng dụng,Văn bản chuẩn,OK,MZ-V8P1T0;SAMSUNG 980 PRO 1TB;NVME,SAMSUNG;980 PRO;MZ-V8P1T0,0.3333333333333333,0.3333333333333333,0.3333333333333333,,0.000795,
+04_ssd_02_01.png,KWE ứng dụng,Văn bản chuẩn,OK,KINGSTON SNV2S/500G 500GB;NVME,KINGSTON;NV2;SNV2S/500G,0.0,0.0,0.0,,0.000573,
+04_ssd_03_01.png,KWE ứng dụng,Văn bản chuẩn,OK,WDS500G3B0C;WD SN570 500GB;NVME,WD;SN570;WDS500G3B0C,0.3333333333333333,0.3333333333333333,0.3333333333333333,,0.000614,
+04_ssd_04_01.png,KWE ứng dụng,Văn bản chuẩn,OK,M280CS3140-1TB-RB;XLR8 CS3140 1TB;PNY,PNY;CS3140;M280CS3140-1TB-RB,0.6666666666666666,0.6666666666666666,0.6666666666666666,,0.000679,
+05_monitor_01_01.png,KWE ứng dụng,Văn bản chuẩn,OK,TUF GAMING VG249Q3A FHD;ASUS;180HZ,ASUS;TUF GAMING;VG249Q3A,0.3333333333333333,0.3333333333333333,0.3333333333333333,,0.000839,
+05_monitor_02_01.png,KWE ứng dụng,Văn bản chuẩn,OK,ULTRAGEAR 24GN65R-B FHD;LG;144HZ,LG;ULTRAGEAR;24GN65R-B,0.3333333333333333,0.3333333333333333,0.3333333333333333,,0.000627,
+05_monitor_03_01.png,KWE ứng dụng,Văn bản chuẩn,OK,ULTRASHARP U2723QE 4K;DELL,DELL;ULTRASHARP;U2723QE,0.5,0.3333333333333333,0.4,,0.000609,
+05_monitor_04_01.png,KWE ứng dụng,Văn bản chuẩn,OK,GIGABYTE G24F 2 FHD;165HZ,GIGABYTE;G24F 2,0.0,0.0,0.0,,0.000623,
+06_mouse_01_01.png,KWE ứng dụng,Văn bản chuẩn,OK,910-005823;LOGITECH G102;LIGHTSYNC,LOGITECH;G102;910-005823,0.3333333333333333,0.3333333333333333,0.3333333333333333,,0.000707,
+06_mouse_02_01.png,KWE ứng dụng,Văn bản chuẩn,OK,910-005284;LOGITECH G304;LIGHTSPEED,LOGITECH;G304;910-005284,0.3333333333333333,0.3333333333333333,0.3333333333333333,,0.000619,
+06_mouse_03_01.png,KWE ứng dụng,Văn bản chuẩn,OK,910-005882;LOGITECH G PRO X SUPERLIGHT,LOGITECH;G PRO X SUPERLIGHT;910-005882,0.5,0.3333333333333333,0.4,,0.000603,
+06_mouse_04_01.png,KWE ứng dụng,Văn bản chuẩn,OK,RZ01-03850100-R3M1;RAZER DEATHADDER ESSENTIAL,RAZER;DEATHADDER ESSENTIAL;RZ01-03850100-R3M1,0.5,0.3333333333333333,0.4,,0.000615,
+01_cpu_01_01.png,KWE ứng dụng,OCR RapidOCR,OK,INTEL CORE I5-12400F;LGA1700,INTEL;CORE I5-12400F,0.0,0.0,0.0,,0.000415,
+01_cpu_02_01.png,KWE ứng dụng,OCR RapidOCR,OK,INTEL CORE I5-13400F;LGA1700,INTEL;CORE I5-13400F,0.0,0.0,0.0,,0.000396,
+01_cpu_03_01.png,KWE ứng dụng,OCR RapidOCR,OK,AMD RYZEN 5 5600;100-000000927;SOCKETAM46CORE,AMD;RYZEN 5 5600,0.0,0.0,0.0,,0.000528,
+01_cpu_04_01.png,KWE ứng dụng,OCR RapidOCR,OK,INTEL CORE I7-12700K;LGA1700,INTEL;CORE I7-12700K,0.0,0.0,0.0,,0.000423,
+02_gpu_01_01.png,KWE ứng dụng,OCR RapidOCR,OK,ASUS GTX 1650 4GB;PH-GTX1650-O4GD6-P;PHOENIX,ASUS;GTX 1650;PH-GTX1650-O4GD6-P,0.3333333333333333,0.3333333333333333,0.3333333333333333,,0.000481,
+02_gpu_02_01.png,KWE ứng dụng,OCR RapidOCR,OK,ASUS RTX 3060 12GB;DUAL-RTX3060-O12G-V2;GEFORCE,ASUS;RTX 3060;DUAL-RTX3060-O12G-V2,0.3333333333333333,0.3333333333333333,0.3333333333333333,,0.000473,
+02_gpu_03_01.png,KWE ứng dụng,OCR RapidOCR,OK,GIGABYTE RTX 4060 8GB;GV-N4060EAGLE;OC-8GD,GIGABYTE;RTX 4060;GV-N4060EAGLE OC-8GD,0.0,0.0,0.0,,0.000478,
+02_gpu_04_01.png,KWE ứng dụng,OCR RapidOCR,OK,ASROCK RX 6600 8GB;CHALLENGER;RADEON,ASROCK;RX 6600;RX6600 CLD 8G,0.0,0.0,0.0,,0.000451,
+03_ram_01_01.png,KWE ứng dụng,OCR RapidOCR,OK,M471A1K43DB1-CWE;SAMSUNG;8GB,SAMSUNG;DDR4;M471A1K43DB1-CWE,0.6666666666666666,0.6666666666666666,0.6666666666666666,,0.000410,
+03_ram_02_01.png,KWE ứng dụng,OCR RapidOCR,OK,KF432C16BB/8;3200MT/S;FURY BEAST,KINGSTON;FURY BEAST;KF432C16BB/8,0.6666666666666666,0.6666666666666666,0.6666666666666666,,0.000424,
+03_ram_03_01.png,KWE ứng dụng,OCR RapidOCR,OK,CMK16GX4M2B3200C16;VENGEANCE LPX;CORSAIR,CORSAIR;VENGEANCE LPX;CMK16GX4M2B3200C16,1.0,1.0,1.0,,0.000432,
+03_ram_04_01.png,KWE ứng dụng,OCR RapidOCR,OK,HMA81GS6DJR8N-XN;SK HYNIX;8GB,SK HYNIX;DDR4;HMA81GS6DJR8N-XN,0.6666666666666666,0.6666666666666666,0.6666666666666666,,0.000404,
+04_ssd_01_01.png,KWE ứng dụng,OCR RapidOCR,OK,MZ-V8P1T0;SAMSUNG 980 PRO 1TB;NVME,SAMSUNG;980 PRO;MZ-V8P1T0,0.3333333333333333,0.3333333333333333,0.3333333333333333,,0.000398,
+04_ssd_02_01.png,KWE ứng dụng,OCR RapidOCR,OK,KINGSTON SNV2S/500G 500GB;NVME,KINGSTON;NV2;SNV2S/500G,0.0,0.0,0.0,,0.000397,
+04_ssd_03_01.png,KWE ứng dụng,OCR RapidOCR,OK,WDS500G3B0C;WD SN570 500GB;NVME,WD;SN570;WDS500G3B0C,0.3333333333333333,0.3333333333333333,0.3333333333333333,,0.000435,
+04_ssd_04_01.png,KWE ứng dụng,OCR RapidOCR,OK,M280CS3140-1TB-RB;XLR8 CS3140 1TB;PNY,PNY;CS3140;M280CS3140-1TB-RB,0.6666666666666666,0.6666666666666666,0.6666666666666666,,0.000459,
+05_monitor_01_01.png,KWE ứng dụng,OCR RapidOCR,OK,ASUS VG249Q3A FHD;TUFGAMINGVG249Q3A;180HZ,ASUS;TUF GAMING;VG249Q3A,0.0,0.0,0.0,,0.000551,
+05_monitor_02_01.png,KWE ứng dụng,OCR RapidOCR,OK,ULTRAGEAR 24GN65R-B FHD;LG;144HZ,LG;ULTRAGEAR;24GN65R-B,0.3333333333333333,0.3333333333333333,0.3333333333333333,,0.000451,
+05_monitor_03_01.png,KWE ứng dụng,OCR RapidOCR,OK,ULTRASHARP U2723QE 4K;DELL,DELL;ULTRASHARP;U2723QE,0.5,0.3333333333333333,0.4,,0.000450,
+05_monitor_04_01.png,KWE ứng dụng,OCR RapidOCR,OK,GIGABYTE G24F 2 FHD;165HZ,GIGABYTE;G24F 2,0.0,0.0,0.0,,0.000444,
+06_mouse_01_01.png,KWE ứng dụng,OCR RapidOCR,OK,910-005823;G102LIGHTSYNCRGB;LOGITECH,LOGITECH;G102;910-005823,0.6666666666666666,0.6666666666666666,0.6666666666666666,,0.000416,
+06_mouse_02_01.png,KWE ứng dụng,OCR RapidOCR,OK,910-005284;LOGITECH G304;LIGHTSPEED,LOGITECH;G304;910-005284,0.3333333333333333,0.3333333333333333,0.3333333333333333,,0.000426,
+06_mouse_03_01.png,KWE ứng dụng,OCR RapidOCR,OK,910-005882;LOGITECH G PRO X SUPERLIGHT,LOGITECH;G PRO X SUPERLIGHT;910-005882,0.5,0.3333333333333333,0.4,,0.000450,
+06_mouse_04_01.png,KWE ứng dụng,OCR RapidOCR,OK,RAZER DEATHADDERESSENTIAL;RZ01-03850100-R3M1,RAZER;DEATHADDER ESSENTIAL;RZ01-03850100-R3M1,0.5,0.3333333333333333,0.4,,0.000500,
