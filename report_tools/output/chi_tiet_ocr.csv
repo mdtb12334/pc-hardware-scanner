@@ -119,174 +119,147 @@
 06_mouse_02_01.png,Amazon Textract,"BỎ QUA: thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION",,,,,,,"thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION"
 06_mouse_03_01.png,Amazon Textract,"BỎ QUA: thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION",,,,,,,"thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION"
 06_mouse_04_01.png,Amazon Textract,"BỎ QUA: thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION",,,,,,,"thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION"
-01_cpu_01_01.png,RapidOCR (ứng dụng),OK,"INTELCOREWiS
-i5-13600K
-SRMBD
-X233K601
-医 06",output\ocr_raw\RapidOCR___ng_d_ng_\01_cpu_01_01.txt,,,,0.768332,
-01_cpu_02_01.png,RapidOCR (ứng dụng),OK,Ihl,output\ocr_raw\RapidOCR___ng_d_ng_\01_cpu_02_01.txt,,,,0.655509,
-01_cpu_03_01.png,RapidOCR (ứng dụng),OK,"intel
-xeON:",output\ocr_raw\RapidOCR___ng_d_ng_\01_cpu_03_01.txt,,,,1.321748,
-01_cpu_04_01.png,RapidOCR (ứng dụng),OK,,output\ocr_raw\RapidOCR___ng_d_ng_\01_cpu_04_01.txt,,,,0.965784,
-02_gpu_01_01.png,RapidOCR (ứng dụng),OK,"CUDA Cores and Memory Bandwidth per USD for RTX 30-series
-CUDA cores/USD Memory bandwidth/ USD
-14
-12
-10
-0.8
-8
-CUDA cores /USD 0.6 Memory bandwidth (GB/s) / USD
-0.4
-4
-0.0
-3050 3060 3060Ti 3070 3070 Ti 3080 3080Ti 3090
-$249 $329 $399 $499 $599 $699 $1199 $1499
-2,560CUDA 3,584CUDA 4,864CUDA 5,888CUDA 6,144 CUDA 8,704CUDA 10,240 CUDA 10,496CUDA
-224 GB/s 360 GB/s 448 GB/s 448 GB/s 608GB/s 760 GB/s 912 GB/s 936GB/s
-GeForce RTX Model",output\ocr_raw\RapidOCR___ng_d_ng_\02_gpu_01_01.txt,,,,2.178929,
-02_gpu_02_01.png,RapidOCR (ứng dụng),OK,ASUS,output\ocr_raw\RapidOCR___ng_d_ng_\02_gpu_02_01.txt,,,,0.902487,
-02_gpu_03_01.png,RapidOCR (ứng dụng),OK,"CoordinateDistances RotationDistances
-20 2.5
-1.6 0.5
-15 8 2.0
-1.4 0.4
-7 1.5
-Cα Distance X vs X 10 5 1.2 1.0 Distance between adjacent Ca atoms (A) 1.0 Distance X vs X1 0.3 0.2
-0.5
-Forward Noising RFdiffusion 0.8 RFdiffusion Forward Noising 4 Forward Noising RFdiffusion 00 RFdiffusion Forward Noising 0.1 Forward Noising RFdiffusion
-0.6
-0 50 100 150 200 0 50 100 150 200 50 100 150 200 0 50 100 150 0 50 100 150 200
-Timestep Timestep Timestep Timestep
-B Unconditional Motif
-scaffolding
-100 Perdesignin silico successrate(↑) Percomputein silico success(↑) 100 Diversitymaintainedwithlesscompute
-Total Timesteps 103 Total Timesteps Total Timesteps
-15 一 125 15 125
-25 150 25 150
-50 二 200 一 50 200
-08 75 00E 08 75 300
-100 100 400 100 400
-102
-60 60
-Success Rate (%) 40 (Success Rate x 200)/ Total Timesteps 101 # Clusters at TMscore 0.6 40
-20 20
-100
-70 100 200 300 1PRW 5IUS 5TPN 6EXZ 70 100 200 300 1PRW 5IUS 5TPN 6EXZ 70 100200 300 1PRW 5IUS 5TPN 6EXZ
-Long Long Long
-finalstep
-Unconditional scaffolding Motif
-Xo
-100 Per design insilico successrate(↑) Per compute in silico success(↑) 100 Diversitymaintainedwithlesscompute
-103
-Final timestep Final timestep Final timestep
-1 二 100 一 100 100
-80 二 125 35 二 125 80 35 二 125
-150 50 150 50 150
-75 75
-102
-60 60
-Success Rate (%) 40 (s- x s) 101 # Clusters at TMscore 0.6 40
-20 20
-100
-70 100200300 1PRW5IUS5TPN6EXZ 70 100200300 1PRW 5IUS5TPN6EXZ 70 100200300 1PRW 5IUS5TPN6EXZ
-Long Lona Long",output\ocr_raw\RapidOCR___ng_d_ng_\02_gpu_03_01.txt,,,,5.889455,
-02_gpu_04_01.png,RapidOCR (ứng dụng),OK,,output\ocr_raw\RapidOCR___ng_d_ng_\02_gpu_04_01.txt,,,,0.876650,
-03_ram_01_01.png,RapidOCR (ứng dụng),OK,,output\ocr_raw\RapidOCR___ng_d_ng_\03_ram_01_01.txt,,,,0.658610,
-03_ram_02_01.png,RapidOCR (ứng dụng),OK,GEFORCE RTX AORUS,output\ocr_raw\RapidOCR___ng_d_ng_\03_ram_02_01.txt,,,,0.719710,
-03_ram_03_01.png,RapidOCR (ứng dụng),OK,"BullSequana S
-Release Note TS 044.01
-86A128FR25-August2021 AtoS",output\ocr_raw\RapidOCR___ng_d_ng_\03_ram_03_01.txt,,,,1.638362,
-03_ram_04_01.png,RapidOCR (ứng dụng),OK,,output\ocr_raw\RapidOCR___ng_d_ng_\03_ram_04_01.txt,,,,0.189058,
-04_ssd_01_01.png,RapidOCR (ứng dụng),OK,"SAMSUNG nvm EXPRESS CE VCI UK
-SSD
-FCK CERTIFIED U E149091 uS
-WARNINGProductcanbedmagedbyElecrostatiDischarge（ESD）
-Biila
-SAMSUNGELECTRONICSCO.,LTD. www.samsung.com/ssd Product of CHINA",output\ocr_raw\RapidOCR___ng_d_ng_\04_ssd_01_01.txt,,,,1.590503,
-04_ssd_02_01.png,RapidOCR (ứng dụng),OK,"BenchmarkingSPARQLEnginesonWikidataQueries
-PeterF.Patel-Schneider
-Abstract
-Wikidatalarecommunity-builknowledegraphwithwideusageOfthenginesbenchmarkedBlazeraph
-MilennDBLeveradVtusQLeveristfastestlazeraphwhichsthPARLngies
-theffcilWiidatauyervicesigifcantlylwerthansmeothernginesllfthenginese
-deviations from the SPARQL standard.
-1.Introduction
-Wikidata[1]isageneral-purpose,widelyused“free and openknowledgebasethat“anyone canedit
-withover117millionitems asofMay2025[2].Wikidataissimilartootherlargeknowledgegraphs
-such asthe GoogleKnowledge Graph.Wikidata is built onWikibase[3]-open-source software that
-ThereareseveralwaysaccessWikidatanefthesendthemostowerfulisorun
-queries[4]against theRDF[5]dumpofWikidata[6].Thisdump encodesall thefeatures ofWikibase
-knowledgegraphsintoRDFpermittingadvancedqueryingofWikidata.QuryingWikidatainthisway
-requires users to often know the details oftheencoding and thusit maybedifficult tocreate correct
-queries.
-ThereisanofficialqueryserviceforWikidataathttps://query.wikidata.org/thatrunsSPARQL
-transformimgeditsmade toWikidataintoRDFupdates andmaintaininganRDFgraphcorresponding
-withtheupdates.Aswellqueriesrunintheserviceoftentime out.Thesearebothdueto theSPARQL
-engine that thequery service usesBlazegraph[7],whichis anolder,unmaintainedSPARQLquery
-engine.
--4108/paper3.paf iburg.de/wikidata.ThisserviceusesQLever[8]-amodernSPARQLengine.TheversionofWikidata a service providedbyateamin theUniversity ofFreiburgwhichisavailable athttps://qlever.cs.uni-fre ThishasledsomeuserstosetherservicesthatrunSPARQLqueriesagainstWikidataparticularly
-thattheserverusescomesfromdumps ofwikidataintoRDFthatareprovidedweeklyandthusmay
-lagbehind the current information inWikidata.
-The problemswiththe offcialWikidataquery servicehavealsoresultedinasignificantchangetoit.
-CEUR-WS.org/Vol twoservicesoneforthescholarlypublicationdatainWikidataandonefortherestofWikidataThis Theserviceno longerevaluatesqueriesagainst theentireRDFdump ofWikidataInstead there are splitwasdonetolesentheupdateloadntheserviceecauetheupdatestreamwillbesplitintotwo
-andmayalsolessenthequeryloadbecausequeriescanbedirectedtotheservicethatprovidesthe
-informationrequiredQueriesthatneedinformationfrombothservicewillneedtoberewrittentouse
-SPARQL federation.This will put an added burden on users andmay end up significantly reducing the
-gains becausefederated queries can be expensive to evaluate.
-Wikidataisgrowingrapidly9]andevenwiththe split,useofBlazegraphwill continue tobea
-problem[10].AbetterSPARQLengineisneeded to allowforfuture growthinWikidata.
-AnecdotalevidenceshowsthatQLeverismuchfasterthanBlazegraphonmanyWikidataqueries.
-TherearequerieswhereQLeverisseveralordersofmagnitudefasterthanBlazegraph.Similarevidence
-WikidataWrkshpatISWC2025Naapanovme05
-EMAIL: pfpschneider@gmail.com (P.F.Patel-Schneider)
-Cghtfe hbih national (CC BY 4.0)
-published 2025-11-25",output\ocr_raw\RapidOCR___ng_d_ng_\04_ssd_02_01.txt,,,,6.842113,
-04_ssd_03_01.png,RapidOCR (ứng dụng),OK,"2403
-SM2268XTF AB
-P3KK45.00
-1P",output\ocr_raw\RapidOCR___ng_d_ng_\04_ssd_03_01.txt,,,,0.624668,
-04_ssd_04_01.png,RapidOCR (ứng dụng),OK,"SKhynix
-H25T2TC88C
-X590214A
-M4QQ2212QA1
-SKhynix
-H25T2TC88C
-X590214A
-M4G02212QA1
-000O
-0o000",output\ocr_raw\RapidOCR___ng_d_ng_\04_ssd_04_01.txt,,,,1.583564,
-05_monitor_01_01.png,RapidOCR (ứng dụng),OK,"88045873
-BEARTOOTH MOUNTAINS
-Oil & Gas Leasing
-FINAL
-Environmental Impact Statement
-April 1993
-CooperatingAgency
-United States United States
-Departmentof Departmentof
-Agriculture Interior
-ForestService Bureau of Land Management
-CusterNationalForest",output\ocr_raw\RapidOCR___ng_d_ng_\05_monitor_01_01.txt,,,,1.999543,
-05_monitor_02_01.png,RapidOCR (ứng dụng),OK,"IRS
-Crelits Dedtions
-Enloyerbr(n
-Forn",output\ocr_raw\RapidOCR___ng_d_ng_\05_monitor_02_01.txt,,,,1.117120,
-05_monitor_03_01.png,RapidOCR (ứng dụng),OK,,output\ocr_raw\RapidOCR___ng_d_ng_\05_monitor_03_01.txt,,,,0.518676,
-05_monitor_04_01.png,RapidOCR (ứng dụng),OK,"Summer1980 United StatesDepartinentofAgriculture COR/STA
-is
-review
-Reserve
-Ex892Ex",output\ocr_raw\RapidOCR___ng_d_ng_\05_monitor_04_01.txt,,,,1.055222,
-06_mouse_01_01.png,RapidOCR (ứng dụng),OK,"PROXSUPERLIGHT2
-無線輕量化游滑鼠
-LIGHTFORCE混合微动 新一代HERO2
-光学X機械復合微動 威鹿器
-60公克 LIGHTSPEED
-绝封轻量化 無综技术",output\ocr_raw\RapidOCR___ng_d_ng_\06_mouse_01_01.txt,,,,1.291399,
-06_mouse_02_01.png,RapidOCR (ứng dụng),OK,"aes soun
-Ha Booh",output\ocr_raw\RapidOCR___ng_d_ng_\06_mouse_02_01.txt,,,,0.509749,
-06_mouse_03_01.png,RapidOCR (ứng dụng),OK,"2
-EC2-DW
-1255001000 DPI
-00 O",output\ocr_raw\RapidOCR___ng_d_ng_\06_mouse_03_01.txt,,,,1.317142,
-06_mouse_04_01.png,RapidOCR (ứng dụng),OK,,output\ocr_raw\RapidOCR___ng_d_ng_\06_mouse_04_01.txt,,,,0.748429,
+01_cpu_01_01.png,RapidOCR (ứng dụng),OK,"CPU I PC HARDWARE
+INTEL
+CORE 15-12400F
+P/N: 15-12400F
+LGA1700 65W
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\01_cpu_01_01.txt,0.0625,0,0,1.086857,
+01_cpu_02_01.png,RapidOCR (ứng dụng),OK,"CPU I PC HARDWARE
+INTEL
+CORE 15-13400F
+P/N: 15-13400F
+LGA1700 65W
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\01_cpu_02_01.txt,0.0625,0,0,1.716639,
+01_cpu_03_01.png,RapidOCR (ứng dụng),OK,"CPU I PC HARDWARE
+AMD
+RYZEN 5 5600
+P/N: 100-000000927
+SOCKETAM46CORE
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\01_cpu_03_01.txt,0.06862745098039216,1,1,1.294914,
+01_cpu_04_01.png,RapidOCR (ứng dụng),OK,"CPU I PC HARDWARE
+INTEL
+CORE 17-12700K
+P/N: 17-12700K
+LGA1700 125W
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\01_cpu_04_01.txt,0.061855670103092786,0,0,1.314841,
+02_gpu_01_01.png,RapidOCR (ứng dụng),OK,"GPU I PC HARDWARE
+ASUS
+PHOENIX GEFORCE GTX 1650 OC
+P/N: PH-GTX1650-O4GD6-P
+4GB GDDR6
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\02_gpu_01_01.txt,0.034782608695652174,1,1,1.798496,
+02_gpu_02_01.png,RapidOCR (ứng dụng),OK,"GPU I PC HARDWARE
+ASUS
+DUAL GEFORCE RTX 3060 V2 OC
+P/N: DUAL-RTX3060-O12G-V2
+12GB GDDR6
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\02_gpu_02_01.txt,0.03389830508474576,1,1,1.512587,
+02_gpu_03_01.png,RapidOCR (ứng dụng),OK,"GPU I PC HARDWARE
+GIGABYTE
+GEFORCE RTX 4060 EAGLE OC
+P/N: GV-N4060EAGLE OC-8GD
+8GB GDDR6
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\02_gpu_03_01.txt,0.03361344537815126,1,1,1.320034,
+02_gpu_04_01.png,RapidOCR (ứng dụng),OK,"GPU I PC HARDWARE
+ASROCK
+RADEON RX 6600 CHALLENGER D
+P/N: RX6600 CLD 8G
+8GB GDDR6
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\02_gpu_04_01.txt,0.03571428571428571,1,1,1.485348,
+03_ram_01_01.png,RapidOCR (ứng dụng),OK,"RAM I PC HARDWARE
+SAMSUNG
+8GB DDR4 3200MHZ
+P/N: M471A1K43DB1-CWE
+LAPTOP MEMORY
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\03_ram_01_01.txt,0.03669724770642202,1,1,2.208678,
+03_ram_02_01.png,RapidOCR (ứng dụng),OK,"RAM I PC HARDWARE
+KINGSTON
+FURY BEAST 8GB DDR4
+P/N: KF432C16BB/8
+3200MT/S
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\03_ram_02_01.txt,0.038461538461538464,1,1,1.922793,
+03_ram_03_01.png,RapidOCR (ứng dụng),OK,"RAM I PC HARDWARE
+CORSAIR
+VENGEANCE LPX 16GB DDR4
+P/N: CMK16GX4M2B3200C16
+3200MHZ
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\03_ram_03_01.txt,0.03571428571428571,1,1,1.682316,
+03_ram_04_01.png,RapidOCR (ứng dụng),OK,"RAM I PC HARDWARE
+SK HYNIX
+8GB DDR4 3200MHZ
+P/N: HMA81GS6DJR8N-XN
+LAPTOP MEMORY
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\03_ram_04_01.txt,0.03636363636363636,1,1,1.955609,
+04_ssd_01_01.png,RapidOCR (ứng dụng),OK,"SSD I PC HARDWARE
+SAMSUNG
+980 PRO 1TB NVME
+P/N: MZ-V8P1T0
+PCIE 4.0
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\04_ssd_01_01.txt,0.041237113402061855,1,1,1.255015,
+04_ssd_02_01.png,RapidOCR (ứng dụng),OK,"SSD I PC HARDWARE
+KINGSTON
+NV2 500GB NVME
+P/N: SNV2S/500G
+PCIE 4.0
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\04_ssd_02_01.txt,0.041237113402061855,1,1,1.158293,
+04_ssd_03_01.png,RapidOCR (ứng dụng),OK,"SSD I PC HARDWARE
+WD
+BLUE SN570 500GB NVME
+P/N:WDS500G3B0C
+M.2 SOLID STATE DRIVE
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\04_ssd_03_01.txt,0.044642857142857144,1,1,1.788925,
+04_ssd_04_01.png,RapidOCR (ứng dụng),OK,"SSD I PC HARDWARE
+PNY
+XLR8 CS3140 1TB NVME
+P/N: M280CS3140-1TB-RB
+PCIE GEN4 X4
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\04_ssd_04_01.txt,0.03669724770642202,1,1,1.550776,
+05_monitor_01_01.png,RapidOCR (ứng dụng),OK,"MONITOR I PC HARDWARE
+ASUS
+TUFGAMINGVG249Q3A
+P/N:VG249Q3A
+24 INCH FHD 180HZ
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\05_monitor_01_01.txt,0.06422018348623854,1,1,1.506547,
+05_monitor_02_01.png,RapidOCR (ứng dụng),OK,"MONITOR I PC HARDWARE
+LG
+ULTRAGEAR 24GN65R-B
+P/N: 24GN65R-B
+24 INCH FHD 144HZ
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\05_monitor_02_01.txt,0.037037037037037035,1,1,1.378417,
+05_monitor_03_01.png,RapidOCR (ứng dụng),OK,"MONITOR I PC HARDWARE
+DELL
+ULTRASHARP U2723QE
+P/N: U2723QE
+27 INCH 4K IPS
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\05_monitor_03_01.txt,0.038461538461538464,1,1,1.266730,
+05_monitor_04_01.png,RapidOCR (ứng dụng),OK,"MONITOR I PC HARDWARE
+GIGABYTE
+GAMING MONITOR G24F 2
+P/N: G24F 2
+24 INCH FHD 165HZ
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\05_monitor_04_01.txt,0.035398230088495575,1,1,1.190168,
+06_mouse_01_01.png,RapidOCR (ứng dụng),OK,"MOUSE I PC HARDWARE
+LOGITECH
+G102LIGHTSYNCRGB
+P/N: 910-005823
+WIRED GAMING MOUSE
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\06_mouse_01_01.txt,0.05309734513274336,1,1,1.339225,
+06_mouse_02_01.png,RapidOCR (ứng dụng),OK,"MOUSE I PC HARDWARE
+LOGITECH
+G304 LIGHTSPEED
+P/N: 910-005284
+WIRELESSGAMINGMOUSE
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\06_mouse_02_01.txt,0.05309734513274336,1,1,1.891464,
+06_mouse_03_01.png,RapidOCR (ứng dụng),OK,"MOUSE I PC HARDWARE
+LOGITECH
+G PRO X SUPERLIGHT
+P/N: 910-005882
+WIRELESS GAMING MOUSE
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\06_mouse_03_01.txt,0.034482758620689655,1,1,1.785241,
+06_mouse_04_01.png,RapidOCR (ứng dụng),OK,"MOUSE I PC HARDWARE
+RAZER
+DEATHADDERESSENTIAL
+P/N: RZ01-03850100-R3M1
+WIRED GAMING MOUSE
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\06_mouse_04_01.txt,0.041666666666666664,1,1,1.884722,

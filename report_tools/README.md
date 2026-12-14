@@ -45,6 +45,21 @@ ten_anh,loai,co_nhan,van_ban_chuan,tu_khoa_chuan,ma_dung
 
 Nếu CSV chưa tồn tại, checker tạo mẫu liệt kê các ảnh với các trường nhãn để trống. Không có số đo CER/KWE/toàn ứng dụng hợp lệ khi thiếu ground truth; script sẽ để trống metric thay vì coi thiếu nhãn là điểm 0.
 
+### Bộ dữ liệu tổng hợp có nhãn chuẩn
+
+Bộ ảnh đã thu thập trước đó được giữ nguyên trong `report_tools\dataset\`; một số ảnh không khớp loại linh kiện ghi trong manifest nên không dùng bộ đó để công bố metric. Tạo bộ benchmark tổng hợp, có nội dung văn bản và mã đối chiếu trực tiếp với `kho.json`, bằng:
+
+```powershell
+python report_tools\create_synthetic_dataset.py
+$env:REPORT_DATASET_DIR = "report_tools\dataset_verified"
+```
+
+Sau đó chạy các công cụ bên dưới trong cùng cửa sổ PowerShell. Bộ mới có 24 ảnh minh họa tổng hợp (4 ảnh mỗi loại CPU/GPU/RAM/SSD/MONITOR/MOUSE); đây là phép thử OCR trên nhãn dựng bằng máy, không thay thế đánh giá bằng ảnh linh kiện thực. Bỏ chọn bộ này và quay về dataset mặc định bằng:
+
+```powershell
+Remove-Item Env:REPORT_DATASET_DIR
+```
+
 ## 3. Chạy công cụ theo thứ tự
 
 ```powershell

@@ -1,0 +1,25 @@
+﻿ten_anh,ma_dung,loai,nguon
+01_cpu_01_01.png,I5-12400F,CPU,synthetic-generated
+01_cpu_02_01.png,I5-13400F,CPU,synthetic-generated
+01_cpu_03_01.png,100-000000927,CPU,synthetic-generated
+01_cpu_04_01.png,I7-12700K,CPU,synthetic-generated
+02_gpu_01_01.png,PH-GTX1650-O4GD6-P,GPU,synthetic-generated
+02_gpu_02_01.png,DUAL-RTX3060-O12G-V2,GPU,synthetic-generated
+02_gpu_03_01.png,GV-N4060EAGLE OC-8GD,GPU,synthetic-generated
+02_gpu_04_01.png,RX6600 CLD 8G,GPU,synthetic-generated
+03_ram_01_01.png,M471A1K43DB1-CWE,RAM,synthetic-generated
+03_ram_02_01.png,KF432C16BB/8,RAM,synthetic-generated
+03_ram_03_01.png,CMK16GX4M2B3200C16,RAM,synthetic-generated
+03_ram_04_01.png,HMA81GS6DJR8N-XN,RAM,synthetic-generated
+04_ssd_01_01.png,MZ-V8P1T0,SSD,synthetic-generated
+04_ssd_02_01.png,SNV2S/500G,SSD,synthetic-generated
+04_ssd_03_01.png,WDS500G3B0C,SSD,synthetic-generated
+04_ssd_04_01.png,M280CS3140-1TB-RB,SSD,synthetic-generated
+05_monitor_01_01.png,VG249Q3A,MONITOR,synthetic-generated
+05_monitor_02_01.png,24GN65R-B,MONITOR,synthetic-generated
+05_monitor_03_01.png,U2723QE,MONITOR,synthetic-generated
+05_monitor_04_01.png,G24F 2,MONITOR,synthetic-generated
+06_mouse_01_01.png,910-005823,MOUSE,synthetic-generated
+06_mouse_02_01.png,910-005284,MOUSE,synthetic-generated
+06_mouse_03_01.png,910-005882,MOUSE,synthetic-generated
+06_mouse_04_01.png,RZ01-03850100-R3M1,MOUSE,synthetic-generated

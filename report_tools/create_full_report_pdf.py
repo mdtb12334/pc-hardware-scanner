@@ -158,8 +158,11 @@ def main() -> None:
         body,
     ))
     content.append(Paragraph(
-        "<b>Trạng thái kiểm tra mới nhất:</b> Python 3.11.9 đã cài đặt; 12 unit test pass; "
-        "endpoint /health trả HTTP 200. Benchmark chưa có ảnh mẫu nên chưa tính tỉ lệ.",
+        "<b>Trạng thái kiểm tra mới nhất (14/12/2026):</b> Python 3.11.9; 13/13 unit test pass; "
+        "/health trả HTTP 200. Bộ tổng hợp có 24 ảnh đã gán nhãn: RapidOCR CER trung bình 0.0443, "
+        "đọc đúng mã 21/24 (87.50%); pipeline ứng dụng khớp đúng 24/24 mã. "
+        "F1 KWE ứng dụng là 0.3139 trên bộ này. Đây là benchmark ảnh tổng hợp, chưa chứng minh "
+        "hiệu năng trên ảnh linh kiện chụp thật.",
         body,
     ))
     content.append(PageBreak())

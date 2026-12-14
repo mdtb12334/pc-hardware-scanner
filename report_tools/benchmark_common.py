@@ -11,7 +11,11 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS_DIR = ROOT / "report_tools"
-DATASET_DIR = TOOLS_DIR / "dataset"
+configured_dataset_dir = os.environ.get("REPORT_DATASET_DIR", "").strip()
+DATASET_DIR = Path(configured_dataset_dir) if configured_dataset_dir else TOOLS_DIR / "dataset"
+if not DATASET_DIR.is_absolute():
+    DATASET_DIR = ROOT / DATASET_DIR
+DATASET_DIR = DATASET_DIR.resolve()
 IMAGES_DIR = DATASET_DIR / "images"
 LABELS_PATH = DATASET_DIR / "labels.csv"
 OUTPUT_DIR = TOOLS_DIR / "output"
@@ -220,6 +224,7 @@ def update_environment_report(used_packages: set[str] | None = None) -> None:
         f"- Python: `{sys.version.split()[0]}`",
         f"- Hệ điều hành: `{platform.platform()}`",
         f"- CPU: `{platform.processor() or 'không xác định'}`",
+        f"- Dataset: `{DATASET_DIR.relative_to(ROOT) if DATASET_DIR.is_relative_to(ROOT) else DATASET_DIR}`",
         f"- Ngày chạy: `{datetime.now().astimezone().isoformat(timespec='seconds')}`",
         "",
         "| Thư viện | Phiên bản/trạng thái |",

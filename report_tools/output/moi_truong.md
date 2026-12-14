@@ -3,7 +3,8 @@
 - Python: `3.11.9`
 - Hệ điều hành: `Windows-10-10.0.26300-SP0`
 - CPU: `Intel64 Family 6 Model 186 Stepping 2, GenuineIntel`
-- Ngày chạy: `2026-12-14T16:11:21+07:00`
+- Dataset: `report_tools\dataset_verified`
+- Ngày chạy: `2026-12-14T20:21:02+07:00`
 
 | Thư viện | Phiên bản/trạng thái |
 |---|---|

@@ -1,8 +1,5 @@
 # Ghi chú đang chờ
 
-- OCR CER/tỷ lệ đọc mã chưa tính: điền `co_nhan` (0/1), `van_ban_chuan` cho ảnh có chữ và `ma_dung` cho mọi ảnh.
-- KWE Precision/Recall/F1 chưa tính: điền `co_nhan` và `tu_khoa_chuan` cho ảnh có chữ.
-- Đánh giá toàn ứng dụng chưa phân loại đủ: điền `co_nhan` và `ma_dung` (mã kho hoặc NONE).
 - BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
 - BỎ QUA: cài paddleocr và paddlepaddle phù hợp Windows; lỗi ModuleNotFoundError
 - BỎ QUA: không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD

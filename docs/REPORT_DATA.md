@@ -618,6 +618,22 @@ Tác giả theo git (gộp cùng tên):
 
 Nguồn: `git shortlog -sne --all`, `git log --reverse`, `git log --merges`.
 
+## Cập nhật trạng thái và benchmark (14/12/2026)
+
+Cập nhật này bổ sung kết quả sau phần khảo sát lịch sử ở trên; các mô tả cũ về việc chưa có ảnh mẫu và chưa chạy được benchmark không còn là trạng thái mới nhất.
+
+- Workspace đang làm việc: `C:\Users\ADMIN\OneDrive\Documents\GitHub\pc-hardware-scanner`, nhánh `add-ocr-kwe-benchmark-tools`, HEAD `9524d1a`.
+- Bộ ảnh đã thu thập trong `report_tools/dataset/` được giữ nguyên nhưng không dùng để công bố metric: kiểm tra trực quan cho thấy một số ảnh lệch loại/nội dung so với manifest (ví dụ biểu đồ RTX thay ảnh nhãn GPU, bài báo thay ảnh SSD, tài liệu môi trường thay nhãn màn hình).
+- Tạo bộ benchmark tổng hợp có thể tái lập bằng `report_tools/create_synthetic_dataset.py`: 24 ảnh (4 mỗi loại CPU/GPU/RAM/SSD/MONITOR/MOUSE), ground truth đầy đủ và mã sản phẩm được kiểm tra với `kho.json`. Checker báo 24/24 ảnh đọc được, không thiếu nhãn, không ảnh lỗi và RapidOCR chạy đủ 24 ảnh.
+- RapidOCR trên bộ tổng hợp: CER trung bình **0.0443**; đọc chính xác mã **21/24 (87.50%)**; partial match ≥90% **21/24 (87.50%)**; thời gian trung bình **1.5539 giây/ảnh**.
+- Pipeline ứng dụng: **24/24 mã khớp**, 0 nhận sai, 0 bỏ sót trên bộ tổng hợp.
+- KWE F1 trung bình: spaCy rule-based **0.5347** trên văn bản chuẩn, **0.5181** trên OCR; KWE ứng dụng **0.3139** ở cả hai kịch bản; YAKE **0.0000** và **0.0278**. Đây là kết quả thực đo, không điều chỉnh nhãn để làm đẹp điểm.
+- Các metric trên chỉ mô tả nhãn tổng hợp, không đại diện cho hiệu năng với ảnh linh kiện chụp thật. Đánh giá ảnh thật vẫn cần thay/duyệt bộ ảnh không phù hợp và gán nhãn thủ công. KeyBERT, PaddleOCR, Tesseract và các dịch vụ cloud bị bỏ qua do thiếu package, cấu hình hoặc API credentials.
+- Kiểm thử hiện tại: **13/13 unittest PASS**, gồm test mới xác nhận 24 mẫu tạo ra có ảnh đọc được, mã nằm trong kho, đúng loại và được pipeline nhận diện; test `/health` trả HTTP 200.
+- Pull Request đã tồn tại: `mdtb12334/pc-hardware-scanner#3`, đang mở từ nhánh này vào `main`. Chưa có review; giao diện GitHub khả dụng trong phiên chỉ đọc nên chưa thể yêu cầu review hoặc cập nhật PR từ đây.
+
+Lệnh tái lập: `python report_tools\create_synthetic_dataset.py`, sau đó đặt `$env:REPORT_DATASET_DIR = "report_tools\dataset_verified"` trong PowerShell và chạy các script ở `report_tools/README.md`.
+
 ### Dòng thêm/xóa và 5 file thay đổi nhiều nhất
 
 Kết quả chạy `git log --no-merges --author=<tên/email> --numstat`, gộp các alias email của cùng một người:
