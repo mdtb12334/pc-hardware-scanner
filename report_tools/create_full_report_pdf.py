@@ -174,10 +174,10 @@ def main() -> None:
         body,
     ))
     content.append(Paragraph(
-        "<b>Trạng thái kiểm tra mới nhất (14/12/2026):</b> Python 3.11.9; 13/13 unit test pass; "
-        "/health trả HTTP 200. Bộ tổng hợp có 24 ảnh đã gán nhãn: RapidOCR CER trung bình 0.0443, "
-        "đọc đúng mã 21/24 (87.50%); pipeline ứng dụng khớp đúng 24/24 mã. "
-        "F1 KWE ứng dụng là 0.3139 trên bộ này. Đây là benchmark ảnh tổng hợp, chưa chứng minh "
+        "<b>Trạng thái kiểm tra mới nhất (14/12/2026):</b> Python 3.11.9; 14/14 unit test pass; "
+        "/health trả HTTP 200. Bộ tổng hợp có 24 ảnh đã gán nhãn: Tesseract CER trung bình 0.0032, "
+        "đọc đúng mã 20/24; partial match ≥90% là 23/24; pipeline ứng dụng khớp đúng 24/24 mã. "
+        "F1 KWE ứng dụng là 0.3139 trong kịch bản OCR. Đây là benchmark ảnh tổng hợp, chưa chứng minh "
         "hiệu năng trên ảnh linh kiện chụp thật.",
         body,
     ))
@@ -223,9 +223,10 @@ def main() -> None:
             ))
             continue
 
-        if line.startswith("# ") and "DỮ LIỆU" not in line:
-            continue
-        if line.startswith("## "):
+        if line.startswith("# "):
+            flush_table_rows()
+            content.append(Paragraph(escape_reportlab(line[2:].strip()), h1))
+        elif line.startswith("## "):
             flush_table_rows()
             content.append(Paragraph(escape_reportlab(line[3:].strip()), h1))
         elif line.startswith("### "):

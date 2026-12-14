@@ -9,3 +9,5 @@ numpy==2.4.6
 pillow==13.0.0
 ddgs==9.16.1
 requests==2.34.2
+pytesseract==0.3.13
+spacy==3.8.21

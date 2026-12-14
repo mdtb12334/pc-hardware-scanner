@@ -47,30 +47,315 @@
 06_mouse_02_01.png,Google Cloud Vision,BỎ QUA: thiếu GOOGLE_APPLICATION_CREDENTIALS,,,,,,,thiếu GOOGLE_APPLICATION_CREDENTIALS
 06_mouse_03_01.png,Google Cloud Vision,BỎ QUA: thiếu GOOGLE_APPLICATION_CREDENTIALS,,,,,,,thiếu GOOGLE_APPLICATION_CREDENTIALS
 06_mouse_04_01.png,Google Cloud Vision,BỎ QUA: thiếu GOOGLE_APPLICATION_CREDENTIALS,,,,,,,thiếu GOOGLE_APPLICATION_CREDENTIALS
-01_cpu_01_01.png,Tesseract,BỎ QUA: không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD,,,,,,,không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD
-01_cpu_02_01.png,Tesseract,BỎ QUA: không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD,,,,,,,không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD
-01_cpu_03_01.png,Tesseract,BỎ QUA: không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD,,,,,,,không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD
-01_cpu_04_01.png,Tesseract,BỎ QUA: không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD,,,,,,,không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD
-02_gpu_01_01.png,Tesseract,BỎ QUA: không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD,,,,,,,không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD
-02_gpu_02_01.png,Tesseract,BỎ QUA: không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD,,,,,,,không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD
-02_gpu_03_01.png,Tesseract,BỎ QUA: không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD,,,,,,,không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD
-02_gpu_04_01.png,Tesseract,BỎ QUA: không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD,,,,,,,không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD
-03_ram_01_01.png,Tesseract,BỎ QUA: không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD,,,,,,,không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD
-03_ram_02_01.png,Tesseract,BỎ QUA: không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD,,,,,,,không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD
-03_ram_03_01.png,Tesseract,BỎ QUA: không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD,,,,,,,không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD
-03_ram_04_01.png,Tesseract,BỎ QUA: không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD,,,,,,,không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD
-04_ssd_01_01.png,Tesseract,BỎ QUA: không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD,,,,,,,không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD
-04_ssd_02_01.png,Tesseract,BỎ QUA: không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD,,,,,,,không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD
-04_ssd_03_01.png,Tesseract,BỎ QUA: không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD,,,,,,,không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD
-04_ssd_04_01.png,Tesseract,BỎ QUA: không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD,,,,,,,không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD
-05_monitor_01_01.png,Tesseract,BỎ QUA: không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD,,,,,,,không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD
-05_monitor_02_01.png,Tesseract,BỎ QUA: không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD,,,,,,,không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD
-05_monitor_03_01.png,Tesseract,BỎ QUA: không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD,,,,,,,không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD
-05_monitor_04_01.png,Tesseract,BỎ QUA: không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD,,,,,,,không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD
-06_mouse_01_01.png,Tesseract,BỎ QUA: không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD,,,,,,,không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD
-06_mouse_02_01.png,Tesseract,BỎ QUA: không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD,,,,,,,không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD
-06_mouse_03_01.png,Tesseract,BỎ QUA: không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD,,,,,,,không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD
-06_mouse_04_01.png,Tesseract,BỎ QUA: không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD,,,,,,,không tìm thấy tesseract.exe; cài Tesseract OCR cho Windows rồi thêm vào PATH hoặc đặt TESSERACT_CMD
+01_cpu_01_01.png,Tesseract,OK,"CPU | PC HARDWARE
+
+INTEL
+
+CORE 1I5-12400F
+
+P/N: I5-12400F
+
+LGA1700 65W
+
+SYNTHETIC OCR BENCHMARK SAMPLE
+
+",output\ocr_raw\Tesseract\01_cpu_01_01.txt,0.010416666666666666,1,1,0.358497,
+01_cpu_02_01.png,Tesseract,OK,"CPU | PC HARDWARE
+
+INTEL
+
+CORE 1I5-13400F
+
+P/N: I5-13400F
+
+LGA1700 65W
+
+SYNTHETIC OCR BENCHMARK SAMPLE
+
+",output\ocr_raw\Tesseract\01_cpu_02_01.txt,0.010416666666666666,1,1,0.329356,
+01_cpu_03_01.png,Tesseract,OK,"CPU | PC HARDWARE
+
+AMD
+
+RYZEN 5 5600
+
+P/N: 100-000000927
+
+SOCKET AM4 6 CORE
+
+SYNTHETIC OCR BENCHMARK SAMPLE
+
+",output\ocr_raw\Tesseract\01_cpu_03_01.txt,0.0,1,1,0.376517,
+01_cpu_04_01.png,Tesseract,OK,"CPU | PC HARDWARE
+
+INTEL
+
+CORE I7-12700K
+
+P/N: I17-12700K
+
+LGA1700 125W
+
+SYNTHETIC OCR BENCHMARK SAMPLE
+
+",output\ocr_raw\Tesseract\01_cpu_04_01.txt,0.010309278350515464,1,1,0.316434,
+02_gpu_01_01.png,Tesseract,OK,"GPU | PC HARDWARE
+
+ASUS
+
+PHOENIX GEFORCE GTX 1650 OC
+
+P/N: PH-GTX1650-O04GD6-P
+
+4GB GDDR6
+
+SYNTHETIC OCR BENCHMARK SAMPLE
+
+",output\ocr_raw\Tesseract\02_gpu_01_01.txt,0.008695652173913044,0,1,0.364668,
+02_gpu_02_01.png,Tesseract,OK,"GPU | PC HARDWARE
+
+ASUS
+
+DUAL GEFORCE RTX 3060 V2 OC
+
+P/N: DUAL-RTX3060-012G-V2
+
+12GB GDDR6
+
+SYNTHETIC OCR BENCHMARK SAMPLE
+
+",output\ocr_raw\Tesseract\02_gpu_02_01.txt,0.00847457627118644,0,1,0.371823,
+02_gpu_03_01.png,Tesseract,OK,"GPU | PC HARDWARE
+
+GIGABYTE
+
+GEFORCE RTX 4060 EAGLE OC
+
+P/N: GV-N4060EAGLE OC-8GD
+
+8GB GDDR6
+
+SYNTHETIC OCR BENCHMARK SAMPLE
+
+",output\ocr_raw\Tesseract\02_gpu_03_01.txt,0.0,1,1,0.335159,
+02_gpu_04_01.png,Tesseract,OK,"GPU | PC HARDWARE
+
+ASROCK
+
+RADEON RX 6600 CHALLENGER D
+
+P/N: RX6600 CLD 8G
+
+8GB GDDR6
+
+SYNTHETIC OCR BENCHMARK SAMPLE
+
+",output\ocr_raw\Tesseract\02_gpu_04_01.txt,0.0,1,1,0.370567,
+03_ram_01_01.png,Tesseract,OK,"RAM | PC HARDWARE
+
+SAMSUNG
+
+8GB DDR4 3200MHZ
+
+P/N: M471A1K43DB1-CWE
+
+LAPTOP MEMORY
+
+SYNTHETIC OCR BENCHMARK SAMPLE
+
+",output\ocr_raw\Tesseract\03_ram_01_01.txt,0.0,1,1,0.399230,
+03_ram_02_01.png,Tesseract,OK,"RAM | PC HARDWARE
+
+KINGSTON
+
+FURY BEAST 8GB DDR4
+
+P/N: KF432C16BB/8
+
+3200MT/S
+
+SYNTHETIC OCR BENCHMARK SAMPLE
+
+",output\ocr_raw\Tesseract\03_ram_02_01.txt,0.0,1,1,0.352357,
+03_ram_03_01.png,Tesseract,OK,"RAM | PC HARDWARE
+
+CORSAIR
+
+VENGEANCE LPX 16GB DDR4
+
+P/N: CMK16GX4M2B3200C16
+
+3200MHZ
+
+SYNTHETIC OCR BENCHMARK SAMPLE
+
+",output\ocr_raw\Tesseract\03_ram_03_01.txt,0.0,1,1,0.350343,
+03_ram_04_01.png,Tesseract,OK,"RAM | PC HARDWARE
+
+SK HYNIX
+
+8GB DDR4 3200MHZ
+
+P/N: HMA81GS6DJR8N-XN
+
+LAPTOP MEMORY
+
+SYNTHETIC OCR BENCHMARK SAMPLE
+
+",output\ocr_raw\Tesseract\03_ram_04_01.txt,0.0,1,1,0.399411,
+04_ssd_01_01.png,Tesseract,OK,"SSD | PC HARDWARE
+
+SAMSUNG
+
+980 PRO 1TB NVME
+
+P/N: MZ-V8P1T0O
+
+PCIE 4.0
+
+SYNTHETIC OCR BENCHMARK SAMPLE
+
+",output\ocr_raw\Tesseract\04_ssd_01_01.txt,0.010309278350515464,1,1,0.359081,
+04_ssd_02_01.png,Tesseract,OK,"SSD | PC HARDWARE
+
+KINGSTON
+
+NV2 500GB NVME
+
+P/N: SNV2S/S00G
+
+PCIE 4.0
+
+SYNTHETIC OCR BENCHMARK SAMPLE
+
+",output\ocr_raw\Tesseract\04_ssd_02_01.txt,0.010309278350515464,0,0,0.392633,
+04_ssd_03_01.png,Tesseract,OK,"SSD | PC HARDWARE
+
+WD
+
+BLUE SN570 500GB NVME
+
+P/N: WDSS00G3B0C
+M.2 SOLID STATE DRIVE
+
+SYNTHETIC OCR BENCHMARK SAMPLE
+
+",output\ocr_raw\Tesseract\04_ssd_03_01.txt,0.008928571428571428,0,1,0.400239,
+04_ssd_04_01.png,Tesseract,OK,"SSD | PC HARDWARE
+
+PNY
+
+XLR8 CS3140 1TB NVME
+
+P/N: M280CS3140-1TB-RB
+
+PCIE GEN4 X4
+
+SYNTHETIC OCR BENCHMARK SAMPLE
+
+",output\ocr_raw\Tesseract\04_ssd_04_01.txt,0.0,1,1,0.383276,
+05_monitor_01_01.png,Tesseract,OK,"MONITOR | PC HARDWARE
+
+ASUS
+
+TUF GAMING VG249Q3A
+
+P/N: VG249Q3A
+
+24 INCH FHD 180HZ
+
+SYNTHETIC OCR BENCHMARK SAMPLE
+
+",output\ocr_raw\Tesseract\05_monitor_01_01.txt,0.0,1,1,0.440914,
+05_monitor_02_01.png,Tesseract,OK,"MONITOR | PC HARDWARE
+
+LG
+
+ULTRAGEAR 24GN65R-B
+
+P/N: 24GN65R-B
+
+24 INCH FHD 144HZ
+
+SYNTHETIC OCR BENCHMARK SAMPLE
+
+",output\ocr_raw\Tesseract\05_monitor_02_01.txt,0.0,1,1,0.436298,
+05_monitor_03_01.png,Tesseract,OK,"MONITOR | PC HARDWARE
+
+DELL
+
+ULTRASHARP U2723QE
+
+P/N: U2723QE
+
+27 INCH 4K IPS
+
+SYNTHETIC OCR BENCHMARK SAMPLE
+
+",output\ocr_raw\Tesseract\05_monitor_03_01.txt,0.0,1,1,0.407798,
+05_monitor_04_01.png,Tesseract,OK,"MONITOR | PC HARDWARE
+
+GIGABYTE
+
+GAMING MONITOR G24F 2
+
+P/N: G24F 2
+
+24 INCH FHD 165HZ
+
+SYNTHETIC OCR BENCHMARK SAMPLE
+
+",output\ocr_raw\Tesseract\05_monitor_04_01.txt,0.0,1,1,0.372978,
+06_mouse_01_01.png,Tesseract,OK,"MOUSE | PC HARDWARE
+
+LOGITECH
+
+G102 LIGHTSYNC RGB
+
+P/N: 910-005823
+
+WIRED GAMING MOUSE
+
+SYNTHETIC OCR BENCHMARK SAMPLE
+
+",output\ocr_raw\Tesseract\06_mouse_01_01.txt,0.0,1,1,0.372745,
+06_mouse_02_01.png,Tesseract,OK,"MOUSE | PC HARDWARE
+
+LOGITECH
+
+G304 LIGHTSPEED
+
+P/N: 910-005284
+WIRELESS GAMING MOUSE
+
+SYNTHETIC OCR BENCHMARK SAMPLE
+
+",output\ocr_raw\Tesseract\06_mouse_02_01.txt,0.0,1,1,0.412341,
+06_mouse_03_01.png,Tesseract,OK,"MOUSE | PC HARDWARE
+
+LOGITECH
+
+G PRO X SUPERLIGHT
+
+P/N: 910-005882
+WIRELESS GAMING MOUSE
+
+SYNTHETIC OCR BENCHMARK SAMPLE
+
+",output\ocr_raw\Tesseract\06_mouse_03_01.txt,0.0,1,1,0.429943,
+06_mouse_04_01.png,Tesseract,OK,"MOUSE | PC HARDWARE
+
+RAZER
+
+DEATHADDER ESSENTIAL
+
+P/N: RZ01-03850100-R3M1
+
+WIRED GAMING MOUSE
+
+SYNTHETIC OCR BENCHMARK SAMPLE
+
+",output\ocr_raw\Tesseract\06_mouse_04_01.txt,0.0,1,1,0.440891,
 01_cpu_01_01.png,PaddleOCR,BỎ QUA: cài paddleocr và paddlepaddle phù hợp Windows; lỗi ModuleNotFoundError,,,,,,,cài paddleocr và paddlepaddle phù hợp Windows; lỗi ModuleNotFoundError
 01_cpu_02_01.png,PaddleOCR,BỎ QUA: cài paddleocr và paddlepaddle phù hợp Windows; lỗi ModuleNotFoundError,,,,,,,cài paddleocr và paddlepaddle phù hợp Windows; lỗi ModuleNotFoundError
 01_cpu_03_01.png,PaddleOCR,BỎ QUA: cài paddleocr và paddlepaddle phù hợp Windows; lỗi ModuleNotFoundError,,,,,,,cài paddleocr và paddlepaddle phù hợp Windows; lỗi ModuleNotFoundError
@@ -95,171 +380,147 @@
 06_mouse_02_01.png,PaddleOCR,BỎ QUA: cài paddleocr và paddlepaddle phù hợp Windows; lỗi ModuleNotFoundError,,,,,,,cài paddleocr và paddlepaddle phù hợp Windows; lỗi ModuleNotFoundError
 06_mouse_03_01.png,PaddleOCR,BỎ QUA: cài paddleocr và paddlepaddle phù hợp Windows; lỗi ModuleNotFoundError,,,,,,,cài paddleocr và paddlepaddle phù hợp Windows; lỗi ModuleNotFoundError
 06_mouse_04_01.png,PaddleOCR,BỎ QUA: cài paddleocr và paddlepaddle phù hợp Windows; lỗi ModuleNotFoundError,,,,,,,cài paddleocr và paddlepaddle phù hợp Windows; lỗi ModuleNotFoundError
-01_cpu_01_01.png,Amazon Textract,"BỎ QUA: thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION",,,,,,,"thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION"
-01_cpu_02_01.png,Amazon Textract,"BỎ QUA: thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION",,,,,,,"thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION"
-01_cpu_03_01.png,Amazon Textract,"BỎ QUA: thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION",,,,,,,"thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION"
-01_cpu_04_01.png,Amazon Textract,"BỎ QUA: thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION",,,,,,,"thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION"
-02_gpu_01_01.png,Amazon Textract,"BỎ QUA: thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION",,,,,,,"thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION"
-02_gpu_02_01.png,Amazon Textract,"BỎ QUA: thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION",,,,,,,"thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION"
-02_gpu_03_01.png,Amazon Textract,"BỎ QUA: thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION",,,,,,,"thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION"
-02_gpu_04_01.png,Amazon Textract,"BỎ QUA: thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION",,,,,,,"thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION"
-03_ram_01_01.png,Amazon Textract,"BỎ QUA: thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION",,,,,,,"thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION"
-03_ram_02_01.png,Amazon Textract,"BỎ QUA: thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION",,,,,,,"thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION"
-03_ram_03_01.png,Amazon Textract,"BỎ QUA: thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION",,,,,,,"thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION"
-03_ram_04_01.png,Amazon Textract,"BỎ QUA: thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION",,,,,,,"thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION"
-04_ssd_01_01.png,Amazon Textract,"BỎ QUA: thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION",,,,,,,"thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION"
-04_ssd_02_01.png,Amazon Textract,"BỎ QUA: thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION",,,,,,,"thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION"
-04_ssd_03_01.png,Amazon Textract,"BỎ QUA: thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION",,,,,,,"thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION"
-04_ssd_04_01.png,Amazon Textract,"BỎ QUA: thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION",,,,,,,"thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION"
-05_monitor_01_01.png,Amazon Textract,"BỎ QUA: thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION",,,,,,,"thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION"
-05_monitor_02_01.png,Amazon Textract,"BỎ QUA: thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION",,,,,,,"thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION"
-05_monitor_03_01.png,Amazon Textract,"BỎ QUA: thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION",,,,,,,"thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION"
-05_monitor_04_01.png,Amazon Textract,"BỎ QUA: thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION",,,,,,,"thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION"
-06_mouse_01_01.png,Amazon Textract,"BỎ QUA: thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION",,,,,,,"thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION"
-06_mouse_02_01.png,Amazon Textract,"BỎ QUA: thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION",,,,,,,"thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION"
-06_mouse_03_01.png,Amazon Textract,"BỎ QUA: thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION",,,,,,,"thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION"
-06_mouse_04_01.png,Amazon Textract,"BỎ QUA: thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION",,,,,,,"thiếu một trong các biến AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION"
 01_cpu_01_01.png,RapidOCR (ứng dụng),OK,"CPU I PC HARDWARE
 INTEL
 CORE 15-12400F
 P/N: 15-12400F
 LGA1700 65W
-SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\01_cpu_01_01.txt,0.0625,0,0,1.086857,
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\01_cpu_01_01.txt,0.0625,0,0,1.010492,
 01_cpu_02_01.png,RapidOCR (ứng dụng),OK,"CPU I PC HARDWARE
 INTEL
 CORE 15-13400F
 P/N: 15-13400F
 LGA1700 65W
-SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\01_cpu_02_01.txt,0.0625,0,0,1.716639,
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\01_cpu_02_01.txt,0.0625,0,0,1.627962,
 01_cpu_03_01.png,RapidOCR (ứng dụng),OK,"CPU I PC HARDWARE
 AMD
 RYZEN 5 5600
 P/N: 100-000000927
 SOCKETAM46CORE
-SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\01_cpu_03_01.txt,0.06862745098039216,1,1,1.294914,
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\01_cpu_03_01.txt,0.06862745098039216,1,1,1.480256,
 01_cpu_04_01.png,RapidOCR (ứng dụng),OK,"CPU I PC HARDWARE
 INTEL
 CORE 17-12700K
 P/N: 17-12700K
 LGA1700 125W
-SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\01_cpu_04_01.txt,0.061855670103092786,0,0,1.314841,
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\01_cpu_04_01.txt,0.061855670103092786,0,0,1.518748,
 02_gpu_01_01.png,RapidOCR (ứng dụng),OK,"GPU I PC HARDWARE
 ASUS
 PHOENIX GEFORCE GTX 1650 OC
 P/N: PH-GTX1650-O4GD6-P
 4GB GDDR6
-SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\02_gpu_01_01.txt,0.034782608695652174,1,1,1.798496,
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\02_gpu_01_01.txt,0.034782608695652174,1,1,1.788488,
 02_gpu_02_01.png,RapidOCR (ứng dụng),OK,"GPU I PC HARDWARE
 ASUS
 DUAL GEFORCE RTX 3060 V2 OC
 P/N: DUAL-RTX3060-O12G-V2
 12GB GDDR6
-SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\02_gpu_02_01.txt,0.03389830508474576,1,1,1.512587,
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\02_gpu_02_01.txt,0.03389830508474576,1,1,1.842049,
 02_gpu_03_01.png,RapidOCR (ứng dụng),OK,"GPU I PC HARDWARE
 GIGABYTE
 GEFORCE RTX 4060 EAGLE OC
 P/N: GV-N4060EAGLE OC-8GD
 8GB GDDR6
-SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\02_gpu_03_01.txt,0.03361344537815126,1,1,1.320034,
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\02_gpu_03_01.txt,0.03361344537815126,1,1,1.541618,
 02_gpu_04_01.png,RapidOCR (ứng dụng),OK,"GPU I PC HARDWARE
 ASROCK
 RADEON RX 6600 CHALLENGER D
 P/N: RX6600 CLD 8G
 8GB GDDR6
-SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\02_gpu_04_01.txt,0.03571428571428571,1,1,1.485348,
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\02_gpu_04_01.txt,0.03571428571428571,1,1,1.400793,
 03_ram_01_01.png,RapidOCR (ứng dụng),OK,"RAM I PC HARDWARE
 SAMSUNG
 8GB DDR4 3200MHZ
 P/N: M471A1K43DB1-CWE
 LAPTOP MEMORY
-SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\03_ram_01_01.txt,0.03669724770642202,1,1,2.208678,
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\03_ram_01_01.txt,0.03669724770642202,1,1,1.663959,
 03_ram_02_01.png,RapidOCR (ứng dụng),OK,"RAM I PC HARDWARE
 KINGSTON
 FURY BEAST 8GB DDR4
 P/N: KF432C16BB/8
 3200MT/S
-SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\03_ram_02_01.txt,0.038461538461538464,1,1,1.922793,
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\03_ram_02_01.txt,0.038461538461538464,1,1,1.576417,
 03_ram_03_01.png,RapidOCR (ứng dụng),OK,"RAM I PC HARDWARE
 CORSAIR
 VENGEANCE LPX 16GB DDR4
 P/N: CMK16GX4M2B3200C16
 3200MHZ
-SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\03_ram_03_01.txt,0.03571428571428571,1,1,1.682316,
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\03_ram_03_01.txt,0.03571428571428571,1,1,1.685263,
 03_ram_04_01.png,RapidOCR (ứng dụng),OK,"RAM I PC HARDWARE
 SK HYNIX
 8GB DDR4 3200MHZ
 P/N: HMA81GS6DJR8N-XN
 LAPTOP MEMORY
-SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\03_ram_04_01.txt,0.03636363636363636,1,1,1.955609,
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\03_ram_04_01.txt,0.03636363636363636,1,1,1.536538,
 04_ssd_01_01.png,RapidOCR (ứng dụng),OK,"SSD I PC HARDWARE
 SAMSUNG
 980 PRO 1TB NVME
 P/N: MZ-V8P1T0
 PCIE 4.0
-SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\04_ssd_01_01.txt,0.041237113402061855,1,1,1.255015,
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\04_ssd_01_01.txt,0.041237113402061855,1,1,1.198371,
 04_ssd_02_01.png,RapidOCR (ứng dụng),OK,"SSD I PC HARDWARE
 KINGSTON
 NV2 500GB NVME
 P/N: SNV2S/500G
 PCIE 4.0
-SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\04_ssd_02_01.txt,0.041237113402061855,1,1,1.158293,
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\04_ssd_02_01.txt,0.041237113402061855,1,1,1.133672,
 04_ssd_03_01.png,RapidOCR (ứng dụng),OK,"SSD I PC HARDWARE
 WD
 BLUE SN570 500GB NVME
 P/N:WDS500G3B0C
 M.2 SOLID STATE DRIVE
-SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\04_ssd_03_01.txt,0.044642857142857144,1,1,1.788925,
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\04_ssd_03_01.txt,0.044642857142857144,1,1,1.338797,
 04_ssd_04_01.png,RapidOCR (ứng dụng),OK,"SSD I PC HARDWARE
 PNY
 XLR8 CS3140 1TB NVME
 P/N: M280CS3140-1TB-RB
 PCIE GEN4 X4
-SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\04_ssd_04_01.txt,0.03669724770642202,1,1,1.550776,
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\04_ssd_04_01.txt,0.03669724770642202,1,1,1.355149,
 05_monitor_01_01.png,RapidOCR (ứng dụng),OK,"MONITOR I PC HARDWARE
 ASUS
 TUFGAMINGVG249Q3A
 P/N:VG249Q3A
 24 INCH FHD 180HZ
-SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\05_monitor_01_01.txt,0.06422018348623854,1,1,1.506547,
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\05_monitor_01_01.txt,0.06422018348623854,1,1,1.038094,
 05_monitor_02_01.png,RapidOCR (ứng dụng),OK,"MONITOR I PC HARDWARE
 LG
 ULTRAGEAR 24GN65R-B
 P/N: 24GN65R-B
 24 INCH FHD 144HZ
-SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\05_monitor_02_01.txt,0.037037037037037035,1,1,1.378417,
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\05_monitor_02_01.txt,0.037037037037037035,1,1,1.251453,
 05_monitor_03_01.png,RapidOCR (ứng dụng),OK,"MONITOR I PC HARDWARE
 DELL
 ULTRASHARP U2723QE
 P/N: U2723QE
 27 INCH 4K IPS
-SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\05_monitor_03_01.txt,0.038461538461538464,1,1,1.266730,
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\05_monitor_03_01.txt,0.038461538461538464,1,1,1.168267,
 05_monitor_04_01.png,RapidOCR (ứng dụng),OK,"MONITOR I PC HARDWARE
 GIGABYTE
 GAMING MONITOR G24F 2
 P/N: G24F 2
 24 INCH FHD 165HZ
-SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\05_monitor_04_01.txt,0.035398230088495575,1,1,1.190168,
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\05_monitor_04_01.txt,0.035398230088495575,1,1,1.158413,
 06_mouse_01_01.png,RapidOCR (ứng dụng),OK,"MOUSE I PC HARDWARE
 LOGITECH
 G102LIGHTSYNCRGB
 P/N: 910-005823
 WIRED GAMING MOUSE
-SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\06_mouse_01_01.txt,0.05309734513274336,1,1,1.339225,
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\06_mouse_01_01.txt,0.05309734513274336,1,1,1.251385,
 06_mouse_02_01.png,RapidOCR (ứng dụng),OK,"MOUSE I PC HARDWARE
 LOGITECH
 G304 LIGHTSPEED
 P/N: 910-005284
 WIRELESSGAMINGMOUSE
-SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\06_mouse_02_01.txt,0.05309734513274336,1,1,1.891464,
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\06_mouse_02_01.txt,0.05309734513274336,1,1,1.205833,
 06_mouse_03_01.png,RapidOCR (ứng dụng),OK,"MOUSE I PC HARDWARE
 LOGITECH
 G PRO X SUPERLIGHT
 P/N: 910-005882
 WIRELESS GAMING MOUSE
-SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\06_mouse_03_01.txt,0.034482758620689655,1,1,1.785241,
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\06_mouse_03_01.txt,0.034482758620689655,1,1,1.098434,
 06_mouse_04_01.png,RapidOCR (ứng dụng),OK,"MOUSE I PC HARDWARE
 RAZER
 DEATHADDERESSENTIAL
 P/N: RZ01-03850100-R3M1
 WIRED GAMING MOUSE
-SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\06_mouse_04_01.txt,0.041666666666666664,1,1,1.884722,
+SYNTHETICOCRBENCHMARKSAMPLE",output\ocr_raw\RapidOCR___ng_d_ng_\06_mouse_04_01.txt,0.041666666666666664,1,1,1.279198,

@@ -25,7 +25,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 SCENARIOS = ("Văn bản chuẩn", "OCR RapidOCR")
-TOOL_NAMES = ("KeyBERT", "spaCy rule-based", "YAKE", "LlamaIndex", "KWE ứng dụng")
+TOOL_NAMES = ("KeyBERT", "spaCy rule-based (ứng dụng)", "YAKE", "LlamaIndex", "KWE ứng dụng")
 BRANDS = (
     "ASUS", "MSI", "GIGABYTE", "ASROCK", "INTEL", "AMD", "NVIDIA", "SAMSUNG",
     "KINGSTON", "CORSAIR", "CRUCIAL", "WD", "WESTERN DIGITAL", "KIOXIA",
@@ -88,12 +88,14 @@ def configure_tools() -> dict[str, tuple[Callable[[str], list[str]] | None, str]
         )
 
     try:
-        import spacy
+        from loc_ma import rut_trich_keywords_kwe
 
-        nlp = spacy.blank("en")
-        tools["spaCy rule-based"] = (lambda text: rule_keywords(text, nlp), "")
+        tools["spaCy rule-based (ứng dụng)"] = (
+            lambda text: rut_trich_keywords_kwe(text, top_k=3),
+            "",
+        )
     except Exception as exc:
-        tools["spaCy rule-based"] = (None, f"cài spacy; lỗi {class_only_error(exc)}")
+        tools["spaCy rule-based (ứng dụng)"] = (None, f"không nạp được rule KWE ứng dụng; lỗi {class_only_error(exc)}")
 
     try:
         import yake

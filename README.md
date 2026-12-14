@@ -23,6 +23,11 @@
    ```
 4. Mở trình duyệt tại `http://localhost:8000` (hoặc dùng tunnel HTTPS nếu test camera trên điện thoại).
 
+### OCR phụ thuộc hệ thống
+- Ứng dụng ưu tiên Tesseract nếu tìm thấy executable; nếu không tìm thấy sẽ fallback sang RapidOCR.
+- Windows: cài `UB-Mannheim.TesseractOCR` hoặc đặt `TESSERACT_CMD` trỏ tới `tesseract.exe`.
+- Không có Tesseract vẫn chạy bằng RapidOCR cục bộ.
+
 ## Chạy Kiểm thử Tự động
 
 ```bash

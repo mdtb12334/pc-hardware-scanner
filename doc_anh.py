@@ -1,5 +1,6 @@
 import io
 import os
+import shutil
 import threading
 from typing import Any
 import cv2
@@ -167,15 +168,30 @@ def doc_chu(anh: bytes | str) -> str:
     else:
         raise TypeError("Đầu vào của doc_chu() phải là bytes hoặc đường dẫn str.")
 
-    engine = _lay_ocr_engine()
-    if engine is None:
-        raise EnvironmentError(
-            "Chưa khởi tạo được RapidOCR. Hãy chạy: pip install -r requirements.txt (Python 3.10-3.12)."
-        )
-
     anh_sach = _tien_xu_ly_anh(_ghep_nen_neu_trong_suot(image_bytes))
     if anh_sach is None:
         return ""
+
+    tesseract_cmd = os.environ.get("TESSERACT_CMD", "").strip()
+    if not tesseract_cmd:
+        tesseract_cmd = shutil.which("tesseract")
+    if tesseract_cmd and os.path.isfile(tesseract_cmd):
+        try:
+            import pytesseract
+
+            pytesseract.pytesseract.tesseract_cmd = tesseract_cmd
+            text = pytesseract.image_to_string(anh_sach, lang="eng")
+            normalized = "\n".join(line.strip() for line in text.splitlines() if line.strip())
+            if normalized:
+                return normalized
+        except Exception as exc:
+            print(f"[CẢNH BÁO] Tesseract lỗi, fallback RapidOCR: {type(exc).__name__}", flush=True)
+
+    engine = _lay_ocr_engine()
+    if engine is None:
+        raise EnvironmentError(
+            "Chưa khởi tạo được OCR. Cài RapidOCR hoặc Tesseract theo requirements/README."
+        )
 
     result, _ = engine(anh_sach)
     if not result:
