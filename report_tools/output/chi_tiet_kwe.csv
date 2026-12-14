@@ -1,0 +1,289 @@
+﻿ten_anh,cong_cu,kich_ban,trang_thai,tu_khoa_du_doan,tu_khoa_chuan,precision,recall,f1,nhieu,thoi_gian_giay,loi
+01_cpu_01_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+01_cpu_02_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+01_cpu_03_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+01_cpu_04_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+02_gpu_01_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+02_gpu_02_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+02_gpu_03_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+02_gpu_04_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+03_ram_01_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+03_ram_02_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+03_ram_03_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+03_ram_04_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+04_ssd_01_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+04_ssd_02_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+04_ssd_03_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+04_ssd_04_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+05_monitor_01_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+05_monitor_02_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+05_monitor_03_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+05_monitor_04_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+06_mouse_01_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+06_mouse_02_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+06_mouse_03_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+06_mouse_04_01.png,KeyBERT,Văn bản chuẩn,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+01_cpu_01_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+01_cpu_02_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+01_cpu_03_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+01_cpu_04_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+02_gpu_01_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+02_gpu_02_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+02_gpu_03_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+02_gpu_04_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+03_ram_01_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+03_ram_02_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+03_ram_03_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+03_ram_04_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+04_ssd_01_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+04_ssd_02_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+04_ssd_03_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+04_ssd_04_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+05_monitor_01_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+05_monitor_02_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+05_monitor_03_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+05_monitor_04_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+06_mouse_01_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+06_mouse_02_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+06_mouse_03_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+06_mouse_04_01.png,KeyBERT,OCR RapidOCR,BỎ QUA: cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError,,,,,,,,cài keybert (model embedding có thể cần tải thêm); lỗi ModuleNotFoundError
+01_cpu_01_01.png,spaCy rule-based,Văn bản chuẩn,OK,,,,,,,0.001638,
+01_cpu_02_01.png,spaCy rule-based,Văn bản chuẩn,OK,,,,,,,0.000090,
+01_cpu_03_01.png,spaCy rule-based,Văn bản chuẩn,OK,,,,,,,0.000051,
+01_cpu_04_01.png,spaCy rule-based,Văn bản chuẩn,OK,,,,,,,0.000047,
+02_gpu_01_01.png,spaCy rule-based,Văn bản chuẩn,OK,,,,,,,0.000044,
+02_gpu_02_01.png,spaCy rule-based,Văn bản chuẩn,OK,,,,,,,0.000052,
+02_gpu_03_01.png,spaCy rule-based,Văn bản chuẩn,OK,,,,,,,0.000045,
+02_gpu_04_01.png,spaCy rule-based,Văn bản chuẩn,OK,,,,,,,0.000050,
+03_ram_01_01.png,spaCy rule-based,Văn bản chuẩn,OK,,,,,,,0.000044,
+03_ram_02_01.png,spaCy rule-based,Văn bản chuẩn,OK,,,,,,,0.000041,
+03_ram_03_01.png,spaCy rule-based,Văn bản chuẩn,OK,,,,,,,0.000040,
+03_ram_04_01.png,spaCy rule-based,Văn bản chuẩn,OK,,,,,,,0.000040,
+04_ssd_01_01.png,spaCy rule-based,Văn bản chuẩn,OK,,,,,,,0.000040,
+04_ssd_02_01.png,spaCy rule-based,Văn bản chuẩn,OK,,,,,,,0.000039,
+04_ssd_03_01.png,spaCy rule-based,Văn bản chuẩn,OK,,,,,,,0.000039,
+04_ssd_04_01.png,spaCy rule-based,Văn bản chuẩn,OK,,,,,,,0.000040,
+05_monitor_01_01.png,spaCy rule-based,Văn bản chuẩn,OK,,,,,,,0.000040,
+05_monitor_02_01.png,spaCy rule-based,Văn bản chuẩn,OK,,,,,,,0.000040,
+05_monitor_03_01.png,spaCy rule-based,Văn bản chuẩn,OK,,,,,,,0.000040,
+05_monitor_04_01.png,spaCy rule-based,Văn bản chuẩn,OK,,,,,,,0.000040,
+06_mouse_01_01.png,spaCy rule-based,Văn bản chuẩn,OK,,,,,,,0.000040,
+06_mouse_02_01.png,spaCy rule-based,Văn bản chuẩn,OK,,,,,,,0.000039,
+06_mouse_03_01.png,spaCy rule-based,Văn bản chuẩn,OK,,,,,,,0.000039,
+06_mouse_04_01.png,spaCy rule-based,Văn bản chuẩn,OK,,,,,,,0.000040,
+01_cpu_01_01.png,spaCy rule-based,OCR RapidOCR,OK,I5-13600K,,,,,,0.000456,
+01_cpu_02_01.png,spaCy rule-based,OCR RapidOCR,OK,,,,,,,0.000089,
+01_cpu_03_01.png,spaCy rule-based,OCR RapidOCR,OK,INTEL,,,,,,0.000134,
+01_cpu_04_01.png,spaCy rule-based,OCR RapidOCR,OK,,,,,,,0.000048,
+02_gpu_01_01.png,spaCy rule-based,OCR RapidOCR,OK,CORES/USD;224 GB;360 GB,,,,,,0.003228,
+02_gpu_02_01.png,spaCy rule-based,OCR RapidOCR,OK,ASUS,,,,,,0.000103,
+02_gpu_03_01.png,spaCy rule-based,OCR RapidOCR,OK,100200;100200300,,,,,,0.006364,
+02_gpu_04_01.png,spaCy rule-based,OCR RapidOCR,OK,,,,,,,0.000048,
+03_ram_01_01.png,spaCy rule-based,OCR RapidOCR,OK,,,,,,,0.000081,
+03_ram_02_01.png,spaCy rule-based,OCR RapidOCR,OK,,,,,,,0.000136,
+03_ram_03_01.png,spaCy rule-based,OCR RapidOCR,OK,86A128FR25-AUGUST2021,,,,,,0.000363,
+03_ram_04_01.png,spaCy rule-based,OCR RapidOCR,OK,,,,,,,0.000051,
+04_ssd_01_01.png,spaCy rule-based,OCR RapidOCR,OK,SAMSUNG,,,,,,0.000811,
+04_ssd_02_01.png,spaCy rule-based,OCR RapidOCR,OK,PATEL-SCHNEIDER;WIKIDATALARECOMMUNITY-BUILKNOWLEDEGRAPHWITHWIDEUSAGEOFTHENGINESBENCHMARKEDBLAZERAPH;ISAGENERAL-PURPOSE,,,,,,0.010926,
+04_ssd_03_01.png,spaCy rule-based,OCR RapidOCR,OK,,,,,,,0.000179,
+04_ssd_04_01.png,spaCy rule-based,OCR RapidOCR,OK,,,,,,,0.000249,
+05_monitor_01_01.png,spaCy rule-based,OCR RapidOCR,OK,88045873,,,,,,0.002173,
+05_monitor_02_01.png,spaCy rule-based,OCR RapidOCR,OK,,,,,,,0.000261,
+05_monitor_03_01.png,spaCy rule-based,OCR RapidOCR,OK,,,,,,,0.000057,
+05_monitor_04_01.png,spaCy rule-based,OCR RapidOCR,OK,,,,,,,0.000413,
+06_mouse_01_01.png,spaCy rule-based,OCR RapidOCR,OK,,,,,,,0.000545,
+06_mouse_02_01.png,spaCy rule-based,OCR RapidOCR,OK,,,,,,,0.000184,
+06_mouse_03_01.png,spaCy rule-based,OCR RapidOCR,OK,1255001000,,,,,,0.001672,
+06_mouse_04_01.png,spaCy rule-based,OCR RapidOCR,OK,,,,,,,0.000046,
+01_cpu_01_01.png,YAKE,Văn bản chuẩn,OK,,,,,,,0.000021,
+01_cpu_02_01.png,YAKE,Văn bản chuẩn,OK,,,,,,,0.000001,
+01_cpu_03_01.png,YAKE,Văn bản chuẩn,OK,,,,,,,0.000001,
+01_cpu_04_01.png,YAKE,Văn bản chuẩn,OK,,,,,,,0.000001,
+02_gpu_01_01.png,YAKE,Văn bản chuẩn,OK,,,,,,,0.000001,
+02_gpu_02_01.png,YAKE,Văn bản chuẩn,OK,,,,,,,0.000001,
+02_gpu_03_01.png,YAKE,Văn bản chuẩn,OK,,,,,,,0.000001,
+02_gpu_04_01.png,YAKE,Văn bản chuẩn,OK,,,,,,,0.000003,
+03_ram_01_01.png,YAKE,Văn bản chuẩn,OK,,,,,,,0.000001,
+03_ram_02_01.png,YAKE,Văn bản chuẩn,OK,,,,,,,0.000001,
+03_ram_03_01.png,YAKE,Văn bản chuẩn,OK,,,,,,,0.000001,
+03_ram_04_01.png,YAKE,Văn bản chuẩn,OK,,,,,,,0.000001,
+04_ssd_01_01.png,YAKE,Văn bản chuẩn,OK,,,,,,,0.000001,
+04_ssd_02_01.png,YAKE,Văn bản chuẩn,OK,,,,,,,0.000001,
+04_ssd_03_01.png,YAKE,Văn bản chuẩn,OK,,,,,,,0.000001,
+04_ssd_04_01.png,YAKE,Văn bản chuẩn,OK,,,,,,,0.000001,
+05_monitor_01_01.png,YAKE,Văn bản chuẩn,OK,,,,,,,0.000001,
+05_monitor_02_01.png,YAKE,Văn bản chuẩn,OK,,,,,,,0.000001,
+05_monitor_03_01.png,YAKE,Văn bản chuẩn,OK,,,,,,,0.000001,
+05_monitor_04_01.png,YAKE,Văn bản chuẩn,OK,,,,,,,0.000001,
+06_mouse_01_01.png,YAKE,Văn bản chuẩn,OK,,,,,,,0.000001,
+06_mouse_02_01.png,YAKE,Văn bản chuẩn,OK,,,,,,,0.000001,
+06_mouse_03_01.png,YAKE,Văn bản chuẩn,OK,,,,,,,0.000001,
+06_mouse_04_01.png,YAKE,Văn bản chuẩn,OK,,,,,,,0.000001,
+01_cpu_01_01.png,YAKE,OCR RapidOCR,OK,SRMBD;INTELCOREWiS,,,,,,0.001155,
+01_cpu_02_01.png,YAKE,OCR RapidOCR,OK,Ihl,,,,,,0.000232,
+01_cpu_03_01.png,YAKE,OCR RapidOCR,OK,intel xeON;intel;xeON,,,,,,0.000294,
+01_cpu_04_01.png,YAKE,OCR RapidOCR,OK,,,,,,,0.001136,
+02_gpu_01_01.png,YAKE,OCR RapidOCR,OK,USD Memory bandwidth;GeForce RTX Model;CUDA Cores,,,,,,0.008451,
+02_gpu_02_01.png,YAKE,OCR RapidOCR,OK,ASUS,,,,,,0.000206,
+02_gpu_03_01.png,YAKE,OCR RapidOCR,OK,Timestep Timestep Timestep;timestep Final timestep;Forward Noising RFdiffusion,,,,,,0.019504,
+02_gpu_04_01.png,YAKE,OCR RapidOCR,OK,,,,,,,0.000003,
+03_ram_01_01.png,YAKE,OCR RapidOCR,OK,,,,,,,0.000001,
+03_ram_02_01.png,YAKE,OCR RapidOCR,OK,GEFORCE RTX AORUS;GEFORCE RTX;RTX AORUS,,,,,,0.000373,
+03_ram_03_01.png,YAKE,OCR RapidOCR,OK,Release Note;BullSequana S Release;AtoS,,,,,,0.002317,
+03_ram_04_01.png,YAKE,OCR RapidOCR,OK,,,,,,,0.000002,
+04_ssd_01_01.png,YAKE,OCR RapidOCR,OK,SAMSUNG nvm EXPRESS;SSD FCK CERTIFIED;Biila SAMSUNGELECTRONICSCO.,,,,,,0.003388,
+04_ssd_02_01.png,YAKE,OCR RapidOCR,OK,Abstract Wikidatalarecommunity-builknowledegraphwithwideusageOfthenginesbenchmarkedBlazeraph MilennDBLeveradVtusQLeveristfastestlazeraphwhichsthPARLngies;Wikidatalarecommunity-builknowledegraphwithwideusageOfthenginesbenchmarkedBlazeraph MilennDBLeveradVtusQLeveristfastestlazeraphwhichsthPARLngies theffcilWiidatauyervicesigifcantlylwerthansmeothernginesllfthenginese;MilennDBLeveradVtusQLeveristfastestlazeraphwhichsthPARLngies theffcilWiidatauyervicesigifcantlylwerthansmeothernginesllfthenginese deviations,,,,,,0.023319,
+04_ssd_03_01.png,YAKE,OCR RapidOCR,OK,,,,,,,0.000611,
+04_ssd_04_01.png,YAKE,OCR RapidOCR,OK,SKhynix,,,,,,0.001697,
+05_monitor_01_01.png,YAKE,OCR RapidOCR,OK,BEARTOOTH MOUNTAINS Oil;Gas Leasing FINAL;Impact Statement April,,,,,,0.001595,
+05_monitor_02_01.png,YAKE,OCR RapidOCR,OK,IRS Crelits Dedtions;Crelits Dedtions Enloyerbr;IRS Crelits,,,,,,0.000481,
+05_monitor_03_01.png,YAKE,OCR RapidOCR,OK,,,,,,,0.000003,
+05_monitor_04_01.png,YAKE,OCR RapidOCR,OK,United StatesDepartinentofAgriculture COR;United StatesDepartinentofAgriculture;StatesDepartinentofAgriculture COR,,,,,,0.002378,
+06_mouse_01_01.png,YAKE,OCR RapidOCR,OK,LIGHTFORCE 混合微动 新一代;LIGHTSPEED 绝封轻量化 無综技术;無線輕量化游滑鼠 LIGHTFORCE 混合微动,,,,,,0.001307,
+06_mouse_02_01.png,YAKE,OCR RapidOCR,OK,soun Ha Booh;aes soun;Booh,,,,,,0.000333,
+06_mouse_03_01.png,YAKE,OCR RapidOCR,OK,DPI,,,,,,0.000361,
+06_mouse_04_01.png,YAKE,OCR RapidOCR,OK,,,,,,,0.000002,
+01_cpu_01_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+01_cpu_02_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+01_cpu_03_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+01_cpu_04_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+02_gpu_01_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+02_gpu_02_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+02_gpu_03_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+02_gpu_04_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+03_ram_01_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+03_ram_02_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+03_ram_03_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+03_ram_04_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+04_ssd_01_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+04_ssd_02_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+04_ssd_03_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+04_ssd_04_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+05_monitor_01_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+05_monitor_02_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+05_monitor_03_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+05_monitor_04_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+06_mouse_01_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+06_mouse_02_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+06_mouse_03_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+06_mouse_04_01.png,LlamaIndex,Văn bản chuẩn,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+01_cpu_01_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+01_cpu_02_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+01_cpu_03_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+01_cpu_04_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+02_gpu_01_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+02_gpu_02_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+02_gpu_03_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+02_gpu_04_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+03_ram_01_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+03_ram_02_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+03_ram_03_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+03_ram_04_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+04_ssd_01_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+04_ssd_02_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+04_ssd_03_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+04_ssd_04_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+05_monitor_01_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+05_monitor_02_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+05_monitor_03_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+05_monitor_04_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+06_mouse_01_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+06_mouse_02_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+06_mouse_03_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+06_mouse_04_01.png,LlamaIndex,OCR RapidOCR,BỎ QUA: thiếu OPENAI_API_KEY để dùng LLM,,,,,,,,thiếu OPENAI_API_KEY để dùng LLM
+01_cpu_01_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+01_cpu_02_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+01_cpu_03_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+01_cpu_04_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+02_gpu_01_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+02_gpu_02_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+02_gpu_03_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+02_gpu_04_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+03_ram_01_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+03_ram_02_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+03_ram_03_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+03_ram_04_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+04_ssd_01_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+04_ssd_02_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+04_ssd_03_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+04_ssd_04_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+05_monitor_01_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+05_monitor_02_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+05_monitor_03_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+05_monitor_04_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+06_mouse_01_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+06_mouse_02_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+06_mouse_03_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+06_mouse_04_01.png,Qwen API,Văn bản chuẩn,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+01_cpu_01_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+01_cpu_02_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+01_cpu_03_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+01_cpu_04_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+02_gpu_01_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+02_gpu_02_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+02_gpu_03_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+02_gpu_04_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+03_ram_01_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+03_ram_02_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+03_ram_03_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+03_ram_04_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+04_ssd_01_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+04_ssd_02_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+04_ssd_03_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+04_ssd_04_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+05_monitor_01_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+05_monitor_02_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+05_monitor_03_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+05_monitor_04_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+06_mouse_01_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+06_mouse_02_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+06_mouse_03_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+06_mouse_04_01.png,Qwen API,OCR RapidOCR,BỎ QUA: thiếu QWEN_API_KEY,,,,,,,,thiếu QWEN_API_KEY
+01_cpu_01_01.png,KWE ứng dụng,Văn bản chuẩn,OK,,,,,,,0.000002,
+01_cpu_02_01.png,KWE ứng dụng,Văn bản chuẩn,OK,,,,,,,0.000001,
+01_cpu_03_01.png,KWE ứng dụng,Văn bản chuẩn,OK,,,,,,,0.000000,
+01_cpu_04_01.png,KWE ứng dụng,Văn bản chuẩn,OK,,,,,,,0.000000,
+02_gpu_01_01.png,KWE ứng dụng,Văn bản chuẩn,OK,,,,,,,0.000000,
+02_gpu_02_01.png,KWE ứng dụng,Văn bản chuẩn,OK,,,,,,,0.000000,
+02_gpu_03_01.png,KWE ứng dụng,Văn bản chuẩn,OK,,,,,,,0.000000,
+02_gpu_04_01.png,KWE ứng dụng,Văn bản chuẩn,OK,,,,,,,0.000005,
+03_ram_01_01.png,KWE ứng dụng,Văn bản chuẩn,OK,,,,,,,0.000001,
+03_ram_02_01.png,KWE ứng dụng,Văn bản chuẩn,OK,,,,,,,0.000000,
+03_ram_03_01.png,KWE ứng dụng,Văn bản chuẩn,OK,,,,,,,0.000000,
+03_ram_04_01.png,KWE ứng dụng,Văn bản chuẩn,OK,,,,,,,0.000000,
+04_ssd_01_01.png,KWE ứng dụng,Văn bản chuẩn,OK,,,,,,,0.000000,
+04_ssd_02_01.png,KWE ứng dụng,Văn bản chuẩn,OK,,,,,,,0.000000,
+04_ssd_03_01.png,KWE ứng dụng,Văn bản chuẩn,OK,,,,,,,0.000000,
+04_ssd_04_01.png,KWE ứng dụng,Văn bản chuẩn,OK,,,,,,,0.000000,
+05_monitor_01_01.png,KWE ứng dụng,Văn bản chuẩn,OK,,,,,,,0.000000,
+05_monitor_02_01.png,KWE ứng dụng,Văn bản chuẩn,OK,,,,,,,0.000000,
+05_monitor_03_01.png,KWE ứng dụng,Văn bản chuẩn,OK,,,,,,,0.000000,
+05_monitor_04_01.png,KWE ứng dụng,Văn bản chuẩn,OK,,,,,,,0.000000,
+06_mouse_01_01.png,KWE ứng dụng,Văn bản chuẩn,OK,,,,,,,0.000000,
+06_mouse_02_01.png,KWE ứng dụng,Văn bản chuẩn,OK,,,,,,,0.000000,
+06_mouse_03_01.png,KWE ứng dụng,Văn bản chuẩn,OK,,,,,,,0.000000,
+06_mouse_04_01.png,KWE ứng dụng,Văn bản chuẩn,OK,,,,,,,0.000000,
+01_cpu_01_01.png,KWE ứng dụng,OCR RapidOCR,OK,I5-13600K;X233K601,,,,,,0.008384,
+01_cpu_02_01.png,KWE ứng dụng,OCR RapidOCR,OK,,,,,,,0.000928,
+01_cpu_03_01.png,KWE ứng dụng,OCR RapidOCR,OK,INTEL,,,,,,0.000340,
+01_cpu_04_01.png,KWE ứng dụng,OCR RapidOCR,OK,,,,,,,0.000001,
+02_gpu_01_01.png,KWE ứng dụng,OCR RapidOCR,OK,30-SERIES;560CUDA;584CUDA,,,,,,0.003236,
+02_gpu_02_01.png,KWE ứng dụng,OCR RapidOCR,OK,ASUS,,,,,,0.000125,
+02_gpu_03_01.png,KWE ứng dụng,OCR RapidOCR,OK,1PRW5IUS5TPN6EXZ;5IUS5TPN6EXZ;1PRW,,,,,,0.006680,
+02_gpu_04_01.png,KWE ứng dụng,OCR RapidOCR,OK,,,,,,,0.000002,
+03_ram_01_01.png,KWE ứng dụng,OCR RapidOCR,OK,,,,,,,0.000001,
+03_ram_02_01.png,KWE ứng dụng,OCR RapidOCR,OK,AORUS;GEFORCE,,,,,,0.000242,
+03_ram_03_01.png,KWE ứng dụng,OCR RapidOCR,OK,86A128FR25-AUGUST2021,,,,,,0.000373,
+03_ram_04_01.png,KWE ứng dụng,OCR RapidOCR,OK,,,,,,,0.000001,
+04_ssd_01_01.png,KWE ứng dụng,OCR RapidOCR,OK,E149091;SAMSUNG,,,,,,0.002576,
+04_ssd_02_01.png,KWE ứng dụng,OCR RapidOCR,OK,1.INTRODUCTION;WITHOVER117MILLIONITEMS;ASOFMAY2025,,,,,,0.014761,
+04_ssd_03_01.png,KWE ứng dụng,OCR RapidOCR,OK,SM2268XTF;P3KK45.00,,,,,,0.000271,
+04_ssd_04_01.png,KWE ứng dụng,OCR RapidOCR,OK,H25T2TC88C;X590214A;M4QQ2212QA1,,,,,,0.003766,
+05_monitor_01_01.png,KWE ứng dụng,OCR RapidOCR,OK,,,,,,,0.002289,
+05_monitor_02_01.png,KWE ứng dụng,OCR RapidOCR,OK,,,,,,,0.000195,
+05_monitor_03_01.png,KWE ứng dụng,OCR RapidOCR,OK,,,,,,,0.000001,
+05_monitor_04_01.png,KWE ứng dụng,OCR RapidOCR,OK,SUMMER1980;EX892EX,,,,,,0.000347,
+06_mouse_01_01.png,KWE ứng dụng,OCR RapidOCR,OK,PROXSUPERLIGHT2;LIGHTSPEED;HERO2,,,,,,0.000364,
+06_mouse_02_01.png,KWE ứng dụng,OCR RapidOCR,OK,,,,,,,0.000120,
+06_mouse_03_01.png,KWE ứng dụng,OCR RapidOCR,OK,EC2-DW,,,,,,0.000219,
+06_mouse_04_01.png,KWE ứng dụng,OCR RapidOCR,OK,,,,,,,0.000001,

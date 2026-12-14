@@ -1,0 +1,45 @@
+CoordinateDistances RotationDistances
+20 2.5
+1.6 0.5
+15 8 2.0
+1.4 0.4
+7 1.5
+Cα Distance X vs X 10 5 1.2 1.0 Distance between adjacent Ca atoms (A) 1.0 Distance X vs X1 0.3 0.2
+0.5
+Forward Noising RFdiffusion 0.8 RFdiffusion Forward Noising 4 Forward Noising RFdiffusion 00 RFdiffusion Forward Noising 0.1 Forward Noising RFdiffusion
+0.6
+0 50 100 150 200 0 50 100 150 200 50 100 150 200 0 50 100 150 0 50 100 150 200
+Timestep Timestep Timestep Timestep
+B Unconditional Motif
+scaffolding
+100 Perdesignin silico successrate(↑) Percomputein silico success(↑) 100 Diversitymaintainedwithlesscompute
+Total Timesteps 103 Total Timesteps Total Timesteps
+15 一 125 15 125
+25 150 25 150
+50 二 200 一 50 200
+08 75 00E 08 75 300
+100 100 400 100 400
+102
+60 60
+Success Rate (%) 40 (Success Rate x 200)/ Total Timesteps 101 # Clusters at TMscore 0.6 40
+20 20
+100
+70 100 200 300 1PRW 5IUS 5TPN 6EXZ 70 100 200 300 1PRW 5IUS 5TPN 6EXZ 70 100200 300 1PRW 5IUS 5TPN 6EXZ
+Long Long Long
+finalstep
+Unconditional scaffolding Motif
+Xo
+100 Per design insilico successrate(↑) Per compute in silico success(↑) 100 Diversitymaintainedwithlesscompute
+103
+Final timestep Final timestep Final timestep
+1 二 100 一 100 100
+80 二 125 35 二 125 80 35 二 125
+150 50 150 50 150
+75 75
+102
+60 60
+Success Rate (%) 40 (s- x s) 101 # Clusters at TMscore 0.6 40
+20 20
+100
+70 100200300 1PRW5IUS5TPN6EXZ 70 100200300 1PRW 5IUS5TPN6EXZ 70 100200300 1PRW 5IUS5TPN6EXZ
+Long Lona Long
