@@ -638,15 +638,15 @@ Lệnh tái lập: `python report_tools\create_synthetic_dataset.py`, sau đó �
 
 Kết quả chạy `git log --no-merges --author=<tên/email> --numstat`, gộp các alias email của cùng một người:
 
-| Tác giả/alias | Commit no-merge | Dòng thêm | Dòng xóa | 5 file thay đổi nhiều nhất (theo tổng add+delete) |
-|---|---:|---:|---:|---|
-| Skylary — `lamthienbaotrunghocthuchanh@gmail.com` | 8 | 2132 | 1202 | `static/index.html` 3195; `loc_ma.py` 57; `static/manifest.json` 32; `server.py` 22; `tests/test_pipeline.py` 15 |
-| Dao Nguyen Anh Khoa — `dnak2607@clc.fitus.edu.vn` + `dnakhoa2607@clc.fitus.edu.vn` | 5 | 2638 | 2265 | `static/index.html` 2337; `kho.json` 1344; `tests/test_pipeline.py` 548; `doc_anh.py` 436; `thong_tin_web.py` 187 |
-| Hufing08 — `vednguyenviethun@gmail.com` | 2 | 412 | 50 | `server.py` 266; `doc_anh.py` 64; `README.md` 64; `static/manifest.json` 39; `static/sw.js` 14 |
-| ToanLor-0110 — `phangiatoan2000@gmail.com` | 2 | 978 | 222 | `loc_ma.py` 496; `tests/test_pipeline.py` 273; `static/index.html` 184; `doc_anh.py` 77; `server.py` 38 |
-| mdtb12334 — `mdtb12334@gmail.com` | 2 | 1769 | 79 | `kho.json` 660; `loc_ma.py` 467; `static/index.html` 285; `tim_kiem_google.py` 114; `doc_anh.py` 88 |
+| Tác giả/alias | Commit (cả merge, toàn repo) | Commit no-merge | Dòng thêm (`main`) | Dòng xóa (`main`) | 5 file thay đổi nhiều nhất trên `main` (theo tổng add+delete) |
+|---|---:|---:|---:|---:|---|
+| Skylary — `lamthienbaotrunghocthuchanh@gmail.com` | 16 (10 trên `main`) | 14 (8 trên `main`) | 2132 | 1202 | `static/index.html` 3195; `loc_ma.py` 57; `static/manifest.json` 32; `server.py` 22; `tests/test_pipeline.py` 15 |
+| Dao Nguyen Anh Khoa — `dnak2607@clc.fitus.edu.vn` + `dnakhoa2607@clc.fitus.edu.vn` | 6 | 5 | 2638 | 2265 | `static/index.html` 2337; `kho.json` 1344; `tests/test_pipeline.py` 548; `doc_anh.py` 436; `thong_tin_web.py` 187 |
+| Hufing08 — `vednguyenviethun@gmail.com` | 3 | 2 | 412 | 50 | `server.py` 266; `doc_anh.py` 64; `README.md` 64; `static/manifest.json` 39; `static/sw.js` 14 |
+| ToanLor-0110 — `phangiatoan2000@gmail.com` | 3 | 2 | 978 | 222 | `loc_ma.py` 496; `tests/test_pipeline.py` 273; `static/index.html` 184; `doc_anh.py` 77; `server.py` 38 |
+| mdtb12334 — `mdtb12334@gmail.com` | 3 | 2 | 1769 | 79 | `kho.json` 660; `loc_ma.py` 467; `static/index.html` 285; `tim_kiem_google.py` 114; `doc_anh.py` 88 |
 
-Lưu ý: bảng trên loại merge commit theo yêu cầu `--no-merges --numstat`. Các số dòng thay đổi được cộng trên từng lần xuất hiện file trong commit; file nhị phân có thể không cung cấp numstat text đầy đủ.
+Lưu ý: số commit là của nhánh hiện tại; số trong ngoặc là của `main`. Các số dòng/file được tính trên `main` bằng `git log --no-merges --author=<tên/email> --numstat`; số dòng được cộng trên từng lần xuất hiện file trong commit, file nhị phân có thể không cung cấp numstat text đầy đủ.
 
 ### Ngày commit và kế hoạch thực tế
 
