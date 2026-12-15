@@ -640,7 +640,7 @@ Kết quả chạy `git log --no-merges --author=<tên/email> --numstat`, gộp 
 
 | Tác giả/alias | Commit (cả merge, toàn repo) | Commit no-merge | Dòng thêm (`main`) | Dòng xóa (`main`) | 5 file thay đổi nhiều nhất trên `main` (theo tổng add+delete) |
 |---|---:|---:|---:|---:|---|
-| Skylary — `lamthienbaotrunghocthuchanh@gmail.com` | 16 (10 trên `main`) | 14 (8 trên `main`) | 2132 | 1202 | `static/index.html` 3195; `loc_ma.py` 57; `static/manifest.json` 32; `server.py` 22; `tests/test_pipeline.py` 15 |
+| Skylary — `lamthienbaotrunghocthuchanh@gmail.com` | 17 (10 trên `main`) | 15 (8 trên `main`) | 2132 | 1202 | `static/index.html` 3195; `loc_ma.py` 57; `static/manifest.json` 32; `server.py` 22; `tests/test_pipeline.py` 15 |
 | Dao Nguyen Anh Khoa — `dnak2607@clc.fitus.edu.vn` + `dnakhoa2607@clc.fitus.edu.vn` | 6 | 5 | 2638 | 2265 | `static/index.html` 2337; `kho.json` 1344; `tests/test_pipeline.py` 548; `doc_anh.py` 436; `thong_tin_web.py` 187 |
 | Hufing08 — `vednguyenviethun@gmail.com` | 3 | 2 | 412 | 50 | `server.py` 266; `doc_anh.py` 64; `README.md` 64; `static/manifest.json` 39; `static/sw.js` 14 |
 | ToanLor-0110 — `phangiatoan2000@gmail.com` | 3 | 2 | 978 | 222 | `loc_ma.py` 496; `tests/test_pipeline.py` 273; `static/index.html` 184; `doc_anh.py` 77; `server.py` 38 |
